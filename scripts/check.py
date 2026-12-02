@@ -185,14 +185,18 @@ def mix(a, b, t):
 
 
 def check_contrast():
-    tokens = json.load(open(os.path.join(SITE, "_data", "tokens.json"), encoding="utf-8"))["luna"]
+    tokens = json.load(open(os.path.join(SITE, "_data", "tokens.json"), encoding="utf-8"))["the-dog-watches"]
     hexes = {k: v["$value"]["hex"] for k, v in tokens.items() if isinstance(v, dict) and "$value" in v}
-    css = open(os.path.join(SITE, "assets", "css", "site.css"), encoding="utf-8").read()
+    # The built stylesheet, where the tokens are already filled in.
+    css = open(os.path.join(SITE, "_site", "assets", "css", "site.css"), encoding="utf-8").read()
     text = re.search(r"--text:\s*(#[0-9a-fA-F]{6})", css).group(1)
     # The site's own accent, where the stylesheet sets one in place of the token.
     own = re.search(r"--accent:\s*(#[0-9a-fA-F]{6})", css)
     if own:
         hexes["accent"] = own.group(1)
+    own = re.search(r"--label:\s*(#[0-9a-fA-F]{6})", css)
+    if own:
+        hexes["label"] = own.group(1)
     bg = hexes["bg"]
     well = mix(hexes["frame"], bg, 0.40)
     stripe = mix(hexes["frame"], bg, 0.21)

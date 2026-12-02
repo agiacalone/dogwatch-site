@@ -4,11 +4,12 @@
 # No layout: _config.yml's defaults would wrap the stylesheet in the page.
 layout: null
 ---
-{%- assign lu = site.data.tokens.luna -%}
+{%- assign lu = site.data.tokens["the-dog-watches"] -%}
 /* dog-watch.net: the mess deck's notice board, drawn as the game's console
-   in Luna, Dog Watch's own colours: deep purple, from a near-black plum
-   ground to pale lilac. They come from the shared palettes at the site's
-   build, so a change to Luna reaches the site with the next refresh. One
+   in The Dog Watches, Dog Watch's own colours: Luna's purple made flatter,
+   a dusk sky, with the titles in amber, the sunset over the mess table.
+   They come from the shared palettes at the site's build, so a change to
+   the palette reaches the site with the next refresh. One
    face, JetBrains Mono, as the game draws in, served from this site (no
    font service is asked for it). Sections are the game's windows: a frame
    with its title set into the top edge. A sibling of ghost-boat.com: the
@@ -29,11 +30,11 @@ layout: null
   --bg: {{ lu.bg["$value"].hex }};
   --frame: {{ lu.frame["$value"].hex }};
   --faint: {{ lu.faint["$value"].hex }};
-  --label: {{ lu.label["$value"].hex }};
-  --text: #be9ae6;    /* the site's own body text, not a token: about 8.5:1 on the ground */
+  --label: #a794bc;   /* the site's own soft lilac for names and captions, not a token: the palette's labels are amber, kept here for titles (--accent), so the page is not all amber */
+  --text: #bfabd5;    /* the site's own body text, not a token: Luna's at the same flatter saturation */
   --value: {{ lu.value["$value"].hex }};
   --caution: {{ lu.caution["$value"].hex }};
-  --accent: #f5a524;  /* the site's own amber, not a token: the sunset of the dog watches, the early evening, and purple's complement (Anthony, 2026-12-02); Luna's collar stays purple in the game. Was Karly's green (#5ec27f, "more green"). */
+  --accent: {{ lu.label["$value"].hex }};  /* the palette's amber labels, on titles and the tagline: the sunset of the dog watches, the early evening, and purple's complement (Anthony, 2026-12-02). Was Karly's green (#5ec27f, "more green"). */
   --red: {{ lu.red["$value"].hex }};
   --blue: {{ lu.blue["$value"].hex }};
   /* Two shades between the ground and the frames, for code and table rows. */

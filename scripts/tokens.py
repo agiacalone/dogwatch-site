@@ -11,8 +11,8 @@ text, frames, red (the palette's warning colour), blue (its silent-running
 blue), caution, and the accent (its charted colour, Luna's collar). This
 writes each palette in those roles as design tokens in the W3C Design
 Tokens Community Group's format, the same shape as Ghost Boat's
-docs/tokens.json, with Luna, Dog Watch's own, first. Jekyll reads the file
-when it builds the site, and the stylesheet takes Luna's colours from it.
+docs/tokens.json, with The Dog Watches, Dog Watch's own, first. Jekyll reads
+the file when it builds the site, and the stylesheet takes its colours from it.
 
 Each palette's description is its name; the comments in palettes.ron stay the engine's.
 """
@@ -42,7 +42,7 @@ ROLES = [
     ("accent", "charted", "#e890a8", "Accent: the palette's own colour, a voice of its own (Luna's collar)."),
 ]
 
-HOUSE = "Luna"
+HOUSE = "The Dog Watches"
 
 
 def read(args):
