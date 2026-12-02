@@ -20,7 +20,8 @@ This manual is in the game: `?` at any table opens that table's help, and `h` th
 - `--game NAME` sits you down at a game straight away: `--game freecell`.
 - `--seed SEED` deals that seed: a number, or a seed in hex as the header shows it.
 - `--data DIR` reads the built-in games from another folder.
-- `--survey` plays thousands of games with a careful hand and prints the figures: cribbage's, and how often Amazons and its variant come out.
+- `--survey` plays thousands of games headless and prints the figures: cribbage's, and how often each patience comes out for Dog Watch's careful hand and its automatic player (the odds each game states come from the solver, `--solve`).
+- `--solve NAME` finds how many deals of a patience can be won with every card known, by the game's own rules, and prints the share, with the deals won, lost and unknown: `--solve klondike`. `--solve all` does every patience, your own games too. `--from K` starts at deal K and `--deals N` solves N deals (deals 1 to 10,000 unless given). `--limit M` sets how many positions it may search in one deal before it calls the deal unknown (1,000,000 unless given). `--microsoft` takes FreeCell's classic deals, Microsoft's 1 to 32,000. A long run takes time and memory.
 
 ## The menu
 
@@ -46,8 +47,8 @@ Everything can be done three ways: by keys, by typed orders, and by the mouse. E
 - At Pyramid and TriPeaks the cards lie in a layout, each row over the one above: a card is free when no card lies over it. The arrows move among the free cards and the stock, the waste and home, as they are drawn; the number keys jump to the free cards, counted from the left. In orders, a place is its number, row by row from the top: `22 to 27`, `25 up`; `look` reads the numbers out.
 - `Enter` picks cards up and puts them down, as Ghost Boat's `Enter` acts on what is chosen; `Esc` puts them back.
 - `d` draws from the stock; at Amazons and Spider, deals a row; at Golf and TriPeaks, turns a card onto the heap; at Pyramid, turns the stock's face-up top onto the waste. At Calculation it turns one card, which must be placed before the next.
-- `f` sends the card under the cursor up to its foundation (at Spider, a whole suit; at Golf and TriPeaks, onto the heap; at Pyramid, a king alone); `a` sends up every card that can go. At Pyramid, `Enter` on a free card and `Enter` on its partner take the two away.
-- `u` takes a move back.
+- `f` sends the card under the cursor up to its foundation (at Spider, a whole suit; at Golf and TriPeaks, onto the heap; at Pyramid, a king alone); `a` sends up every card that can go. At Chessboard the first card you send home, whatever its rank, sets the start of all four foundations; `a` sends nothing up until you have chosen, and `u` takes the first card back and the choice is free again. At Pyramid, `Enter` on a free card and `Enter` on its partner take the two away.
+- `u` takes a move back. `U` (Shift-u) makes it again: the moves you took back come again in order, the last taken back first, until you make a new move, which clears them. A move made again counts as a move, as it did the first time, and leaves your count of undos as it was. The key bar shows `u/U undo/redo` where it fits on one row; at 80 columns with a stock it has room only for `u undo`, and `M` and `?` list both.
 - `N` (Shift-n) deals a new game, from a fresh seed; the Shift keeps a stray key from throwing a deal away. The order `next` deals the next numbered deal, and `deal 45` a deal by its number. `g` goes to the next game.
 - `l` opens the whole log, as at Ghost Boat's console; the arrows scroll it, and `l` or `Esc` closes it. The clocks wait while it is open.
 - `Space` pauses the clocks, and again carries on, at every table, as in Ghost Boat; `m` hushes Luna.
@@ -62,13 +63,14 @@ The keys for the table on show are along the foot, as on Ghost Boat's console; a
 - Left and right move the cursor along your hand.
 - `Enter`, or `1` to `6`, chooses a card for the crib or plays it; `c` lays the two chosen in the crib, and `Esc` takes them back.
 - `n` deals the next hand; `N` (Shift-n) starts a new game at any moment, from a fresh seed.
+- There is no taking back a card at the board, so `u` and `U` (and the orders `undo` and `redo`) say so and change nothing.
 - `g`, `l`, `Space`, `M`, `m`, `T`, `?`, `F1`, `Esc` and `q` as at a patience.
 
 ### Orders
 
 `:` opens the order line at the foot of the screen (at a table `Enter` acts on the cards, as Ghost Boat's acts on what is chosen); `↑` brings back an order given before. An order refused says why.
 
-- At a patience: `7 to 3`, `waste to 4`, `cell 1 to 4`, `3 up`, `up`, `all up`, `draw`, `undo`; at Pyramid, `22 to 27` (a pair), `waste to 23` and `stock to waste`.
+- At a patience: `7 to 3`, `waste to 4`, `cell 1 to 4`, `3 up`, `3 to foundation 2`, `up`, `all up`, `draw`, `undo`, `redo`; at Pyramid, `22 to 27` (a pair), `waste to 23` and `stock to waste`.
 - At the board: `discard 5h jc` or `crib 1 4`, `play 7d` (or just `7d`, or `3` for your third card), `go`.
 - A card is its rank and suit: `a`, `2` to `10` or `t`, `j`, `q`, `k`, then `c`, `d`, `h` or `s`.
 - At any table: `deal`, `deal 42` (a deal by its number or seed), `seed`, `game klondike`, `records`, `theme gold key`, `fetch the dog`, `fetch the cat`, `pause`, `hush`, `help`.
@@ -128,7 +130,7 @@ Many deals can be won, but not all, and some only with care: think before you tu
 - d turns one card from the stock onto the waste; when the stock is empty, the waste goes round again.
 - Send every card home, by suit from the ace up to the king, to win.
 
-Odds: 90.5% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games (JAIR; arXiv 1906.12314): 90.480% ± 0.116% of deals drawing one, the stock gone round as often as needed.
+Odds: 90.5% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games (JAIR; arXiv 1906.12314): 90.480% ± 0.116% of deals drawing one, the stock gone round as often as needed, cards allowed back down from home. Dog Watch's own solver agrees: deals 1 to 2,000, 4,000,000 positions a deal, 1,740 won and 187 unknown, so between 87.0% and 96.4% (± 1.5% at 95%), 2026-12-01.
 
 Sources: Wikipedia, "Klondike (solitaire)" (https://en.wikipedia.org/wiki/Klondike_(solitaire)), read 2026-11-30; its facts in our own words.
 
@@ -147,7 +149,7 @@ This is Klondike drawing three: the stock turns three cards at a time and only t
 - d turns three cards onto the waste, and only the top one of the three plays. When the stock is empty, the waste goes round again.
 - Send every card home, by suit from the ace up to the king, to win.
 
-Odds: 81.9% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games (JAIR; arXiv 1906.12314): 81.945% ± 0.084% of deals drawing three, the stock gone round as often as needed.
+Odds: 81.9% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games (JAIR; arXiv 1906.12314): 81.945% ± 0.084% of deals drawing three, the stock gone round as often as needed, cards allowed back down from home. Dog Watch's own solver agrees: deals 1 to 2,000, 4,000,000 positions a deal, 1,567 won and 207 unknown, so between 78.4% and 88.7% (± 1.8% at 95%), 2026-12-01.
 
 Sources: Wikipedia, "Klondike (solitaire)" (https://en.wikipedia.org/wiki/Klondike_(solitaire)), read 2026-11-30; its facts in our own words.
 
@@ -193,7 +195,7 @@ It comes out rarely: about one game in thirty is the figure usually given. Every
 - d turns three cards onto the waste, and only the top one plays. When the stock is empty, the waste goes round again, as often as you like.
 - Send all fifty-two home to win.
 
-Odds: 67.6% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games (JAIR 85, 2026; arXiv 1906.12314), Table 2: Canfield with whole-pile moves, 67.562% ± 0.034%, every card known. Wikipedia gives about 1 in 30 as the figure usually quoted for play.
+Odds: 67.6% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games (JAIR 85, 2026; arXiv 1906.12314), Table 2: Canfield with whole-pile moves, 67.562% ± 0.034%, every card known. Dog Watch's own solver agrees, if loosely: deals 1 to 1,000, 4,000,000 positions a deal, 628 won and 231 unknown, so between 62.8% and 85.9% (± 3.0% at 95%), 2026-12-01. Wikipedia gives about 1 in 30 as the figure usually quoted for play.
 
 Sources: Wikipedia, "Canfield (solitaire)" (https://en.wikipedia.org/wiki/Canfield_(solitaire)), read 2026-12-01, citing Parlett (1979, 1987) and Morehead and Mott-Smith (2001); its facts in our own words.
 
@@ -271,9 +273,62 @@ Microsoft numbered its deals from 1 to 32,000, and only one of them, 11982, cann
 - A run moves only as far as the free cells and empty columns would let you move it one card at a time.
 - Send every card home, by suit from the ace up to the king, to win.
 
-Odds: 99.9988% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Fish (2018), as Blake and Gent give it (arXiv 1906.12314): about 99.9988% of deals. Of Microsoft's 32,000 deals, every one but deal 11982.
+Odds: 99.9988% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Fish (2018), as Blake and Gent give it (arXiv 1906.12314): about 99.9988% of deals. Of Microsoft's 32,000 deals, every one but deal 11982. Dog Watch's own solver agrees: it wins every one of Microsoft's deals but 11982, which it searches to the end and finds lost (deal 19912 won only past 1,000,000 positions), and deals 1 to 2,000 of Dog Watch's own shuffle, every one, 2026-12-01. Shlomi Fish's Freecell Solver 6.16.0, a solver written apart, agrees deal for deal over all 32,000: 31,999 won, deal 11982 searched to the end and lost, 2026-12-01.
 
 Sources: Wikipedia, "FreeCell" (https://en.wikipedia.org/wiki/FreeCell), read 2026-11-30; its facts in our own words.
+
+#### Fortress
+
+Fortress is a patience with nothing hidden and nothing held back: the whole pack is dealt face up into ten piles, and there is no stock to draw from and no cell to park a card in.
+
+The aim is to send all fifty-two cards home to four foundations, each built up by suit from its ace to its king. On the table a card goes on the next card up or down of its own suit, and a pile may change direction whenever you like: the seven of clubs goes on the eight of clubs or on the six. Only one card moves at a time, and an empty pile takes any card, so a cleared pile is the way to turn a long run round.
+
+It is one of the castle games, with Beleaguered Castle, whose piles build down only. Lady Adelaide Cadogan gave it in her Illustrated Games of Patience, and Hoyle's Rules of Games still prints it.
+
+Every card is in sight, so every deal can be thought through; even so, few come out, because the kings and queens so often lie across the cards that must go home first.
+
+- The whole pack is dealt face up into ten piles: two of six cards at the ends, and eight of five between them. There is no stock.
+- The aces go home as they come free, and each foundation builds up by suit to the king.
+- On the piles a card goes on the next card up or down of its own suit, and a pile may change direction as you please. No king goes on an ace, nor an ace on a king.
+- One card moves at a time, and any card may go to an empty pile.
+- Send all fifty-two home to win.
+
+Odds: 19.6% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000, 1,000,000 positions a deal, 1,962 won and 8,038 lost, none unknown (19.62% ± 0.78% at 95%), 2026-12-01. It agrees with the published solvers: Jan Wolter's, 20.2% of a million deals (politaire.com, "Experimental Analysis of Fortress", 2014), and Mark Masten's, 20.25% of ten million (solitairewinrates.com, 2022), both inside our interval.
+
+Sources: Wikipedia, "Fortress (card game)" (https://en.wikipedia.org/wiki/Fortress_(card_game)), read 2026-12-01; its facts in our own words.
+
+Sources: Hoyle's Rules of Games, 3rd edition, ed. Philip D. Morehead (2001), "Fortress", page 199, as Wikipedia cites it.
+
+Sources: Lady Adelaide Cadogan, Illustrated Games of Patience, new revised edition (David McKay, Philadelphia, 1914), as Wikipedia cites it: the two piles of six at the outer ends.
+
+Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
+
+#### Chessboard
+
+Chessboard is Fortress with the choice of a start. The whole pack is dealt face up into ten piles, two of six at the ends and eight of five between, with no stock and no free cells.
+
+You choose where the foundations begin: the first card you send home starts a foundation, and the other three start from cards of the same rank. Send a nine home first, and every foundation runs nine to king, then on round the corner from the ace to the eight.
+
+On the table a card goes on the next card up or down of its own suit, the direction changing as you please, and the ranks run round the corner there too: a king on an ace, an ace on a king. One card moves at a time, and an empty pile takes any card.
+
+The choice of start is the whole art of it. Look for the rank whose cards come free soonest, and whose next cards lie where you can reach them; the corner makes far more deals come out than in Fortress.
+
+- The whole pack is dealt face up into ten piles: two of six cards at the ends, and eight of five between them. There is no stock.
+- Any card may go home first, to any foundation. Its rank is the start: the other three foundations start with cards of that rank.
+- Each foundation builds up by suit from its start, round the corner from king to ace, until it holds thirteen.
+- On the piles a card goes on the next card up or down of its own suit, and a pile may change direction as you please. A king and an ace are next to each other: a king goes on an ace, and an ace on a king.
+- One card moves at a time, and any card may go to an empty pile.
+- Send all fifty-two home to win.
+
+Odds: 76.7% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000, 1,000,000 positions a deal, 7,670 won and 2,330 lost, none unknown (76.70% ± 0.83% at 95%), 2026-12-01; every won line of deals 1 to 2,000 was played again through the ordinary engine, and each wins. Mark Masten's solver found 73.2% of ten million deals (solitairewinrates.com, 2022), more below ours than chance allows; his page says only that the player chooses the start, so his rules may differ from Hoyle's. Two likely differences were tried and neither explains it: without the corner turned on the piles, ours finds 58.9%; with no card coming back from home, 76.3%.
+
+Sources: Wikipedia, "Fortress (card game)" (https://en.wikipedia.org/wiki/Fortress_(card_game)), read 2026-12-01, its section on Chessboard; its facts in our own words.
+
+Sources: Hoyle's Rules of Games, 3rd edition, ed. Philip D. Morehead (2001), "Chessboard", page 200, as Wikipedia cites it: the first card home sets the rank of all four foundations.
+
+Sources: Lady Adelaide Cadogan, Illustrated Games of Patience, new revised edition (David McKay, Philadelphia, 1914), as Wikipedia cites it, for the layout.
+
+Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
 
 ### Spiders
 
@@ -316,7 +371,7 @@ This is Spider with one suit: all 104 cards are spades, eight sets of them, so e
 - d deals a row: one card face up onto every column. No row is dealt while a column is empty, and there are five rows.
 - A whole suit, king down to ace, at the face of a column goes home with f or a. Send all eight home to win.
 
-Odds: At least 14.1% of deals can be won: Dog Watch's simple automatic player wins that many, and a thinking player wins more. Source: Dog Watch's survey: the automatic player won 1,406 of 10,000 deals (14.06% ± 0.35%), a floor under the game's odds.
+Odds: 99.99% to 100.00% of deals are solvable: a solver that knows where every card lies can win them. The solver could not settle 0.010% of the deals it tried within its limit, so the true share lies in that range. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000, 3,000,000 positions a deal, 9,999 won, none lost and one unknown, so 99.99% to 100%, 2026-12-01. The one unknown, deal 6,303, was still open at 3,000,000 positions and 10 GB of memory. Before the solver, Dog Watch showed a floor: its automatic player won 1,406 of 10,000 deals (14.06%).
 
 Sources: Wikipedia, "Spider (solitaire)" (https://en.wikipedia.org/wiki/Spider_(solitaire)), read 2026-12-01, which gives the one-suit variant, usually spades; its facts in our own words.
 
@@ -360,7 +415,7 @@ It was printed in Dick's Games of Patience in 1898, played with a piquet pack, a
 - Nothing builds on the piles. d deals a row, one card onto each pile, but none onto a pile whose foundation is complete; when the stock is out, the piles are gathered left to right and dealt again.
 - Bring all twenty-eight home, the queens on top, to win.
 
-Odds: A careful hand wins 31.5% of deals. Source: Dog Watch's survey: a careful hand won 6,297 of 20,000 deals (31.5%, about 1 in 3).
+Odds: 100% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000 of the harder way (lost after two passes with nothing going up), 1,000,000 positions a deal, every one won, and a deal won the harder way is won this way too, by the same line; searched this way directly, 9,994 won and 6 unknown within the limit. At 95%, at least 99.97% of all deals can be won (no deal lost in 10,000). 2026-12-01. The careful hand, which sends up all it can and never plans, wins about 1 in 3 (6,297 of 20,000): the gap is how much planning the order of the aces and the deals is worth.
 
 Sources: Wikipedia, "Amazons (card game)" (https://en.wikipedia.org/wiki/Amazons_(card_game)), read 2026-11-30; its facts in our own words.
 
@@ -382,7 +437,7 @@ This is the harder way: if the stock goes round twice with no card going up, the
 - The deal is lost when the stock goes round twice with no card going up.
 - Bring all twenty-eight home, the queens on top, to win.
 
-Odds: A careful hand wins 11.6% of deals. Source: Dog Watch's survey: a careful hand won 2,314 of 20,000 deals (11.6%, about 1 in 9), as Anthony's own tests found, about 1 in 10.
+Odds: 100% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000, 1,000,000 positions a deal, every one won. At 95%, at least 99.97% of all deals can be won (no deal lost in 10,000). 2026-12-01. The careful hand, which sends up all it can and never plans, wins about 1 in 9 (2,314 of 20,000), as Anthony's own tests found, about 1 in 10.
 
 Sources: Wikipedia, "Amazons (card game)" (https://en.wikipedia.org/wiki/Amazons_(card_game)), read 2026-11-30; its facts in our own words.
 
@@ -403,7 +458,7 @@ It is called Golf because a game is scored as a round is: a point for every card
 - Nothing builds on the columns. d turns the stock's next card onto the heap; the stock goes through once.
 - Clear all seven columns to win, whatever is left in the stock.
 
-Odds: 26.1% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Jan Wolter, Experimental Analysis of Golf Solitaire (politaire.com, 2013): 26.1% of 100,000 deals, every card known, nothing on a king (his Golf-A).
+Odds: 26.1% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Jan Wolter, Experimental Analysis of Golf Solitaire (politaire.com, 2013): 26.1% of 100,000 deals, every card known, nothing on a king (his Golf-A). Dog Watch's own solver agrees: deals 1 to 10,000, 3,000,000 positions a deal, 2,646 won (26.5% ± 0.9% at 95%), 289 unknown, 2026-12-01.
 
 Sources: Wikipedia, "Golf (patience)" (https://en.wikipedia.org/wiki/Golf_(patience)), read 2026-12-01, citing Parlett's Card Games for One (1994) and Morehead's Hoyle's Rules of Games (2001); its facts in our own words.
 
@@ -427,7 +482,7 @@ It is old and well loved, and one of the four patiences in Microsoft's Solitaire
 - d turns the stock's top card onto the waste. The stock goes through once.
 - Clear the pyramid to win, whatever is left in the stock and the waste.
 
-Odds: 8.3% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Michael Keller and Mark Masten, "Pyramid and Giza" (Solitaire Laboratory, solitairelaboratory.com/pyramidgiza.html, revised 2024-06-14): Masten's solver, knowing the order of the stock, cleared the pyramid in 82,735 of 1,000,000 one-pass deals (8.27%, ± 0.05% at 95% by our arithmetic), every card known, a card never paired with the one covering it. Blake and Gent's solver cannot play pairing games (JAIR 85, 2026; arXiv 1906.12314, section 9), so their tables give no Pyramid.
+Odds: 8.3% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Michael Keller and Mark Masten, "Pyramid and Giza" (Solitaire Laboratory, solitairelaboratory.com/pyramidgiza.html, revised 2024-06-14): Masten's solver, knowing the order of the stock, cleared the pyramid in 82,735 of 1,000,000 one-pass deals (8.27%, ± 0.05% at 95% by our arithmetic), every card known, a card never paired with the one covering it. Blake and Gent's solver cannot play pairing games (JAIR 85, 2026; arXiv 1906.12314, section 9), so their tables give no Pyramid. Dog Watch's own solver, deals 1 to 5,000, 3,000,000 positions a deal, won 469 (9.4% ± 0.8% at 95%) with 2 unknown, 2026-12-01: a little above theirs, by 2.8 standard errors of our smaller sample; a solver written apart from the same rules agreed with ours on each of the first 120 deals (docs/design-notes.md, 0.4.0, item L).
 
 Sources: Wikipedia, "Pyramid (solitaire)" (https://en.wikipedia.org/wiki/Pyramid_(solitaire)), read 2026-12-01, citing Morehead's Hoyle's Rules of Games (2001) and Galt's 101 Great Card Games (1999): the layout, pairs to 13, kings alone, and clearing only the pyramid as a recognised rule (its Relaxed Pyramid); its facts in our own words.
 
@@ -448,7 +503,7 @@ Robert Hogue made it in 1989, and it shipped in Microsoft's Windows Entertainmen
 - Nothing builds on the peaks. d turns the stock's next card onto the heap; the stock goes through once.
 - Clear all three peaks to win, whatever is left in the stock.
 
-Odds: At least 53.2% of deals can be won: Dog Watch's simple automatic player wins that many, and a thinking player wins more. Source: Dog Watch's survey: the automatic player won 5,316 of 10,000 deals (53.16% ± 0.50%), a floor under the game's odds. No solver's figure was found: Blake and Gent's tables (JAIR 85, 2026; arXiv 1906.12314) and Jan Wolter's analyses at politaire.com have no TriPeaks, and Wikipedia's "over 90% of all the games dealt are completely solvable", from Robert Hogue's own analysis, gives no method or source.
+Odds: 96.9% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000, 3,000,000 positions a deal, 9,685 won and 315 lost, none unknown (96.85% ± 0.34% at 95%), 2026-12-01. No other solver's figure was found: Blake and Gent's tables (JAIR 85, 2026; arXiv 1906.12314) and Jan Wolter's analyses at politaire.com have no TriPeaks; Wikipedia's "over 90% of all the games dealt are completely solvable", from Robert Hogue's own analysis, gives no method or source, and agrees.
 
 Sources: Wikipedia, "Tri Peaks (game)" (https://en.wikipedia.org/wiki/Tri_Peaks_(game)), read 2026-12-01: the layout, the play onto the waste a rank up or down regardless of suit, Robert Hogue in 1989, Windows Entertainment Pack 3; its facts in our own words. It does not say whether the ranks turn the corner; king and ace following each other is the rule of Microsoft's game, as most play it.
 
@@ -482,21 +537,23 @@ Sources: Wikipedia, "Calculation (card game)" (https://en.wikipedia.org/wiki/Cal
 
 Sources: The rules as Anthony gave them, 2026-12-01, where the sources leave a choice: the stock goes through once.
 
-At every patience the CARDS window gives the table in notation, a line a pile, and what you can know without peeking: the cards home, face down and unseen; the plays open, your undos and your record; how many unseen cards would play at once if they turned up now; and the game's odds beside your own record. The table tells you, once, when a deal is stuck: no play is left and nothing unseen can change that.
+At every patience the CARDS window gives the table in notation, a line a pile, and what you can know without peeking: the cards home, face down and unseen; the plays open, your undos (a redo does not count as one) and your record; how many unseen cards would play at once if they turned up now; and the game's odds beside your own record. The table tells you, once, when a deal is stuck: no play is left and nothing unseen can change that.
 
 ## Deals and seeds
 
 Every deal is named by its seed, shown in the header, so it can be played again. A fresh deal's seed comes from your computer's own random source and is shown in hex, in groups of four: `deal 29ed-93fe-47a3-582e`. Type it back to play that deal again; a plain number, `deal 42`, is a deal too. The order `seed` says where the deal came from and how to come back to it, and a won or stuck deal tells you the same.
 
-The cards are shuffled by ChaCha20, the ChaCha cipher at its full twenty rounds, with exactly uniform draws: every order of the deck is as likely as any other. A seed is 64 bits, so there are 2^64 deals, enough for a deal a minute for some 35 trillion years.
+The cards are shuffled by ChaCha20, the cipher of RFC 8439, at its full twenty rounds. The help (`?`) and the records pages say it in one sentence, the same in every Ghost OS game: "Drawn by ChaCha20, the cipher of RFC 8439, from seed 45." No known test can tell ChaCha20's output from true randomness, and every draw from it is exact, so every order of the deck is as likely as any other. Cribbage shuffles and cuts each hand from a stream of its own of the game's seed. A seed is 64 bits, so there are 2^64 deals, enough for a deal a minute for some 35 trillion years: far more than any game here can tell apart, or anyone will ever play.
 
-In FreeCell, `deals microsoft` switches to Microsoft's 32,000 numbered deals, dealt by Microsoft's own old generator, the weak kind the teaching notes take apart; `deals strong` returns to Dog Watch's own. Deal 11982 is the one that cannot be won.
+The seed is shown on purpose. The cipher's strength here is the quality and fairness of the draws, not secrecy: the same seed deals the same cards on every computer, which is what lets you play a deal again or share it. Anyone with the seed can work out the whole deck.
+
+In FreeCell, `deals microsoft` switches to Microsoft's 32,000 numbered deals, dealt by Microsoft's own old generator, not ChaCha20: the weak kind the teaching notes take apart. The help says so for each of those deals, and `deals strong` returns to Dog Watch's own. Deal 11982 is the one that cannot be won.
 
 Each game's odds come with their source: a solver's figure for Klondike and FreeCell, from the literature, and Dog Watch's own survey for Amazons. `records` gives the full sentence and the source.
 
 ## The windows
 
-- **TABLE** holds a patience's cards; at the board the hands and the play have panes of their own. Patience cards grow with your terminal: small at 80 by 24, larger at about 100 by 30, larger again at 120 by 40.
+- **TABLE** holds a patience's cards; at the board the hands and the play have panes of their own. The cards grow with your terminal, at the board too: small at 80 by 24, and on a larger screen as large as each table's windows fit with every card whole, usually larger at about 100 by 30 and larger again at 120 by 40.
 - **CARDS** gives the table in text and the figures beside it.
 - **LOG**, along the foot of the screen as in Ghost Boat, tells what was done and said, by the boat's clock, the newest last.
 - The header names the game, the deal and the moves, then the time this game has run and the boat's clock: `0:00 played · 16:00 aboard`, and, when your computer's time zone can be read, your own time beside it: `16:00 aboard · 23:35 your time`. In the screen-reader mode, `time` says both. The bell strikes on the half hour, as aboard.
@@ -547,9 +604,9 @@ Your records are kept in `records.ron`, and, each time the game is kept, also in
 
 The same records are written as `records.html`, a page in your colours that any browser opens and prints, and `records.gmi`, a gemtext page for a Gemini capsule. Each says it was written by Dog Watch, and Dog Watch replaces only its own: a file of yours with either name is left alone, and the game says so once.
 
-## Luna's lines
+## The crew's lines
 
-Both Lunas' lines are in `data/luna.ron`: a list of lines for each moment at the table (a deal, a refused move, a win, the bell and the rest), for the cat and for the dog, with a note at the top on each one's character. To rewrite them, or put them in another language, copy the file to your data folder (`~/.local/share/dogwatch/luna.ron` on Linux) and change the lines: the game reads yours first. Every moment needs at least one line, and every line must be a whole sentence; if your file does not read, the game says why in the log and Luna keeps her own lines.
+Both Lunas' lines are in `data/luna.ron`: a list of lines for each moment at the table (a deal, a refused move, a win, the bell and the rest), for the cat and for the dog, with a note at the top on each one's character. Solaine's lines at the cribbage board are in `data/solaine.ron`, the same way; her lessons' lines are in the lesson files. To rewrite them, or put them in another language, copy a file to your data folder (`~/.local/share/dogwatch/luna.ron` or `solaine.ron` on Linux) and change the lines: the game reads yours first. A moment you leave out keeps the game's own lines, and every line must be a whole sentence; if your file does not read, the game says why in the log and the crew keep their own lines.
 
 ## Your own log entries
 

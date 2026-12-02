@@ -73,7 +73,7 @@ The families are David Parlett's, from *The Penguin Book of Patience* (1979, pag
 | Simple packers (`SimplePackers`) | Pack the piles down, turn the hidden cards over, draw from the stock for more | `01_klondike.ron`, `06_forty_thieves.ron` | `stock` (`draw`, `redeals`), `tableau.deal`, `build`, `empty`, `moves`, `decks` |
 | Reserved packers (`ReservedPackers`) | Pack the piles down and feed them from a reserve | `12_canfield.ron`, `13_canfield_one_at_a_time.ron` | `stock.draw`, `stock.redeals`, `reserve`, `base`, `wrap`, `moves` |
 | Half-open packers (`HalfOpenPackers`) | No stock: some cards start hidden, and all come into sight | `07_yukon.ron` | `tableau.deal`, `moves`, `empty` |
-| Open packers (`OpenPackers`) | Every card face up from the start | `03_freecell.ron` | `cells`, `tableau.columns`, `build`, `empty`, `moves` |
+| Open packers (`OpenPackers`) | Every card face up from the start | `03_freecell.ron`, `17_fortress.ron` | `cells`, `tableau.columns`, `tableau.deal`, `build`, `empty`, `moves`, `base`, `wrap` |
 | Spiders (`Spiders`) | All building on the table; whole suits leave it | `08_spider.ron`, `09_spider_one_suit.ron` | `suits`, `decks`, `tableau.columns`, `tableau.deal`, `stock.fill_first` |
 | Simple builders (`SimpleBuilders`) | Build up from the aces with few choices | `04_amazons.ron` | `ranks`, `feeds`, `stock.idle_passes` |
 | Reserved builders (`ReservedBuilders`) | Play up from a spread in sight onto the home pile, as the stock allows | `10_golf.ron`, `15_pyramid.ron`, `16_tripeaks.ron` | `tableau.deal`, `ranks`, `wrap`, `layout`, `home: Pairs(...)`, `stock.top_up`, `won_when` |
@@ -82,6 +82,7 @@ The families are David Parlett's, from *The Penguin Book of Patience* (1979, pag
 Some worked examples, each a matter of values:
 
 - **Thoughtful Klondike** (every card known) is not a file away yet: setting the down counts in `deal` to 0 shows the 28 cards on the table, but the stock stays hidden, and no field turns it face up.
+- **Chessboard** is a shipped example: `18_chessboard.ron` is `17_fortress.ron` with `base: Chosen` (the first card home sets every foundation's start) and `wrap: true` (the ranks run round the corner, on the foundations and on the piles). **Streets and Alleys** (eight piles, building down in any suit): copy `17_fortress.ron`, set `tableau.columns: 8`, `deal: Columns([(0, 7), (0, 7), (0, 7), (0, 7), (0, 6), (0, 6), (0, 6), (0, 6)])` and `build: DownAnySuit`. **Fortress with two free cells**: copy `17_fortress.ron`, add `cells: 2`.
 - **Canfield, one at a time** is a shipped example: `13_canfield_one_at_a_time.ron` is `12_canfield.ron` with `draw: 1`. **Canfield with partial piles** (Wolter's rules, 71.245% can be won): set `moves: Runs`.
 - **Klondike, three passes**: copy `02_klondike_draw_three.ron`, set `stock: Some((draw: 3, redeals: Some(2)))`. The waste may be turned over twice, three passes in all.
 - **Easy Street** (any suit, any card to an empty column): copy `01_klondike.ron`, set `build: DownAnySuit` and `empty: AnyCard`.
@@ -135,8 +136,8 @@ Only `name`, `about` and `tableau` are required. Every other field has a default
 | `suits` | The suits the pack is made of, each repeated so a deck still holds 52 cards | One, two or four of `Clubs`, `Diamonds`, `Hearts`, `Spades`, in a list | all four |
 | `ranks` | The ranks the deck holds, in the order the foundations build. 1 is the ace, 11 to 13 the jack, queen and king | A list of distinct numbers from 1 to 13 | `[1, 2, ..., 13]`, the full deck |
 | `home` | How the foundations build (below) | `UpBySuit`, `Heap`, `WholeSuits`, `Intervals([...])`, `Pairs(13)` | `UpBySuit` |
-| `base` | The rank each foundation starts from | `Lowest`: the deck's lowest, the ace. `Ranks([1, 2, 3, 4])`: foundation `i` starts with a card of that rank, taken from the pack at the deal (Calculation). `Dealt`: the card dealt after the reserve starts the first foundation, and the others start from its rank (Canfield) | `Lowest` |
-| `wrap` | The ranks run round the corner: a foundation goes on past the king to the ace until it holds every rank; on the piles a king goes on an ace; on a heap, a king and an ace follow each other | `true` or `false` | `false` |
+| `base` | The rank each foundation starts from | `Lowest`: the deck's lowest, the ace. `Ranks([1, 2, 3, 4])`: foundation `i` starts with a card of that rank, taken from the pack at the deal (Calculation). `Dealt`: the card dealt after the reserve starts the first foundation, and the others start from its rank (Canfield). `Chosen`: the player chooses; until a card is home, any card may go to any empty foundation, and its rank is then every foundation's start (Chessboard). An undo of that first card makes the choice free again, and `a` (all up) never makes it. Needs `home: UpBySuit` and `wrap: true` | `Lowest` |
+| `wrap` | The ranks run round the corner: a foundation goes on past the king to the ace until it holds every rank; on the piles a king goes on an ace (and, where they build up or down, an ace on a king too); on a heap, a king and an ace follow each other | `true` or `false` | `false` |
 | `reserve` | A pile dealt first, face down but for its top card, which plays home or onto a pile; nothing goes on it | `Some((cards: 13, fills_spaces: true))`; `fills_spaces`: an empty pile is filled from it at once while it lasts | `None` |
 | `home_returns` | Whether a card may come back down from a foundation onto a pile | `true` or `false` | `true` |
 | `stock` | The cards left after the deal, and how they come into play (below) | `Some((...))` or `None` | `None`: no stock |
@@ -144,7 +145,7 @@ Only `name`, `about` and `tableau` are required. Every other field has a default
 | `tableau` | The piles: how many, how they are dealt and how they build (below) | A record | (required) |
 | `feeds` | Which piles feed the foundations | `Any`: any pile. `Below`: only the pile directly below each foundation; an ace goes to the leftmost empty foundation from any pile; and no card is dealt below a complete foundation. `Below` needs four piles and four foundations | `Any` |
 | `classic` | Classic numbered deals the game offers as an option, beside Dog Watch's own shuffle: `deals microsoft` switches to them, `deals strong` back | `Some(MicrosoftFreeCell)`: Microsoft's FreeCell deals 1 to 32,000 | `None` |
-| `odds` | How often the game comes out, shown beside the player's record | `Some((chance: 0.315, means: CarefulHand, source: "..."))`; `means` below | `None` |
+| `odds` | How often the game comes out, shown beside the player's record | `Some((chance: 0.612, unknown: 0.018, means: CanBeWon, source: "..."))`; `means` and `unknown` below | `None` |
 | `layout` | Places that cover one another, in place of piles side by side: each one card, playable once nothing covers it (see "A layout of your own") | `Some((places: [(x: 6, y: 0, covered_by: [2, 3]), ...], covered_down: true))`; `covered_down`: a covered card is dealt face down and turned up when freed | `None` |
 | `won_when` | When the deal is won | `Some(TableClear)`: every place or pile empty, whatever the stock and the waste hold. `Some(AllHome)`: every card of the pack home | `None`: the home's own rule, the table clear for `Heap` and `Pairs`, every card home for the others |
 
@@ -176,7 +177,7 @@ Only `name`, `about` and `tableau` are required. Every other field has a default
 |---|---|---|
 | `columns` | How many piles | A number, 1 or more |
 | `deal` | How the piles are dealt | `Columns([(down, up), ...])`: for each pile, how many cards face down and then face up, left to right; the rest make the stock. `(0, 0)` is an empty pile. `AllFaceUp`: every card face up, dealt round the piles one at a time. `Layout`: one card to each place of the `layout`, in its order (and `columns` is the number of places) |
-| `build` | How a card goes on a pile | `DownAlternateColour`: one rank lower, the other colour. `DownSameSuit`. `DownAnySuit`. `Nothing`: nothing builds on the piles. `FromWaste`: any card on any pile, but only from the waste, and nothing moves from pile to pile (Calculation's waste piles) |
+| `build` | How a card goes on a pile | `DownAlternateColour`: one rank lower, the other colour. `DownSameSuit`. `DownAnySuit`. `UpOrDownSameSuit`: one rank lower or one rank higher, the same suit, the direction changing as the player pleases (Fortress, Chessboard). `Nothing`: nothing builds on the piles. `FromWaste`: any card on any pile, but only from the waste, and nothing moves from pile to pile (Calculation's waste piles) |
 | `empty` | What an empty pile takes | `AnyCard`, `KingsOnly` or `Nothing` |
 | `moves` | How many cards move from a pile at once | `One`. `Runs`: any run that builds, as one. `SuitedRuns`: a run moves as one only while it is in one suit (Spider). `AnyFaceUp`: any face-up card moves with every card on it, in order or not, if it builds on the target; where two would fit, the group nearer the face moves (Yukon). `WholePile`: only a whole pile moves, never part of it (Canfield). `Supermove`: as long a run as free cells and empty piles would let you move a card at a time |
 
@@ -188,7 +189,19 @@ Only `name`, `about` and `tableau` are required. Every other field has a default
 | `CarefulHand` | How often Dog Watch's careful hand wins (send up all it can, else draw or deal; `survey::patience_wins`): close to the game's own odds only where nearly every move is forced, as in Amazons | Careful hand 31.5% |
 | `Floor` | How often Dog Watch's simple automatic player wins (`survey::patience_floor`): a floor under the odds, not the odds, where a thinking player wins more | At least 12.9%; in words, "at least 12.9%, by our automatic player" |
 
-Say where the figure comes from in `source`. A test holds every `CarefulHand` and `Floor` figure in Dog Watch's own files to a fresh survey, within three standard errors; `dogwatch --survey 10000` runs the survey for every game, yours included if it is in `data/games`.
+Every game Dog Watch ships states `CanBeWon`, from its own solver or a published one; `CarefulHand` and `Floor` remain for a game of your own, and for testing the automatic players.
+
+**`unknown`: the range.** The solver gives up on a deal when it has gone through its limit of positions, and such a deal is neither won nor lost: it is unknown. `chance` is then the share it won, and `unknown` the share it could not settle (from 0 to 1, with `chance + unknown` at most 1; `0` by default). The true share lies between them, and the table shows the range: `chance: 0.612, unknown: 0.018` shows as "Solvable 61.2% to 63.0%", and the sentence in `records` says how many deals the solver could not settle. Where the unknowns are too few to show at the figure's precision, one figure shows.
+
+**Your variant is solved too.** The solver plays your file's own rules through the same engine as the table, so a copied and changed file is measured as Dog Watch's own are (`docs/math/patience.md`, section 5). From Dog Watch's folder, with your file in your games folder:
+
+```
+dogwatch --solve "Two-Cell FreeCell" --deals 1000
+```
+
+It prints the deals won, lost and unknown, the range and its 95% interval, and the time taken. `--from K` starts at deal K, `--limit M` sets the positions a deal (1,000,000 unless given; a larger limit settles more deals and takes longer), and `--solve all` solves every game. Copy the figures into your file's `odds`, and say in `source` that they are Dog Watch's solver's, with the deals, the limit and the date.
+
+Say where the figure comes from in `source`. A test holds every figure in Dog Watch's own files to a fresh solve of the first 100 deals, within three standard errors (`every_stated_figure_holds_on_a_small_sample`), and every `CarefulHand` and `Floor` figure to a fresh survey; `dogwatch --survey 10000` runs the automatic players' survey for every game.
 
 ## The checks a file must pass
 
@@ -204,10 +217,11 @@ Dog Watch refuses a file, with the reason, when:
 - `home: Heap` and a stock with `deals_to: Home` are not given together;
 - `home: Intervals` has a step outside 1 to 12, a stripped deck, steps that do not fill the pack, or no `wrap: true` and `base: Ranks`;
 - `base: Ranks` does not name one rank of the deck for each foundation;
+- `base: Chosen` is given without `home: UpBySuit` and `wrap: true`;
 - a `layout` is given without `deal: Layout`, or `deal: Layout` without a layout; the layout's places are not as many as `columns`; or a place is covered by itself, by a place before it, or by a number past the last;
 - `home: Pairs` has a total outside 2 to 26;
 - `top_up` is given with a stock that does not turn onto a waste;
-- `odds` gives a chance outside 0 to 1;
+- `odds` gives a chance outside 0 to 1, or an `unknown` below 0 or that comes, with `chance`, to more than 1;
 - its name is already taken.
 
 ## Sharing your games
@@ -222,4 +236,4 @@ The engine grows as games ask for more, always as a field with a default, never 
 - **Pairs of three or more ranks**, as Elevens takes a jack, queen and king together.
 - **Fans**: eighteen piles of three, too many to stand side by side at 80 columns, and a redeal that gathers and shuffles the table (La Belle Lucie, an open packer).
 - **A grid with gaps**, cards moved into a space after the card one lower of their suit (Montana, also called Gaps, Parlett's open non-builders).
-- Foundations that build down, piles that build up, and a stock turned face up (Thoughtful Klondike).
+- Foundations that build down, piles that build only up, and a stock turned face up (Thoughtful Klondike).
