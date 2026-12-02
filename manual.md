@@ -85,7 +85,7 @@ While the game has the mouse, a drag does not select text; hold `Shift` as you d
 
 ## Cribbage
 
-You play Solaine, the chief of the boat, to 121. She thinks for a moment before each card; any key hurries her.
+You play against Solaine, the chief of the boat, to 121. She thinks for a moment before each card; any key hurries her.
 
 - Each of you is dealt six and lays two in the dealer's crib. The cut is turned; a jack cut is heels, two for the dealer.
 - In the play you lay cards in turn, the count never past 31. Fifteen or 31 scores two, a pair two, three alike six, four alike twelve, a run one a card.
