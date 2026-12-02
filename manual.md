@@ -1,0 +1,583 @@
+---
+title: The manual
+summary: Every key, order and table in Dog Watch, and every game with its rules and odds.
+---
+
+# Dog Watch
+
+Dog Watch is the crew's card games aboard a ghost boat: cribbage, the Navy's favourite, against Solaine, the chief of the boat, and games of patience for a quiet corner of the mess table. It runs in a terminal beside your work, waits when you are elsewhere, and shows its workings: every deal's seed, every game's odds, and the cards you have not yet seen.
+
+This manual is in the game: `?` at any table opens that table's help, and `h` there opens this. The same text is `docs/manual.md` in the source.
+
+## Starting
+
+`dogwatch` opens the menu. A game you left is kept, and Continue takes you back to it.
+
+- `--screen-reader` plays in plain lines of text, for a screen reader (see "The screen-reader mode").
+- `--speak` turns speech on, as the Options page does (see "Speech").
+- `--ascii` draws the cards and the screen in plain ASCII, and `--mono` uses no colour, for this run (see "Cards and colour"). `--cards unicode` or `--cards ascii`, and `--colour full`, `--colour 256` or `--colour mono`, name either one.
+- `--no-guides` hides the point guides at the cribbage board for this run, and `--guides` shows them (see "Cribbage").
+- `--game NAME` sits you down at a game straight away: `--game freecell`.
+- `--seed SEED` deals that seed: a number, or a seed in hex as the header shows it.
+- `--data DIR` reads the built-in games from another folder.
+- `--survey` plays thousands of games with a careful hand and prints the figures: cribbage's, and how often Amazons and its variant come out.
+
+## The menu
+
+The menu opens first, and `Esc` or `q` at any table brings it back, your game kept.
+
+- **Continue** goes back to the game in progress.
+- **Cribbage** sits you down at the board.
+- **Patience** lists every patience by its family, after David Parlett's grouping of the patiences (packers, builders, spiders, planners and the rest), with a line on what makes each family; beside the list, the game chosen: its description, its family, odds, your record and its rules. Your own games join their family, or stand under YOUR OWN if they name none.
+- **Lessons**: Solaine, the chief of the boat, teaches the mess table and cribbage a step at a time, as she teaches the trainer's first lessons in Ghost Boat. Each lesson says what to do and how, in the log and at the foot of the screen; when you have done it, she has her word and the next step comes up. Another game ends a lesson; take it again from here at any time. A lesson finished is marked done on the Lessons page and counted in your records; finish them all and Solaine signs you off for the mess table. In the second, you only watch: Solaine plays both hands of one deal and calls it as she goes. She goes a step at a time and waits for you: before she plays your hand she shows her choice (the two she throws to the crib light up; the cursor moves to the card) and says it; when she plays her own card it stays lit; and each count of the show comes on its own. Press `a` (acknowledge, as in Ghost Boat; Enter does the same) to go on. Space pauses; the log, help and the themes work as ever. In the fifth, the show, you watch again: Solaine plays two hands and counts every hand and crib aloud, a score at a time, lighting the cards that make each score, and you press `a` for each. The point guides are always on in a lesson.
+- **Records** shows your record at every game.
+- **Options** sets the colours, the cards' style and the colour mode, who keeps you company at the table, whether she speaks, the mouse, and the point guides.
+- **Quit** leaves; the game in progress is kept for next time.
+
+The menu's keys are Ghost Boat's: `↑` and `↓` choose, and `Enter`, `Space` or `→` picks. `Esc` or `q` goes back a page, and on the main menu `q` quits. On Options, `←` and `→` change the setting chosen, and on Colours they step through the palettes. In the list of palettes, `↑` and `↓` show each in turn, round from the last to the first, `PgUp` and `PgDn` jump a group, `Enter` keeps the palette shown and `Esc` puts back the one you had. From any page, `?` or `F1` opens this manual and `T` the palettes. A click chooses an entry and a second click picks it. The clocks stop while the menu is open.
+
+## Keys, orders and the mouse
+
+Everything can be done three ways: by keys, by typed orders, and by the mouse. Each is complete in itself; the mouse is a shortcut, never the only way.
+
+### At a patience
+
+- The arrows move the cursor; the number keys jump to a column. Where the foundations fill the top row (Amazons, Calculation, Canfield), the reserve, the stock and the waste sit at its right end. In orders, Canfield's reserve is `reserve` (`reserve to 2`, `reserve up`).
+- At Pyramid and TriPeaks the cards lie in a layout, each row over the one above: a card is free when no card lies over it. The arrows move among the free cards and the stock, the waste and home, as they are drawn; the number keys jump to the free cards, counted from the left. In orders, a place is its number, row by row from the top: `22 to 27`, `25 up`; `look` reads the numbers out.
+- `Enter` picks cards up and puts them down, as Ghost Boat's `Enter` acts on what is chosen; `Esc` puts them back.
+- `d` draws from the stock; at Amazons and Spider, deals a row; at Golf and TriPeaks, turns a card onto the heap; at Pyramid, turns the stock's face-up top onto the waste. At Calculation it turns one card, which must be placed before the next.
+- `f` sends the card under the cursor up to its foundation (at Spider, a whole suit; at Golf and TriPeaks, onto the heap; at Pyramid, a king alone); `a` sends up every card that can go. At Pyramid, `Enter` on a free card and `Enter` on its partner take the two away.
+- `u` takes a move back.
+- `N` (Shift-n) deals a new game, from a fresh seed; the Shift keeps a stray key from throwing a deal away. The order `next` deals the next numbered deal, and `deal 45` a deal by its number. `g` goes to the next game.
+- `l` opens the whole log, as at Ghost Boat's console; the arrows scroll it, and `l` or `Esc` closes it. The clocks wait while it is open.
+- `Space` pauses the clocks, and again carries on, at every table, as in Ghost Boat; `m` hushes Luna.
+- `T` opens the themes over the table, as in Ghost Boat: the arrows show each palette on the table as you choose it, `Enter` (or a click, or its number) keeps it, and `Esc` puts the colours back. The clocks wait while it is open. Options, Colours, has the same list.
+- `M` lists every action at the table with its key, as Ghost Boat's `M` does; `Enter`, a row's number or a click does it.
+- `?` opens the help, and `h` there the whole manual; `F1` opens the manual at once. `Esc` or `q` opens the menu.
+
+The keys for the table on show are along the foot, as on Ghost Boat's console; a click on one presses it.
+
+### At the cribbage board
+
+- Left and right move the cursor along your hand.
+- `Enter`, or `1` to `6`, chooses a card for the crib or plays it; `c` lays the two chosen in the crib, and `Esc` takes them back.
+- `n` deals the next hand; `N` (Shift-n) starts a new game at any moment, from a fresh seed.
+- `g`, `l`, `Space`, `M`, `m`, `T`, `?`, `F1`, `Esc` and `q` as at a patience.
+
+### Orders
+
+`:` opens the order line at the foot of the screen (at a table `Enter` acts on the cards, as Ghost Boat's acts on what is chosen); `↑` brings back an order given before. An order refused says why.
+
+- At a patience: `7 to 3`, `waste to 4`, `cell 1 to 4`, `3 up`, `up`, `all up`, `draw`, `undo`; at Pyramid, `22 to 27` (a pair), `waste to 23` and `stock to waste`.
+- At the board: `discard 5h jc` or `crib 1 4`, `play 7d` (or just `7d`, or `3` for your third card), `go`.
+- A card is its rank and suit: `a`, `2` to `10` or `t`, `j`, `q`, `k`, then `c`, `d`, `h` or `s`.
+- At any table: `deal`, `deal 42` (a deal by its number or seed), `seed`, `game klondike`, `records`, `theme gold key`, `fetch the dog`, `fetch the cat`, `pause`, `hush`, `help`.
+- In FreeCell: `deals microsoft` and `deals strong` (see "Deals and seeds").
+
+### The mouse
+
+- In the menu, a click chooses an entry so its description shows, and a second click picks it; the wheel scrolls.
+- At a patience, a click picks cards up and puts them down, as `Enter` does; a click on the stock draws, except at Pyramid, where the stock's top card is picked up like any other.
+- At the board, a click on a card in your hand chooses it for the crib or plays it.
+- A right click is `Esc`.
+
+While the game has the mouse, a drag does not select text; hold `Shift` as you drag (`Option` in many Mac terminals), or turn the mouse off in Options.
+
+## Cribbage
+
+You play Solaine, the chief of the boat, to 121. She thinks for a moment before each card; any key hurries her.
+
+- Each of you is dealt six and lays two in the dealer's crib. The cut is turned; a jack cut is heels, two for the dealer.
+- In the play you lay cards in turn, the count never past 31. Fifteen or 31 scores two, a pair two, three alike six, four alike twelve, a run one a card.
+- When neither can play, the last to play takes one for the go and the count starts again; the last card of all takes one, unless it made 31.
+- In the show each hand counts with the cut: fifteens two each, pairs two, runs one a card, a flush four (five with the cut), and nobs, the jack of the cut's suit, one. The dealer's crib counts last, its flush only with all five.
+- First to 121 wins. A loser short of 91 is skunked.
+
+**The count at the show.** As each hand is counted, in cribbage's order (the pone's hand, the dealer's, then the crib), its total appears at the right end of its row: Solaine's beside her cards, the crib's beside the crib, yours beside yours. Where the screen has room, the count is written under the cards as players say it, each score with the count so far: "fifteen 2, fifteen 4, a pair 6, his nobs 7". At 80 by 24 there is room for the totals alone; the log keeps every count in full.
+
+**Point guides.** On for a new player; Options, Point guides, turns them off, and `--no-guides` hides them for one run. They teach the count as you play, and say only facts, never which card to choose:
+
+- In the play, on your turn, beside your hand: what each card would score played now, by its number (`1 15 for 2`, `2 pair for 2`, `3 31 and run of 3 for 5`, `4 go for 1`); the count it would make if it scores nothing (`makes 21`); or that it would pass 31 (`over 31`). The go and the last card are shown only when they are certain, once Solaine has no cards left.
+- At the discard, in CARDS: a table of what the four you keep would score by the cards alone, before the cut, for every two you could lay away, the two at row and column by their numbers; the two you have chosen are in brackets. `Best keep` above it is a different figure: the best keep's average over every card that could be cut. The table counts fifteens, pairs, runs and a flush of four; nobs waits on the cut.
+- At the show: the whole count, even where only the totals would fit; where a row has no room under its cards, its count goes to CARDS, said fast ("fifteen 2, 4, 6, a pair 8").
+
+With the guides on, the words for the card under the cursor say what it would score too. Solaine's lessons always show them; Iron mode, when it comes, never will.
+
+At the board each hand has a pane of its own: Solaine's, her cards face down; THE PLAY, with the cut, the crib, the count and the pile; and YOUR HAND, numbered for the keys. The CARDS window keeps the score as bars, your hand, the cut and the count, the pile, and what you can work out: the best keep's average worth while you choose, and how many cards you can play and how many are unseen in the play. When the screen is large enough, about 100 by 34, the board itself has a window of its own, BOARD, under CARDS: four streets of thirty holes, a row each for you and Solaine, the street from 91, past the skunk line, marked. Each player's front peg is ● and the back peg ○, leapfrogging as on a real board, moving as the log tells each score.
+
+## The games of patience
+
+Each patience is one file in Dog Watch's `data/games` folder, and you can write your own (see "Your own games"). The games are grouped in families, as David Parlett groups the patiences in *The Penguin Book of Patience* (1979): by how much of the pack is in sight (closed, open, or half-open, hidden at first and open by the end) and by how the cards are built (builders build up on the foundations; packers pack down on the table first; reserved games feed the table from a reserve). These are the games on the table now:
+
+### Simple packers
+
+Pack the piles down, turn the hidden cards over, and draw from the stock for more.
+
+#### Klondike
+
+Klondike is the patience most people simply call solitaire: one player, one deck, and the aim of sending all fifty-two cards up to four foundations, one for each suit, from the ace to the king.
+
+Seven piles are dealt, only the top card of each face up. You build down the piles in alternating colours, a red six on a black seven, turning the hidden cards over as you clear them, and draw from the stock when you are stuck.
+
+Its rules were first printed in Hoyle's Games in 1907, and Windows made it famous from 1990.
+
+Many deals can be won, but not all, and some only with care: think before you turn a card over.
+
+- Build the seven columns down in alternate colours: a red six on a black seven.
+- A run that builds moves as one, and only a king, or a run from a king, goes to an empty column.
+- d turns one card from the stock onto the waste; when the stock is empty, the waste goes round again.
+- Send every card home, by suit from the ace up to the king, to win.
+
+Odds: 90.5% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games (JAIR; arXiv 1906.12314): 90.480% ± 0.116% of deals drawing one, the stock gone round as often as needed.
+
+Sources: Wikipedia, "Klondike (solitaire)" (https://en.wikipedia.org/wiki/Klondike_(solitaire)), read 2026-11-30; its facts in our own words.
+
+#### Klondike, draw three
+
+Klondike is the patience most people simply call solitaire: one player, one deck, and the aim of sending all fifty-two cards up to four foundations, one for each suit, from the ace to the king.
+
+Seven piles are dealt, only the top card of each face up. You build down the piles in alternating colours, a red six on a black seven, turning the hidden cards over as you clear them, and draw from the stock when you are stuck.
+
+Its rules were first printed in Hoyle's Games in 1907, and Windows made it famous from 1990.
+
+This is Klondike drawing three: the stock turns three cards at a time and only the top one plays, so a card you want can hide under others. It is the harder game.
+
+- Build the seven columns down in alternate colours: a red six on a black seven.
+- A run that builds moves as one, and only a king, or a run from a king, goes to an empty column.
+- d turns three cards onto the waste, and only the top one of the three plays. When the stock is empty, the waste goes round again.
+- Send every card home, by suit from the ace up to the king, to win.
+
+Odds: 81.9% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games (JAIR; arXiv 1906.12314): 81.945% ± 0.084% of deals drawing three, the stock gone round as often as needed.
+
+Sources: Wikipedia, "Klondike (solitaire)" (https://en.wikipedia.org/wiki/Klondike_(solitaire)), read 2026-11-30; its facts in our own words.
+
+#### Forty Thieves
+
+Forty Thieves is a big, hard patience for two decks: forty cards dealt face up in ten columns of four, and the other sixty-four in the stock.
+
+You build down the columns by suit, one card at a time, and send the cards up to eight foundations, two for each suit, from the ace to the king. The stock is turned once, a card at a time; there is no second pass. An empty column takes any card, and every game turns on making one.
+
+It is old. Annie Henshaw printed it in 1870, saying it had been a favourite of Napoleon on St Helena, and it is still called Napoleon at St Helena; David Parlett, after Ross and Healey, says the records of those years do not bear the story out. Its American names are Forty Thieves and Big Forty.
+
+Hoyle's gives about one game in ten as won. Long enough to fill a dog watch, and then some.
+
+- Two decks. Ten columns of four cards, all face up; the other sixty-four make the stock.
+- Build the columns down by suit, one card at a time: a six of hearts on the seven of hearts. Any card goes to an empty column.
+- d turns one card from the stock onto the waste, and its top card plays. The stock goes through once only.
+- Send all 104 cards home, to eight foundations by suit from the ace up to the king, to win.
+
+Odds: At least 0.4% of deals can be won: Dog Watch's simple automatic player wins that many, and a thinking player wins more. Source: Dog Watch's survey: the automatic player won 38 of 10,000 deals (0.38% ± 0.06%), a floor; Hoyle's (Morehead, 2001) puts good play at about 1 in 10.
+
+Sources: Wikipedia, "Forty Thieves (card game)" (https://en.wikipedia.org/wiki/Forty_Thieves_(card_game)), read 2026-12-01, citing Henshaw (1870), Cadogan (1874), Parlett (1990) and Morehead's Hoyle's Rules of Games (2001); its facts in our own words.
+
+Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
+
+### Reserved packers
+
+Pack the piles down and feed them from a reserve; clearing the reserve is the game.
+
+#### Canfield
+
+Canfield is a patience with a reserve to beat. Thirteen cards are dealt into a reserve, only the top one face up; the next card starts the first foundation; four more start four piles, and the rest make the stock.
+
+The foundations build up by suit from the rank of that first card, round the corner from king to ace: start on a seven and a foundation runs seven to king, then ace to six. The other three foundations start with the other cards of that rank as they come. The piles build down in alternating colours, a king on an ace too, and only a whole pile moves. A pile left empty is filled at once from the reserve. The stock is turned three at a time, as often as you like.
+
+Mary Whitmore Jones printed it in England in 1891 as Demon Patience, and in Britain it is still the Demon. In America it took the name of Richard Canfield, who kept a gaming house at Saratoga Springs, though some think the game his house dealt was Klondike.
+
+It comes out rarely: about one game in thirty is the figure usually given. Every card turned out of the reserve is a small victory.
+
+- A reserve of thirteen cards, only the top one face up; one card to start the first foundation; four piles of one card; the other thirty-four make the stock.
+- The foundations build up by suit from the first card's rank, round the corner from king to ace. The other three start with cards of that rank.
+- Build the piles down in alternate colours, a king on an ace too. Only a whole pile moves. No card comes back down from home.
+- The reserve's top card plays home or onto a pile. A pile left empty is filled from the reserve at once; once the reserve is gone, any card may fill it.
+- d turns three cards onto the waste, and only the top one plays. When the stock is empty, the waste goes round again, as often as you like.
+- Send all fifty-two home to win.
+
+Odds: 67.6% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games (JAIR 85, 2026; arXiv 1906.12314), Table 2: Canfield with whole-pile moves, 67.562% ± 0.034%, every card known. Wikipedia gives about 1 in 30 as the figure usually quoted for play.
+
+Sources: Wikipedia, "Canfield (solitaire)" (https://en.wikipedia.org/wiki/Canfield_(solitaire)), read 2026-12-01, citing Parlett (1979, 1987) and Morehead and Mott-Smith (2001); its facts in our own words.
+
+Sources: The rules as Blake and Gent tabulate Wolter's (2014) Canfield, with their whole-pile variant: JAIR 85 (2026), arXiv 1906.12314, Tables 2 and 6. A space is filled from the reserve while it lasts; then by any card, the waste's included, at the player's choice (Wolter), not only from the waste.
+
+Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
+
+#### Canfield, one at a time
+
+Canfield is a patience with a reserve to beat. Thirteen cards are dealt into a reserve, only the top one face up; the next card starts the first foundation; four more start four piles, and the rest make the stock.
+
+The foundations build up by suit from the rank of that first card, round the corner from king to ace: start on a seven and a foundation runs seven to king, then ace to six. The other three foundations start with the other cards of that rank as they come. The piles build down in alternating colours, a king on an ace too, and only a whole pile moves. A pile left empty is filled at once from the reserve. The stock is turned one card at a time, as often as you like.
+
+Mary Whitmore Jones printed it in England in 1891 as Demon Patience, and in Britain it is still the Demon. In America it took the name of Richard Canfield, who kept a gaming house at Saratoga Springs, though some think the game his house dealt was Klondike.
+
+This is Canfield turned one card at a time, as often as you like: every card of the stock comes within reach, so it comes out far more often than the classic, turned three at a time.
+
+- A reserve of thirteen cards, only the top one face up; one card to start the first foundation; four piles of one card; the other thirty-four make the stock.
+- The foundations build up by suit from the first card's rank, round the corner from king to ace. The other three start with cards of that rank.
+- Build the piles down in alternate colours, a king on an ace too. Only a whole pile moves. No card comes back down from home.
+- The reserve's top card plays home or onto a pile. A pile left empty is filled from the reserve at once; once the reserve is gone, any card may fill it.
+- d turns one card onto the waste. When the stock is empty, the waste goes round again, as often as you like.
+- Send all fifty-two home to win.
+
+Odds: At least 20.5% of deals can be won: Dog Watch's simple automatic player wins that many, and a thinking player wins more. Source: Dog Watch's survey: the automatic player won 2,049 of 10,000 deals (20.49% ± 0.40%), a floor. Wolter (2013) found 89% to 92% of the first 10,000 deals winnable with every card known, where parts of piles may move.
+
+Sources: Wikipedia, "Canfield (solitaire)" (https://en.wikipedia.org/wiki/Canfield_(solitaire)), read 2026-12-01, citing Parlett (1979, 1987) and Morehead and Mott-Smith (2001); its facts in our own words.
+
+Sources: The rules as Blake and Gent tabulate Wolter's (2014) Canfield, with their whole-pile variant: JAIR 85 (2026), arXiv 1906.12314, Tables 2 and 6. A space is filled from the reserve while it lasts; then by any card, the waste's included, at the player's choice (Wolter), not only from the waste.
+
+Sources: Jan Wolter, Experimental Analysis of Canfield Solitaire (politaire.com/article/canfield.html, 2013), read 2026-12-01: the stock turned one at a time with unlimited passes, the redeals this file takes.
+
+Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
+
+### Half-open packers
+
+No stock: some cards start hidden, and every one comes into sight as you dig.
+
+#### Yukon
+
+Yukon is a cousin of Klondike with no stock at all: every card is dealt into seven columns at the start, the hidden ones under five face-up cards in each column but the first.
+
+You build down in alternating colours, as in Klondike, and send the cards up to four foundations by suit from the ace. The difference is in how cards move: any face-up card may be moved with every card lying on it, whether those cards are in order or not, so long as the card you take hold of builds on the column you move it to. Only a king, with whatever is on it, goes to an empty column.
+
+So the game is all digging: free the aces early, turn over the hidden cards, and use the loose groups to get at what is under them. Nothing is left to the turn of a stock.
+
+- Seven columns: the first holds one card face up; each other holds one more face down than the last, then five face up. There is no stock.
+- Build down in alternate colours: a red six on a black seven.
+- Any face-up card moves with every card on top of it, in order or not, if that card builds on the target. Where two cards would fit, the one nearer the face moves.
+- Only a king, with whatever is on it, goes to an empty column.
+- Send every card home, by suit from the ace up to the king, to win.
+
+Odds: At least 14.8% of deals can be won: Dog Watch's simple automatic player wins that many, and a thinking player wins more. Source: Dog Watch's survey: the automatic player won 1,481 of 10,000 deals (14.81% ± 0.36%), a floor under the game's odds.
+
+Sources: Wikipedia, "Yukon (solitaire)" (https://en.wikipedia.org/wiki/Yukon_(solitaire)), read 2026-12-01; its facts in our own words.
+
+Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
+
+### Open packers
+
+Every card face up from the start: nothing is luck once the cards are dealt, only thought.
+
+#### FreeCell
+
+FreeCell is a patience with every card dealt face up from the start: eight columns, and four free cells that each hold one card for a while.
+
+You build down the columns in alternating colours and send the cards up to four foundations, ace to king, by suit. Nothing is hidden, so almost every deal can be won by thinking it through.
+
+Paul Alfille wrote it as a computer game in 1978, on the PLATO system at the University of Illinois, from an older patience, Baker's Game, which Martin Gardner had described in 1968. Windows has carried it since 1995.
+
+Microsoft numbered its deals from 1 to 32,000, and only one of them, 11982, cannot be won; deals microsoft plays them.
+
+- Every card is dealt face up in eight columns. Build them down in alternate colours.
+- Each of the four free cells holds one card, and any card or run may go to an empty column.
+- A run moves only as far as the free cells and empty columns would let you move it one card at a time.
+- Send every card home, by suit from the ace up to the king, to win.
+
+Odds: 99.9988% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Fish (2018), as Blake and Gent give it (arXiv 1906.12314): about 99.9988% of deals. Of Microsoft's 32,000 deals, every one but deal 11982.
+
+Sources: Wikipedia, "FreeCell" (https://en.wikipedia.org/wiki/FreeCell), read 2026-11-30; its facts in our own words.
+
+### Spiders
+
+Build whole suits on the table, king down to ace; a finished suit leaves the table.
+
+#### Spider
+
+Spider is a patience for two decks in which everything is built on the table. Ten columns are dealt, face down but for their top cards, and the other fifty cards wait in the stock.
+
+Any card goes on a card one higher, whatever its suit, but only a run in one suit moves as a whole. When a column ends in a whole suit, king down to ace, it goes home at once. Stuck, you deal a row: one card onto every column, but never while a column is empty. Put all eight suits home to win.
+
+This is Spider in four suits, as David Parlett gives it, and it is hard: Hoyle's puts the chance of a win with good play at about one game in three. With every card known, a solver can win nearly every deal.
+
+Windows brought it to millions with Plus! 98, and Sun had a version for its workstations about 1989.
+
+- Two decks. Ten columns: four of six cards and six of five, only the top card of each face up; the other fifty make the stock.
+- Any card goes on a card one rank higher, of any suit. A run moves as one only while it is all in one suit.
+- Any card or suited run goes to an empty column.
+- d deals a row: one card face up onto every column. No row is dealt while a column is empty, and there are five rows.
+- A whole suit, king down to ace in one suit, at the face of a column goes home with f or a. Send all eight home to win.
+
+Odds: 99.9886% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Robinson (2020), as Blake and Gent give it (JAIR 85, 2026; arXiv 1906.12314, Table 1): 99.9886% ± 0.0114% of deals, every card known. Hoyle's (Morehead, 2001) puts good play without seeing them at about 1 in 3.
+
+Sources: Wikipedia, "Spider (solitaire)" (https://en.wikipedia.org/wiki/Spider_(solitaire)), read 2026-12-01, citing Parlett's The Penguin Book of Card Games (1987) and Morehead's Hoyle's Rules of Games (2001); its facts in our own words.
+
+Sources: The rules as Blake and Gent tabulate Parlett's (1980) Spider: The Winnability of Klondike Solitaire and Many Other Patience Games (JAIR 85, 2026; arXiv 1906.12314), Table 6.
+
+Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
+
+#### Spider, one suit
+
+Spider is a patience for two decks in which everything is built on the table. Ten columns are dealt, face down but for their top cards, and the other fifty cards wait in the stock.
+
+Build down, a card on one a rank higher; a run moves as a whole. When a column ends in a whole suit, king down to ace, it goes home at once. Stuck, you deal a row: one card onto every column, but never while a column is empty. Put all eight suits home to win.
+
+This is Spider with one suit: all 104 cards are spades, eight sets of them, so every run you build is in suit. It is the gentle way in, the one Windows offered first; Spider in four suits is the real thing.
+
+- Two decks, all spades. Ten columns: four of six cards and six of five, only the top card of each face up; the other fifty make the stock.
+- Any card goes on a card one rank higher, and a run moves as one. Any card or run goes to an empty column.
+- d deals a row: one card face up onto every column. No row is dealt while a column is empty, and there are five rows.
+- A whole suit, king down to ace, at the face of a column goes home with f or a. Send all eight home to win.
+
+Odds: At least 14.1% of deals can be won: Dog Watch's simple automatic player wins that many, and a thinking player wins more. Source: Dog Watch's survey: the automatic player won 1,406 of 10,000 deals (14.06% ± 0.35%), a floor under the game's odds.
+
+Sources: Wikipedia, "Spider (solitaire)" (https://en.wikipedia.org/wiki/Spider_(solitaire)), read 2026-12-01, which gives the one-suit variant, usually spades; its facts in our own words.
+
+Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
+
+#### Spider, two suits
+
+Spider is a patience for two decks in which everything is built on the table. Ten columns are dealt, face down but for their top cards, and the other fifty cards wait in the stock.
+
+Build down, a card on one a rank higher; a run moves as a whole. When a column ends in a whole suit, king down to ace, it goes home at once. Stuck, you deal a row: one card onto every column, but never while a column is empty. Put all eight suits home to win.
+
+This is Spider with two suits: the 104 cards are hearts and spades, four sets of each, so a run in suit takes some care but far less than in four. It is the middle game, between one suit and four.
+
+- Two decks, hearts and spades only. Ten columns: four of six cards and six of five, only the top card of each face up; the other fifty make the stock.
+- Any card goes on a card one rank higher, in either suit; only a run of one suit moves as one. Any card or run goes to an empty column.
+- d deals a row: one card face up onto every column. No row is dealt while a column is empty, and there are five rows.
+- A whole suit, king down to ace, at the face of a column goes home with f or a. Send all eight home to win.
+
+Odds: At least 0% of deals can be won: Dog Watch's simple automatic player wins that many, and a thinking player wins more. Source: Dog Watch's survey: the automatic player won 1 of 10,000 deals (0.01% ± 0.01%), a floor only: it rarely untangles two suits. No solver's figure for two-suit Spider was found (Blake and Gent give one only for Spider in four suits, every card known); the higher figures quoted for play, about one deal in five, come from game sites whose methods are not given.
+
+Sources: Wikipedia, "Spider (solitaire)" (https://en.wikipedia.org/wiki/Spider_(solitaire)), read 2026-12-01, which gives the two-suit variant, usually hearts and spades; its facts in our own words.
+
+Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
+
+### Simple builders
+
+Build up from the aces with few choices to make: quick, and mostly up to the cards.
+
+#### Amazons
+
+Amazons is an old, quick patience with a short deck of twenty-eight cards: the ace and the seven to the queen of each suit.
+
+Four cards are dealt in a row below four foundations. Aces go up, and each foundation builds up by suit, ace, seven, eight and on to the queen, taking its cards from the pile below it. When you are stuck you deal a new row of four on top, and when the stock runs out the piles are gathered up and dealt again.
+
+The queen is the highest card, and the game is named for her: the Amazons were the warrior women of Greek legend.
+
+It was printed in Dick's Games of Patience in 1898, played with a piquet pack, and David Parlett calls it the short-deck form of Auld Lang Syne.
+
+- Twenty-eight cards: the ace and the seven to the queen of each suit.
+- Each foundation builds up by suit, ace, then seven to queen, and takes its cards only from the pile directly below it. An ace goes to the leftmost empty foundation from any pile.
+- Nothing builds on the piles. d deals a row, one card onto each pile, but none onto a pile whose foundation is complete; when the stock is out, the piles are gathered left to right and dealt again.
+- Bring all twenty-eight home, the queens on top, to win.
+
+Odds: A careful hand wins 31.5% of deals. Source: Dog Watch's survey: a careful hand won 6,297 of 20,000 deals (31.5%, about 1 in 3).
+
+Sources: Wikipedia, "Amazons (card game)" (https://en.wikipedia.org/wiki/Amazons_(card_game)), read 2026-11-30; its facts in our own words.
+
+#### Amazons, two passes
+
+Amazons is an old, quick patience with a short deck of twenty-eight cards: the ace and the seven to the queen of each suit.
+
+Four cards are dealt in a row below four foundations. Aces go up, and each foundation builds up by suit, ace, seven, eight and on to the queen, taking its cards from the pile below it. When you are stuck you deal a new row of four on top, and when the stock runs out the piles are gathered up and dealt again.
+
+The queen is the highest card, and the game is named for her: the Amazons were the warrior women of Greek legend.
+
+It was printed in Dick's Games of Patience in 1898, played with a piquet pack, and David Parlett calls it the short-deck form of Auld Lang Syne.
+
+This is the harder way: if the stock goes round twice with no card going up, the deal is lost.
+
+- Twenty-eight cards: the ace and the seven to the queen of each suit.
+- Each foundation builds up by suit, ace, then seven to queen, and takes its cards only from the pile directly below it. An ace goes to the leftmost empty foundation from any pile.
+- Nothing builds on the piles. d deals a row, one card onto each pile, but none onto a pile whose foundation is complete; when the stock is out, the piles are gathered left to right and dealt again.
+- The deal is lost when the stock goes round twice with no card going up.
+- Bring all twenty-eight home, the queens on top, to win.
+
+Odds: A careful hand wins 11.6% of deals. Source: Dog Watch's survey: a careful hand won 2,314 of 20,000 deals (11.6%, about 1 in 9), as Anthony's own tests found, about 1 in 10.
+
+Sources: Wikipedia, "Amazons (card game)" (https://en.wikipedia.org/wiki/Amazons_(card_game)), read 2026-11-30; its facts in our own words.
+
+### Reserved builders
+
+Play up from a spread of cards in sight onto the home pile, as the stock allows.
+
+#### Golf
+
+Golf is a quick patience with every card on the table in sight: thirty-five cards dealt face up in seven columns of five, one card turned up to start the heap, and sixteen in the stock.
+
+The bottom card of any column goes onto the heap if it is one rank above or below the heap's top card, whatever its suit: a six or an eight on a seven. Nothing goes on a king, and an ace takes only a two. When no card will go, turn the next card of the stock onto the heap and carry on. Clear all seven columns before the stock runs out to win.
+
+It is called Golf because a game is scored as a round is: a point for every card left on the table, the fewest strokes winning, over nine deals. Hoyle's says it takes more skill than most patiences: choosing which card to play decides the run.
+
+- Seven columns of five cards, all face up. One card starts the heap; the other sixteen make the stock.
+- The bottom card of a column goes onto the heap if it is one rank above or below the heap's top, any suit. Nothing goes on a king, and an ace takes only a two.
+- Nothing builds on the columns. d turns the stock's next card onto the heap; the stock goes through once.
+- Clear all seven columns to win, whatever is left in the stock.
+
+Odds: 26.1% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Jan Wolter, Experimental Analysis of Golf Solitaire (politaire.com, 2013): 26.1% of 100,000 deals, every card known, nothing on a king (his Golf-A).
+
+Sources: Wikipedia, "Golf (patience)" (https://en.wikipedia.org/wiki/Golf_(patience)), read 2026-12-01, citing Parlett's Card Games for One (1994) and Morehead's Hoyle's Rules of Games (2001); its facts in our own words.
+
+Sources: Jan Wolter, "Experimental Analysis of Golf Solitaire" (politaire.com/article/golf.html, 2013-04-11), read 2026-12-01: the traditional rule, nothing on a king, is his Golf-A.
+
+Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
+
+#### Pyramid
+
+Pyramid is a patience of adding up. Twenty-eight cards are dealt face up in a pyramid of seven rows, one card at the top and seven at the base, each row overlapping the one above it. The other twenty-four make the stock.
+
+A card is free when no card lies over it: at the start, only the seven of the base. Take away two free cards whose ranks add up to 13, counting an ace as 1, a jack 11 and a queen 12: a six with a seven, a jack with a two. A king makes 13 alone and goes by itself. Taking cards away frees the ones above them.
+
+The stock's top card lies face up and can make a pair, with a free card of the pyramid or with the top of the waste. Turn it onto the waste when it is no use. The stock goes through once. Clear the whole pyramid to win.
+
+It is old and well loved, and one of the four patiences in Microsoft's Solitaire Collection. It comes out rarely: Morehead and Mott-Smith put the chance of taking away all fifty-two at about one in fifty.
+
+- Twenty-eight cards face up in a pyramid of seven rows, each row overlapping the one above. The other twenty-four make the stock, its top card face up.
+- A card is free when no card lies over it. Take away two free cards whose ranks add up to 13 (an ace is 1, a jack 11, a queen 12): pick one up and put it on the other. A king goes home alone with f.
+- The stock's top card and the waste's top card are free too, and may pair with a card of the pyramid or with each other.
+- d turns the stock's top card onto the waste. The stock goes through once.
+- Clear the pyramid to win, whatever is left in the stock and the waste.
+
+Odds: 8.3% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Michael Keller and Mark Masten, "Pyramid and Giza" (Solitaire Laboratory, solitairelaboratory.com/pyramidgiza.html, revised 2024-06-14): Masten's solver, knowing the order of the stock, cleared the pyramid in 82,735 of 1,000,000 one-pass deals (8.27%, ± 0.05% at 95% by our arithmetic), every card known, a card never paired with the one covering it. Blake and Gent's solver cannot play pairing games (JAIR 85, 2026; arXiv 1906.12314, section 9), so their tables give no Pyramid.
+
+Sources: Wikipedia, "Pyramid (solitaire)" (https://en.wikipedia.org/wiki/Pyramid_(solitaire)), read 2026-12-01, citing Morehead's Hoyle's Rules of Games (2001) and Galt's 101 Great Card Games (1999): the layout, pairs to 13, kings alone, and clearing only the pyramid as a recognised rule (its Relaxed Pyramid); its facts in our own words.
+
+Sources: Michael Keller and Mark Masten, "Pyramid and Giza" (solitairelaboratory.com/pyramidgiza.html, revised 2024-06-14), read 2026-12-01: the stock dealt once, one card at a time; the card turned and the waste's top both available, so they may pair with each other; Morehead and Mott-Smith's estimate of one in fifty.
+
+Sources: The family: Wikipedia files Pyramid among David Parlett's reserved builders, as its "Patience (game)" gives his classes, read 2026-12-01.
+
+#### TriPeaks
+
+TriPeaks is Golf played on three peaks. Twenty-eight cards are dealt in three overlapping peaks of six over a row of ten: the ten face up, the eighteen in the peaks face down until the cards over them are gone. One card starts the heap, and the other twenty-three make the stock.
+
+Play a free card onto the heap if it is one rank above or below the heap's top card, whatever its suit: a six or an eight on a seven, and round the corner, a king or a two on an ace. A run can go on as long as the cards allow, up and down. When no card will go, turn the next card of the stock onto the heap. Clear all three peaks before the stock runs out to win.
+
+Robert Hogue made it in 1989, and it shipped in Microsoft's Windows Entertainment Pack 3; it is one of the four patiences in Microsoft's Solitaire Collection today. Being newer than David Parlett's survey of 1979, it has no place in his list, but it is Golf's kin.
+
+- Twenty-eight cards in three peaks over a row of ten. The ten are face up; a covered card lies face down and turns up when the cards over it are gone. One card starts the heap; the other twenty-three make the stock.
+- A free card goes onto the heap if it is one rank above or below the heap's top, any suit. A king and an ace follow each other, round the corner.
+- Nothing builds on the peaks. d turns the stock's next card onto the heap; the stock goes through once.
+- Clear all three peaks to win, whatever is left in the stock.
+
+Odds: At least 53.2% of deals can be won: Dog Watch's simple automatic player wins that many, and a thinking player wins more. Source: Dog Watch's survey: the automatic player won 5,316 of 10,000 deals (53.16% ± 0.50%), a floor under the game's odds. No solver's figure was found: Blake and Gent's tables (JAIR 85, 2026; arXiv 1906.12314) and Jan Wolter's analyses at politaire.com have no TriPeaks, and Wikipedia's "over 90% of all the games dealt are completely solvable", from Robert Hogue's own analysis, gives no method or source.
+
+Sources: Wikipedia, "Tri Peaks (game)" (https://en.wikipedia.org/wiki/Tri_Peaks_(game)), read 2026-12-01: the layout, the play onto the waste a rank up or down regardless of suit, Robert Hogue in 1989, Windows Entertainment Pack 3; its facts in our own words. It does not say whether the ranks turn the corner; king and ace following each other is the rule of Microsoft's game, as most play it.
+
+Sources: The family: Golf's, the reserved builders of David Parlett's The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01; the game is a decade younger than his list.
+
+### Planners
+
+Every card turned must be placed at once: plan where each will wait for its turn.
+
+#### Calculation
+
+Calculation is a patience of planning, not luck, also called Broken Intervals or Hopscotch, and thought to have come from France. An ace, a two, a three and a four are laid out to start four foundations, and the other forty-eight cards make the stock.
+
+The foundations build up regardless of suit, each by its own step: the first by ones (A 2 3 and on to the king), the second by twos (2 4 6 8 10 Q A 3 5 7 9 J K), the third by threes (3 6 9 Q 2 5 8 J A 4 7 10 K) and the fourth by fours (4 8 Q 3 7 J 2 6 10 A 5 9 K). Each ends on a king.
+
+You turn the stock one card at a time, and each card must go at once either to a foundation or onto one of four waste piles. Only a waste pile's top card plays, and only to a foundation. There is no second pass.
+
+So the whole game is where to put each card: keep a pile for the kings, and lay a card only on one that will be wanted later than it. It rewards care more than almost any other patience.
+
+- An ace, a two, a three and a four start four foundations; the other forty-eight cards make the stock.
+- The foundations build up regardless of suit: the first by ones, the second by twos, the third by threes and the fourth by fours, round past the king, each ending on a king.
+- d turns one card. It must go at once to a foundation, or onto one of the four waste piles (waste to 2); d will not turn the next until it has.
+- Only the top card of a waste pile plays, and only to a foundation. Nothing moves from pile to pile, and the stock goes through once.
+- Send all fifty-two home to win.
+
+Odds: At least 2.2% of deals can be won: Dog Watch's simple automatic player wins that many, and a thinking player wins more. Source: Dog Watch's survey: the automatic player won 221 of 10,000 deals (2.21% ± 0.15%), a floor; Calculation rewards planning that the automatic player does not do.
+
+Sources: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01: Calculation is one of his planners.
+
+Sources: Wikipedia, "Calculation (card game)" (https://en.wikipedia.org/wiki/Calculation_(card_game)), read 2026-12-01: its rules, and its other names, Broken Intervals, Hopscotch and Four Kings; its facts in our own words.
+
+Sources: The rules as Anthony gave them, 2026-12-01, where the sources leave a choice: the stock goes through once.
+
+At every patience the CARDS window gives the table in notation, a line a pile, and what you can know without peeking: the cards home, face down and unseen; the plays open, your undos and your record; how many unseen cards would play at once if they turned up now; and the game's odds beside your own record. The table tells you, once, when a deal is stuck: no play is left and nothing unseen can change that.
+
+## Deals and seeds
+
+Every deal is named by its seed, shown in the header, so it can be played again. A fresh deal's seed comes from your computer's own random source and is shown in hex, in groups of four: `deal 29ed-93fe-47a3-582e`. Type it back to play that deal again; a plain number, `deal 42`, is a deal too. The order `seed` says where the deal came from and how to come back to it, and a won or stuck deal tells you the same.
+
+The cards are shuffled by ChaCha20, the ChaCha cipher at its full twenty rounds, with exactly uniform draws: every order of the deck is as likely as any other. A seed is 64 bits, so there are 2^64 deals, enough for a deal a minute for some 35 trillion years.
+
+In FreeCell, `deals microsoft` switches to Microsoft's 32,000 numbered deals, dealt by Microsoft's own old generator, the weak kind the teaching notes take apart; `deals strong` returns to Dog Watch's own. Deal 11982 is the one that cannot be won.
+
+Each game's odds come with their source: a solver's figure for Klondike and FreeCell, from the literature, and Dog Watch's own survey for Amazons. `records` gives the full sentence and the source.
+
+## The windows
+
+- **TABLE** holds a patience's cards; at the board the hands and the play have panes of their own. Patience cards grow with your terminal: small at 80 by 24, larger at about 100 by 30, larger again at 120 by 40.
+- **CARDS** gives the table in text and the figures beside it.
+- **LOG**, along the foot of the screen as in Ghost Boat, tells what was done and said, by the boat's clock, the newest last.
+- The header names the game, the deal and the moves, then the time this game has run and the boat's clock: `0:00 played · 16:00 aboard`, and, when your computer's time zone can be read, your own time beside it: `16:00 aboard · 23:35 your time`. In the screen-reader mode, `time` says both. The bell strikes on the half hour, as aboard.
+- The foot says what the table last did, and shows the keys or the order line.
+
+## Options
+
+- **Colours.** The palettes all our games share, Ghost Boat's own: the house colours, the fleet's looks, old terminals and home computers. The Themes page shows each as you choose it; `Enter` keeps it, and `Esc` goes back to the one you had. `T` at any table opens it, or give the order `theme` and a name. Luna, Dog Watch's own, is the default and stands at the top; `theme default` brings it back.
+- **At the table.** Luna the cat, the boat's CDO, Cat Duty Officer, or Luna the dog, who has at last turned up for the dog watch. `fetch the dog` and `fetch the cat` change over too.
+- **Luna speaks.** Whether Luna remarks on the game. Her lines never change it; `m` hushes her.
+- **Mouse.** On, the game takes clicks; off, the terminal keeps them, and a drag selects text as usual.
+- **Speech.** On, the computer speaks the game aloud (see "Speech"). Off unless you turn it on.
+- **Voice speed** and **Voice pitch.** How the voice sounds (see "Speech").
+- **Cards.** Unicode or ASCII (see "Cards and colour").
+- **Colour mode.** Full, 256 or mono (see "Cards and colour").
+- **Point guides.** On or off: at the cribbage board, what each card would score, what each keep holds by its cards alone, and the whole count at the show (see "Cribbage").
+
+Your choices are kept between sessions.
+
+## Cards and colour
+
+**Cards** in Options chooses how the cards are drawn. **Unicode**, the default, draws them with box drawing, the suits' own glyphs and their pips in braille. **ASCII** draws them in printable ASCII alone, for a terminal or font without those, a serial line or an old console, or for the look of it:
+
+- Outlines are `+`, `-` and `|`; a back is `#`; an empty place has a dashed outline, `+ - +`.
+- Suits are letters: black suits in capitals, `S` and `C`, red suits in small letters, `h` and `d`. So `7h` is the seven of hearts and `QS` the queen of spades, and red and black differ even with no colour at all. Orders take the same notation.
+- Medium and large cards draw the suit large in ASCII; small cards show its letter.
+- The rest of the screen is ASCII too: the frames, the peg board (`*` the front peg, `o` the back one, `.` a hole), the title, help, the log and this manual. The arrows and `Enter` are named in words (`Up/Down`, `Left/Right`, `Enter`) wherever there is room; in a tight spot an arrow is `^`, `v`, `<` or `>`. The dot between items is `-`.
+
+**Colour mode** chooses how much colour the screen uses. Full colour, **full**, draws the palette as it is. **256** brings each colour to the nearest of a terminal's 256, for a terminal without full colour. Monochrome, **mono**, uses no colour at all: only the terminal's own ink and ground, with bold, dim, reverse video and underline. In mono:
+
+- The cursor is reverse video.
+- A card held, or chosen for the crib, is reverse video and underlined.
+- The card just played at the board, or a watched hand's move, is bold and underlined.
+- Red cards and the bell are bold; empty places, counts and hints are dim.
+- The chosen row of a menu is reverse video.
+
+Everything a colour marks is also said in words or shown by a letter, so nothing is lost. Either card style works with any colour mode.
+
+`--ascii` and `--mono` (or `--cards` and `--colour` with a name) choose for one run, over what Options keeps; a change in Options then replaces the flag and is kept. If the `NO_COLOR` environment variable is set and not empty (no-color.org), the game starts in mono, unless a flag or your choice in Options says otherwise.
+
+## Your own games
+
+Put a game's file in your own games folder, and Dog Watch loads it after its own games the next time it starts: `~/.local/share/dogwatch/games/` on Linux and macOS (or `$XDG_DATA_HOME/dogwatch/games/`), `%APPDATA%\dogwatch\games\` on Windows. Copying one of Dog Watch's own from `data/games` and changing a few fields is the quickest start: a variant is only values, and each built-in file says in its comments which of its fields make it differ from Klondike. A file that will not load is named in the log with the reason. `docs/game-files.md` is the guide, family by family, and the full reference.
+
+## Your records as a spreadsheet, a page and a Gemini page
+
+Your records are kept in `records.ron`, and, each time the game is kept, also in `records.csv` beside it in your data folder: a row a game, cribbage first, with how many you have played and won, your streaks, best times and fewest moves, and cribbage's skunks and best hands. A column that does not apply to a game is empty. Any spreadsheet opens it.
+
+The same records are written as `records.html`, a page in your colours that any browser opens and prints, and `records.gmi`, a gemtext page for a Gemini capsule. Each says it was written by Dog Watch, and Dog Watch replaces only its own: a file of yours with either name is left alone, and the game says so once.
+
+## Luna's lines
+
+Both Lunas' lines are in `data/luna.ron`: a list of lines for each moment at the table (a deal, a refused move, a win, the bell and the rest), for the cat and for the dog, with a note at the top on each one's character. To rewrite them, or put them in another language, copy the file to your data folder (`~/.local/share/dogwatch/luna.ron` on Linux) and change the lines: the game reads yours first. Every moment needs at least one line, and every line must be a whole sentence; if your file does not read, the game says why in the log and Luna keeps her own lines.
+
+## Your own log entries
+
+`log` and your own words writes them into the log as your line, capitals and all, as a captain keeps a log in Ghost Boat: `:log Solaine owes me a grog`. It shows as `CAPTAIN` in the log, and it is also kept in `logbook.md` in your data folder (`~/.local/share/dogwatch` on Linux), plain Markdown that any editor reads, one line an entry with the date, the boat's time and the game. The logbook only grows: an entry once written is never rewritten. `log` and a number alone is not an entry: in the screen-reader mode it says that many lines again.
+
+## The screen-reader mode
+
+`dogwatch --screen-reader` plays in plain lines under an `Order:` prompt, with cards in words: "the seven of hearts". Every order works as on the screen, and every order is answered in words. Some orders are for this mode:
+
+- `look` reads the whole table; `score`, `hand`, `count` and `time` read their parts.
+- `help` reads the orders and the table's rules; `manual` reads this manual.
+- `again` says the last thing again; `log` says the last five lines again, and `log 12` the last twelve.
+- `quit` keeps the game and stops.
+
+## Speech
+
+With **Speech** on in Options, or the game started with `--speak`, the computer speaks the game aloud in its own voice: the log's news as it comes, the answer to every order, and **what is under the cursor** whenever it moves, in the same words as the screen-reader mode. At a patience it says the pile's top card first, then where it is and what lies under it, and whether the card can go home now: "Seven of hearts, on column 3: 2 more face up, 1 face down." At the board it says the card, its place in your hand, whether it is chosen for the crib, and in the play what it would make the count. In a menu it says the chosen row and its place: "Options. 4 of 6."
+
+Any key cuts the voice short, so arrowing quickly says only where you stop. **F2 or Ctrl-R says the last thing again**, from anywhere, even while you type an order; Ctrl-R is for keyboards with no function keys, such as a Mac laptop's (where F2 needs Fn) or an iPad's. The clocks wait while the voice speaks, ten seconds at most, so the game never runs ahead of the words. **Voice speed** and **Voice pitch** in Options set how it sounds, from -100 to +100; 0 is the computer's own.
+
+It uses the computer's own speech command: `spd-say` on Linux, from speech-dispatcher, which most desktops install; `say` on a Mac. Where there is none, the game says so once in the log and stays silent. The voice speaks on the computer the game runs on, so play on your own computer to hear it, not over SSH.
+
+The full screen does not yet read its windows (help, the manual, the whole log) as they scroll; the screen-reader mode reads all of them.
+
+## Where things are kept
+
+In your data folder (`~/.local/share/dogwatch` on Linux and macOS, `%APPDATA%\dogwatch` on Windows): `save.ron`, the game in progress as its seed and your moves; `records.ron`, your records; `settings.ron`, your options; and `games/`, your own games. A file that will not read is set aside, never lost, and the log says so.
+
+## For the curious
+
+The workings are written down for anyone who wants to check them. In the source, `docs/teaching/` explains the probability, the random generators and the algorithms, with exercises against the code, and `docs/math/` proves the claims: the shuffle exactly uniform, the odds of an unseen card, cribbage's scoring and its 29, and the survey's margins.
