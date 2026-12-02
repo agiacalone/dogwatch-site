@@ -189,6 +189,10 @@ def check_contrast():
     hexes = {k: v["$value"]["hex"] for k, v in tokens.items() if isinstance(v, dict) and "$value" in v}
     css = open(os.path.join(SITE, "assets", "css", "site.css"), encoding="utf-8").read()
     text = re.search(r"--text:\s*(#[0-9a-fA-F]{6})", css).group(1)
+    # The site's own accent, where the stylesheet sets one in place of the token.
+    own = re.search(r"--accent:\s*(#[0-9a-fA-F]{6})", css)
+    if own:
+        hexes["accent"] = own.group(1)
     bg = hexes["bg"]
     well = mix(hexes["frame"], bg, 0.40)
     stripe = mix(hexes["frame"], bg, 0.21)
@@ -202,6 +206,7 @@ def check_contrast():
         ("the screen-reader session (text on the well)", text, well, 4.5),
         ("table rows (text on a stripe)", text, stripe, 4.5),
         ("links under the cursor (caution)", hexes["caution"], bg, 4.5),
+        ("window titles (accent)", hexes["accent"], bg, 4.5),
         ("bullets and link underlines (accent, decoration)", hexes["accent"], bg, 3.0),
         ("the focus ring (caution, non-text)", hexes["caution"], bg, 3.0),
     ]

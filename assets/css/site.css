@@ -33,7 +33,7 @@ layout: null
   --text: #be9ae6;    /* the site's own body text, not a token: about 8.5:1 on the ground */
   --value: {{ lu.value["$value"].hex }};
   --caution: {{ lu.caution["$value"].hex }};
-  --accent: {{ lu.accent["$value"].hex }};
+  --accent: #5ec27f;  /* the site's own green, not a token: Luna's collar stays purple in the game (Karly, 2026-12-02: "more green") */
   --red: {{ lu.red["$value"].hex }};
   --blue: {{ lu.blue["$value"].hex }};
   /* Two shades between the ground and the frames, for code and table rows. */
@@ -55,7 +55,7 @@ body {
 
 ::selection { background: var(--value); color: var(--bg); }
 
-a { color: var(--value); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+a { color: var(--value); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 0.12em; text-underline-offset: 0.2em; }
 a:hover { color: var(--caution); text-decoration-color: var(--caution); }
 :focus-visible { outline: 2px solid var(--caution); outline-offset: 2px; }
 
@@ -137,7 +137,7 @@ p kbd, li kbd, dd kbd, figcaption kbd { margin-right: 0; }
   transform: translateY(-50%);
   margin: 0; padding: 0 1ch;
   background: var(--bg);
-  color: var(--value);
+  color: var(--accent);
   font-size: 1em; font-weight: 700; line-height: 1.4;
   letter-spacing: 0.08em; text-transform: uppercase;
   max-width: calc(100% - 4ch);
