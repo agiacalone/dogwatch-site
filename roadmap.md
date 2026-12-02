@@ -18,6 +18,7 @@ The plan as it stands. After each step that adds features comes a step of fixes 
 - **Winnable deals, proved.** A choice to deal only deals the solver has proved can be won.
 - **The day's deal, with no server.** Every player gets the same deal each day, made from the date, offline, and anyone can check how.
 - **The laboratory of chance.** Watch any game again from its seed and its moves. Explore seeds. Look inside the shuffle, step by step, and deal a game by another program's generator to see the difference.
+- **Dice games.** Liar's Dice first, a bluffing game of hidden cups, then backgammon. Every die is an exact, unbiased draw from the same cipher as the cards.
 - **Iron mode,** as Ghost Boat's: the game for real, with no point guides and records of its own.
 - **More games.** La Belle Lucie and Montana. More of the crew at the cribbage board. Hearts, Spades, Gin Rummy, Euchre and Canasta, and Bridge last.
 - **Two players at the cribbage board,** each at their own terminal, and a game by email, on hold for activation.
