@@ -14,7 +14,7 @@ Tokens Community Group's format, the same shape as Ghost Boat's
 docs/tokens.json, with Luna, Dog Watch's own, first. Jekyll reads the file
 when it builds the site, and the stylesheet takes Luna's colours from it.
 
-Each palette's comment in palettes.ron becomes its description.
+Each palette's description is its name; the comments in palettes.ron stay the engine's.
 """
 import argparse
 import json
@@ -105,7 +105,10 @@ def main():
                            "in the nine roles Dog Watch draws with; Luna, Dog Watch's own, first. "
                            "Written by scripts/tokens.py."}
     for p, comment in found:
-        entry = {"$description": comment or p["name"],
+        # The palette's name only: its comment in palettes.ron is the engine's
+        # own note, with dates and the names of games not yet announced, and
+        # the public site shows neither.
+        entry = {"$description": p["name"],
                  "$extensions": {"net.dog-watch": {"name": p["name"], "group": p.get("group", "")}}}
         for token, field, fallback, words in ROLES:
             v = p.get(field) or fallback or (p["value"] if field == "ready" else None)
