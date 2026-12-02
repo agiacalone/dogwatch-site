@@ -1,0 +1,20 @@
+title: Dog Watch
+# The tagline, and the only copy of it: the page titles, the title screen
+# on the home page and the link previews all read it from here. The game
+# carries the same line under its wordmark (crates/tui/src/menu.rs,
+# TAGLINE); scripts/refresh-from-game.sh warns if the two differ.
+description: The smoking lamp is lit. Peg out by eight bells.
+url: https://dog-watch.net
+# No theme: the site draws its own console (assets/css/site.css), in
+# Dog Watch's Luna colours, read from _data/tokens.json at the build.
+exclude:
+  - README.md
+  - LICENSE
+  - scripts
+  - Gemfile
+  - Gemfile.lock
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

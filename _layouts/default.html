@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.url == "/" %}{% assign heading = site.title | append: " · " | append: site.description %}{% else %}{% assign heading = page.title | default: site.title | append: " · " | append: site.title %}{% endif %}
+  <title>{{ heading }}</title>
+  <meta name="description" content="{{ page.summary | default: site.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ heading }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/social.png' | absolute_url }}">
+  <meta property="og:image:alt" content="The Dog Watch title screen: DOG WATCH in block letters and the mess table, in deep purple.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="{{ site.data.tokens.luna.bg['$value'].hex }}">
+  <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/JetBrainsMono-Regular.otf' | relative_url }}" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the notice board</a>
+  <div class="console">
+    <header class="bar">
+      <a class="mark" href="{{ '/' | relative_url }}">DOG WATCH</a>
+      <nav aria-label="Papers">
+        <a href="{{ '/manual.html' | relative_url }}"><kbd>?</kbd> manual</a>
+        <a href="{{ '/deals.html' | relative_url }}"><kbd>d</kbd> deals</a>
+        <a href="{{ '/game-files.html' | relative_url }}"><kbd>g</kbd> your own games</a>
+        <a href="{{ '/roadmap.html' | relative_url }}"><kbd>r</kbd> roadmap</a>
+        <a href="{{ '/accessibility.html' | relative_url }}"><kbd>a</kbd> accessibility</a>
+        <a href="{{ '/#kitty' | relative_url }}"><kbd>k</kbd> the kitty</a>
+      </nav>
+    </header>
+    <main id="main" class="{% if page.url == '/' %}home{% else %}paper{% endif %}">
+      {{ content }}
+    </main>
+    <footer class="foot">
+      <p>Posted on the mess deck by the chief of the boat, by order of <a href="https://github.com/agiacalone">RADM A. Giacalone</a>, COMGHOSTFLT. Dog Watch is a companion to <a href="https://ghost-boat.com">Ghost Boat</a>.</p>
+      <p>Correspondence: <a href="mailto:command@ghost-boat.net">command@ghost-boat.net</a>. The kitty: <a href="mailto:requisition@ghost-boat.net">requisition@ghost-boat.net</a>.</p>
+    </footer>
+  </div>
+  <script>
+    // GitHub's callouts (> [!IMPORTANT]) in the papers: drop the marker and
+    // let the frame say it.
+    document.querySelectorAll('.paper blockquote > p:first-child').forEach(function (p) {
+      var m = p.innerHTML.match(/^\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/);
+      if (!m) return;
+      p.innerHTML = p.innerHTML.slice(m[0].length);
+      p.parentNode.classList.add('callout', m[1].toLowerCase());
+    });
+  </script>
+</body>
+</html>
