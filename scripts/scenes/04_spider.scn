@@ -1,0 +1,4 @@
+# Spider in four suits, deal 6.
+table Spider
+seed 6
+shot spider 100x30

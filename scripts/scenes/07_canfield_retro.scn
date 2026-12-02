@@ -1,0 +1,5 @@
+# Canfield in Breadbin, after the C64.
+table Canfield
+seed 915
+order theme breadbin
+shot canfield-retro 100x30

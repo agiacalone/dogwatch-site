@@ -1,0 +1,123 @@
+[
+  {
+    "name": "hero",
+    "frame": "title",
+    "crop": [
+      3,
+      2,
+      118,
+      7
+    ],
+    "hidden": true,
+    "alt": "The title screen: DOG WATCH in block letters; beside it on the mess table, two cards fanned, the queen of hearts and the ace of spades, a cribbage board with its pegs in, Luna the cat in her purple collar, and a mug of something hot."
+  },
+  {
+    "name": "hero-mark",
+    "frame": "title",
+    "crop": [
+      3,
+      2,
+      45,
+      7
+    ],
+    "hidden": true,
+    "alt": "DOG WATCH in block letters."
+  },
+  {
+    "name": "hero-scene",
+    "frame": "title",
+    "crop": [
+      71,
+      2,
+      118,
+      7
+    ],
+    "hidden": true,
+    "alt": "The mess table: two cards fanned, the queen of hearts and the ace of spades, a cribbage board with its pegs in, Luna the cat in her purple collar, and a mug of something hot."
+  },
+  {
+    "name": "scene-dog",
+    "frame": "title-dog",
+    "crop": [
+      71,
+      2,
+      118,
+      7
+    ],
+    "alt": "The mess table with Luna the dog fetched: the same two cards, the cribbage board and the mug, and in the cat's place a black dog's face in a purple collar.",
+    "caption": "<code>fetch the dog</code>, and Luna the Kelpie takes the cat's place at the table."
+  },
+  {
+    "name": "title-ascii",
+    "frame": "title-ascii",
+    "crop": [
+      3,
+      2,
+      118,
+      7
+    ],
+    "alt": "The title screen in the ASCII card style: DOG WATCH drawn in hash marks; the queen of hearts and the ace of spades as Qh and AS in plus-and-dash outlines; the cribbage board in dots, asterisks and letter o; the cat; the mug; the table's edge a row of equals signs.",
+    "caption": "The same title in the ASCII card style, <code>--ascii</code>: printable ASCII and nothing else."
+  },
+  {
+    "name": "klondike",
+    "frame": "klondike",
+    "alt": "Klondike, deal 45, four moves in, at 100 by 30. TABLE: the stock with 22 cards, the three of hearts on the waste, the ace of spades home, and seven columns, the cards' pips drawn in braille. CARDS beside it gives the same table in text, then the counts: one card home, 19 face down, 41 unseen; 15 of the 41 unseen cards would play now, 37%; Solvable 90.5%. The LOG below: the two of clubs moved from column 5 to column 4, the king of hearts drawn, then the three of hearts.",
+    "caption": "Klondike, deal 45. Type <code>deal 45</code> at the table and you have this deal too."
+  },
+  {
+    "name": "pyramid",
+    "frame": "pyramid",
+    "alt": "Pyramid, deal 99, at 100 by 30: twenty-eight cards face up in seven overlapping rows, the six of clubs at the top and a row of seven at the base; the stock below, showing the queen of clubs, an empty waste and home. CARDS lists the pyramid row by row and gives Solvable 8.3%. Luna the cat in the log: Another deal. I'm thrilled. Can't you tell?",
+    "caption": "Pyramid, deal 99. Pairs that add to 13 leave the table. Solvable 8.3%."
+  },
+  {
+    "name": "spider",
+    "frame": "spider",
+    "alt": "Spider in four suits, deal 6, at 100 by 30: the stock of 50, eight empty home places marked K, and ten columns of face-down cards with one card face up on each. CARDS: 44 face down, 94 unseen, 66 of them would play now, 70%; Solvable 99.9886%.",
+    "caption": "Spider, four suits, deal 6. Solvable 99.9886%, with every card known."
+  },
+  {
+    "name": "crib-discard",
+    "frame": "crib-discard",
+    "alt": "Cribbage against Solaine, game 2183, the discard, at 100 by 34. Your hand: the two of spades, three of clubs, four of clubs, four of diamonds, five of clubs and six of hearts, numbered 1 to 6. CARDS: best keep about 15.6, and a table of what the four cards left would score for every two you could lay away: laying away cards 1 and 2 keeps 12 points. The board of four streets of thirty holes stands under it.",
+    "caption": "The discard. The point guides give what each keep scores. They state facts and never say which two to throw."
+  },
+  {
+    "name": "crib-play",
+    "frame": "crib-play-2",
+    "alt": "Cribbage, game 2183, the play, at 100 by 34. The pile holds the three of spades, four of clubs and five of hearts, count 12. Beside your hand, the point guides: card 1 makes 16; card 2, pair for 2; card 3, run of 4 for 4.",
+    "caption": "The play, with the point guides beside your hand: pair for 2, run of 4 for 4."
+  },
+  {
+    "name": "crib-show",
+    "frame": "crib-show",
+    "alt": "Cribbage, game 2183, the show, at 100 by 34. Each hand's total stands at the end of its row: Solaine's 12 points, your crib 7, your hand 24, and each count is written under its cards in players' words: fifteen 2, fifteen 4, fifteen 6, fifteen 8, a pair 10, a pair 12, a run of three 15, and so on to 24. The score bars: you 33, Solaine 15. Luna the cat in the log: Now that is a hand. I'd purr, but it isn't mine.",
+    "caption": "The show: every count in players' words, and Luna's opinion, which nobody asked for."
+  },
+  {
+    "name": "lesson-show",
+    "frame": "lesson-show",
+    "alt": "A lesson with Solaine, the show, at 100 by 34: Solaine has counted her hand of two jacks, a queen and a king with the five of hearts cut, the count written under it to a run of three 16. The log: COB SOLAINE: A pair is ten: the two jacks. A run of three, thirteen: the jack of hearts, the queen and the king. Another run of three, sixteen: the jack of spades, the queen and the king. At the foot: a goes on.",
+    "caption": "Solaine counts the show aloud, a score at a time, and waits for your <kbd>a</kbd>."
+  },
+  {
+    "name": "freecell-light",
+    "frame": "freecell-light",
+    "alt": "FreeCell, Microsoft deal 11982, in Via Lactea, a light theme, at 100 by 30: dark bronze on pale verdigris; four empty free cells, four empty home places, and eight columns of cards fanned down the table, all face up. The header names it Microsoft deal 11982.",
+    "caption": "FreeCell, Microsoft deal 11982, in Via Lactea, one of the light themes."
+  },
+  {
+    "name": "canfield-retro",
+    "frame": "canfield-retro",
+    "alt": "Canfield, deal 915, in Breadbin, after the Commodore 64: pale blue on deep violet. The ten of hearts starts the first foundation; the reserve of thirteen shows the two of spades; four piles below; Solvable 67.6% in CARDS.",
+    "caption": "Canfield, deal 915, in Breadbin, for the C64 crowd."
+  },
+  {
+    "name": "crib-mono",
+    "frame": "crib-mono",
+    "mono": true,
+    "alt": "Cribbage at 80 by 24 in the ASCII card style and monochrome: no colour at all. Cards are outlined in plus signs, dashes and bars, the backs are hash marks, and the suits are letters: AC, 3d, 5d, Jh, QS, Kd, black suits in capitals and red in small letters. The keep table in CARDS brackets the two chosen, [ 9].",
+    "caption": "<code>--ascii --mono</code> at 80 by 24: no colour, and every meaning still in the letters."
+  }
+]

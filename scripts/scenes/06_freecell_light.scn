@@ -1,0 +1,7 @@
+# FreeCell, Microsoft's deal 11982, the one nobody wins, in Via Lactea,
+# a light theme.
+table FreeCell
+classic
+seed 11982
+order theme via lactea
+shot freecell-light 100x30

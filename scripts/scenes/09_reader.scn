@@ -1,0 +1,8 @@
+# The screen-reader mode at Klondike, deal 45.
+table Klondike
+seed 45
+reader look
+reader 6 up
+reader 5 to 4
+reader 7 to 3
+reader time

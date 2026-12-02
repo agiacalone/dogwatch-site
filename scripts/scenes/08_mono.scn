@@ -1,0 +1,8 @@
+# Cribbage in ASCII and monochrome, at 80 by 24.
+table cribbage
+seed 9
+flags --ascii --mono
+key Enter
+key Right
+key Enter
+shot crib-mono 80x24

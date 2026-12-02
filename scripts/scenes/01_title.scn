@@ -1,0 +1,13 @@
+# The title screen, as the game opens: the DOG WATCH wordmark and the
+# mess-table scene, in Luna's colours; with Luna the dog fetched; and in
+# the ASCII card style.
+table Klondike
+seed 45
+key Esc
+shot title 120x40
+shot title-80 80x24
+order fetch the dog
+shot title-dog 120x40
+order fetch the cat
+flags --ascii
+shot title-ascii 120x40

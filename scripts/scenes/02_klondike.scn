@@ -1,0 +1,8 @@
+# Klondike, deal 45: the deal to share. The ace home, a two moved, a
+# draw or two.
+table Klondike
+seed 45
+order 6 up
+order 5 to 4
+key d x2
+shot klondike 100x30

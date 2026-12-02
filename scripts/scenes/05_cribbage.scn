@@ -1,0 +1,23 @@
+# Cribbage, game 2183 (the regression suite's show): the discard with the
+# table of keeps, the play with the point guides beside the hand, then
+# the show counted under the cards.
+table cribbage
+seed 2183
+shot crib-discard 100x34
+order crib 1 2
+hurry
+shot crib-play-1 100x34
+order 1
+hurry
+shot crib-play-2 100x34
+order 1
+hurry
+shot crib-play-3 100x34
+order 1
+hurry
+shot crib-play-4 100x34
+order 1
+tick 1
+tick 1
+tick 1
+shot crib-show 100x34
