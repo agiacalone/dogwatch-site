@@ -9,7 +9,7 @@
       7
     ],
     "hidden": true,
-    "alt": "The title screen: DOG WATCH in block letters; beside it on the mess table, two cards fanned, the queen of hearts and the ace of spades, a cribbage board with its pegs in, Luna the cat in her purple collar, and a mug of something hot."
+    "alt": "The title screen: DOG WATCH in block letters; beside it on the mess table, two cards fanned, the queen of hearts and the ace of spades, a cribbage board with its pegs in, Luna the cat in profile, facing the cards, her whiskers out and a bell on her purple collar, and a mug of something hot."
   },
   {
     "name": "hero-mark",
@@ -27,13 +27,13 @@
     "name": "hero-scene",
     "frame": "title",
     "crop": [
-      71,
+      70,
       2,
       118,
       7
     ],
     "hidden": true,
-    "alt": "The mess table: two cards fanned, the queen of hearts and the ace of spades, a cribbage board with its pegs in, Luna the cat in her purple collar, and a mug of something hot."
+    "alt": "The mess table: two cards fanned, the queen of hearts and the ace of spades, a cribbage board with its pegs in, Luna the cat in profile, facing the cards, her whiskers out and a bell on her purple collar, and a mug of something hot."
   },
   {
     "name": "scene-dog",
@@ -56,7 +56,7 @@
       118,
       7
     ],
-    "alt": "The title screen in the ASCII card style: DOG WATCH drawn in hash marks; the queen of hearts and the ace of spades as Qh and AS in plus-and-dash outlines; the cribbage board in dots, asterisks and letter o; the cat; the mug; the table's edge a row of equals signs.",
+    "alt": "The title screen in the ASCII card style: DOG WATCH drawn in hash marks; the queen of hearts and the ace of spades as Qh and AS in plus-and-dash outlines; the cribbage board in dots, asterisks and letter o; the cat in profile; the mug; the table's edge a row of equals signs.",
     "caption": "The same title in the ASCII card style, <code>--ascii</code>: printable ASCII and nothing else."
   },
   {
