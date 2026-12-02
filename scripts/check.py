@@ -206,7 +206,7 @@ def check_contrast():
         ("the screen-reader session (text on the well)", text, well, 4.5),
         ("table rows (text on a stripe)", text, stripe, 4.5),
         ("links under the cursor (caution)", hexes["caution"], bg, 4.5),
-        ("window titles (accent)", hexes["accent"], bg, 4.5),
+        ("window titles and the tagline (accent)", hexes["accent"], bg, 4.5),
         ("bullets and link underlines (accent, decoration)", hexes["accent"], bg, 3.0),
         ("the focus ring (caution, non-text)", hexes["caution"], bg, 3.0),
     ]
