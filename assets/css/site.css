@@ -33,7 +33,7 @@ layout: null
   --text: #be9ae6;    /* the site's own body text, not a token: about 8.5:1 on the ground */
   --value: {{ lu.value["$value"].hex }};
   --caution: {{ lu.caution["$value"].hex }};
-  --accent: #5ec27f;  /* the site's own green, not a token: Luna's collar stays purple in the game (Karly, 2026-12-02: "more green") */
+  --accent: #f5a524;  /* the site's own amber, not a token: the sunset of the dog watches, the early evening, and purple's complement (Anthony, 2026-12-02); Luna's collar stays purple in the game. Was Karly's green (#5ec27f, "more green"). */
   --red: {{ lu.red["$value"].hex }};
   --blue: {{ lu.blue["$value"].hex }};
   /* Two shades between the ground and the frames, for code and table rows. */
