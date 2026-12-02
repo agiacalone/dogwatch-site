@@ -36,6 +36,7 @@ The site is built by GitHub Pages with Jekyll, with no theme: it draws its own c
 | `scripts/screens.py` | Turns those cells into HTML text, coloured from the game's own 24-bit colours. |
 | `scripts/tokens.py` | Writes `_data/tokens.json` from Ghost OS's `crates/ui/palettes.ron`. |
 | `scripts/social.sh` | Photographs the title art for `assets/social.png`, with a headless Chromium on 127.0.0.1. |
+| `scripts/pngs.sh OUTDIR NAME...` | Photographs screens as PNG pictures in the site's own stylesheet, for the game's README, which cannot show the HTML screens: `scripts/pngs.sh ../dev/docs/screenshots crib-show klondike`. |
 | `scripts/check.py` | Checks the built site offline: internal links and anchors, headings, landmarks, labels and alt text, and the stylesheet's contrast. |
 
 `scripts/dump.rs` is the piece `game-dump.sh` adds to the scratch copy of the game; the game's own repository is never changed.
@@ -49,6 +50,7 @@ At each release of the game:
 3. **Move the roadmap on.** In `roadmap.md`, the lines under *On trials* fold into *In the game*; the next release's lines take their place, from the changelog's *Unreleased* section; *Coming next* follows the game's `docs/roadmap.md`. Short lines, no version numbers or dates.
 4. **Check the hand-written papers** (`accessibility.md`, `deals.md`) and the home page against the game's manual, `docs/design/comparison.md` and Ghost OS's accessibility description (GO-ACC-001). They describe only what a release build does; only the roadmap looks ahead.
 5. **Build and check.** `docker run --rm -v "$PWD":/srv/jekyll jekyll/jekyll:4.2.2 jekyll build`, then `scripts/check.py`, then `scripts/social.sh` if the title changed.
+6. **The game's README pictures.** `scripts/pngs.sh ../dev/docs/screenshots crib-show klondike`, the two screens at the top of the home page, and commit them in the game.
 
 To change the tagline, edit `description` in `_config.yml` (and the game's `TAGLINE` in `crates/tui/src/menu.rs`, which its title screen shows).
 

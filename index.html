@@ -10,6 +10,8 @@ title: Dog Watch
 </div>
 <p class="tagline">{{ site.description }}</p>
 <p class="ready">16:00 aboard. The first dog watch has the deck.</p>
+  {% include shot.html name="crib-show" %}
+  {% include shot.html name="klondike" %}
 
 <section class="window" aria-labelledby="uniform">
   <h2 id="uniform">Out of uniform</h2>
@@ -40,7 +42,6 @@ FOR ALL HANDS OFF WATCH</p>
   </ul>
   {% include shot.html name="crib-discard" %}
   {% include shot.html name="crib-play" %}
-  {% include shot.html name="crib-show" %}
 </section>
 
 <section class="window" aria-labelledby="lessons">
@@ -80,7 +81,6 @@ FOR ALL HANDS OFF WATCH</p>
   </ul>
   <p>Every game's help gives its rules, its family and its odds. Where a solver has published the share of deals that can be won with every card known, the game shows it as <strong>Solvable</strong>, with its source: Klondike 90.5% (81.9% drawing three), FreeCell 99.9988%, Spider in four suits 99.9886%, Canfield 67.6%, Golf 26.1% and Pyramid 8.3%. For the other games it shows a floor from its own automatic player, or its own survey, and says which. Your own record stands beside the odds.</p>
   <p>The CARDS window beside the table says what you can know without peeking: cards home, face down and unseen, the plays open, and how many unseen cards would play if they turned up now.</p>
-  {% include shot.html name="klondike" %}
   {% include shot.html name="pyramid" %}
   {% include shot.html name="spider" %}
 </section>
