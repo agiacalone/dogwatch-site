@@ -62,7 +62,7 @@
   {
     "name": "klondike",
     "frame": "klondike",
-    "alt": "Klondike, deal 45, four moves in, at 100 by 30. TABLE: the stock with 22 cards, the three of hearts on the waste, the ace of spades home, and seven columns, the cards' pips drawn in braille. CARDS beside it gives the same table in text, then the counts: one card home, 19 face down, 41 unseen; 15 of the 41 unseen cards would play now, 37%; Solvable 90.5%. The LOG below: the two of clubs moved from column 5 to column 4, the king of hearts drawn, then the three of hearts.",
+    "alt": "Klondike, deal 45, four moves in, at 106 by 38, where the cards are drawn at their largest. TABLE: the stock with 22 cards, the three of hearts on the waste, the ace of spades home, and seven columns, each card's suit drawn large in braille dots. CARDS beside it gives the same table in text, then the counts: one card home, 19 face down, 41 unseen; 15 of the 41 unseen cards would play now, 37%; Solvable 90.5%. The LOG below: the two of clubs moved from column 5 to column 4, the king of hearts drawn, then the three of hearts.",
     "caption": "Klondike, deal 45. Type <code>deal 45</code> at the table and you have this deal too."
   },
   {
