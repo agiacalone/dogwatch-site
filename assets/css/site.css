@@ -29,7 +29,12 @@ layout: null
    DejaVu Sans, narrowed to the 0.6 em cell (assets/fonts/DejaVu-LICENSE.txt).
    Without it a Mac draws braille in Apple's braille font, which shows the
    dots that are not raised as hollow rings, so every card showed stray
-   dots. Only U+2800 to U+28FF come from it. */
+   dots. Only U+2800 to U+28FF come from it, and it stands second in the
+   font list, after JetBrains Mono (which has no braille), so the ch unit
+   that sizes every cell is still JetBrains Mono's 0.6 em: first, it made
+   Safari size the cells by a font with no "0", and the frames came out
+   the wrong size (Anthony, 2026-12-03: "the frames on the website are
+   wrongly sized"). */
 @font-face {
   font-family: "Dog Watch Braille";
   src: url("../fonts/DogWatchBraille.woff2") format("woff2");
@@ -51,7 +56,7 @@ layout: null
   /* Two shades between the ground and the frames, for code and table rows. */
   --well: color-mix(in srgb, var(--frame) 40%, var(--bg));
   --stripe: color-mix(in srgb, var(--frame) 21%, var(--bg));
-  --mono: "Dog Watch Braille", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mono: "JetBrains Mono", "Dog Watch Braille", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
