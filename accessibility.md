@@ -17,7 +17,7 @@ Dog Watch is all text, and text can be read aloud. Card games have long had blin
 
 ## Time and pace
 
-- **Nothing is urgent.** The cards wait for an order, and nothing at a table asks for a quick reaction. `Space` pauses the clocks at every table.
+- **Nothing is urgent.** The cards wait for an order, and nothing at a table asks for a quick reaction. `Space` pauses the clocks at the cribbage board; a patience has no pause, and its clocks hold by themselves after a minute with no key.
 - **Lessons go at your pace.** When Solaine plays a hand for you to watch, she shows each move and waits for your `a`.
 - **The point guides,** on for a new player, say what each card would score. They state facts and never choose for you.
 

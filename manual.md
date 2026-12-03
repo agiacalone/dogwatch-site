@@ -49,9 +49,10 @@ Everything can be done three ways: by keys, by typed orders, and by the mouse. E
 - `d` draws from the stock; at Amazons and Spider, deals a row; at Golf and TriPeaks, turns a card onto the heap; at Pyramid, turns the stock's face-up top onto the waste. At Calculation it turns one card, which must be placed before the next.
 - `f` sends the card under the cursor up to its foundation (at Spider, a whole suit; at Golf and TriPeaks, onto the heap; at Pyramid, a king alone); `a` sends up every card that can go. At Chessboard the first card you send home, whatever its rank, sets the start of all four foundations; `a` sends nothing up until you have chosen, and `u` takes the first card back and the choice is free again. At Pyramid, `Enter` on a free card and `Enter` on its partner take the two away.
 - `u` takes a move back. `U` (Shift-u) makes it again: the moves you took back come again in order, the last taken back first, until you make a new move, which clears them. A move made again counts as a move, as it did the first time, and leaves your count of undos as it was. The key bar shows `u/U undo/redo` where it fits on one row; at 80 columns with a stock it has room only for `u undo`, and `M` and `?` list both.
+- `v` turns how CARDS writes the piles: down, each pile a column under the home row as the table draws them, where it fits the window; or across, a line a pile. Down is the default. Options keeps the choice too, as "CARDS piles".
 - `N` (Shift-n) deals a new game, from a fresh seed; the Shift keeps a stray key from throwing a deal away. The order `next` deals the next numbered deal, and `deal 45` a deal by its number. `g` goes to the next game.
 - `l` opens the whole log, as at Ghost Boat's console; the arrows scroll it, and `l` or `Esc` closes it. The clocks wait while it is open.
-- `Space` pauses the clocks, and again carries on, at every table, as in Ghost Boat; `m` hushes Luna.
+- `Space` pauses the clocks at the cribbage board, as in Ghost Boat, and again carries on; any play carries on too. A patience has no pause, since nobody waits on you: its clocks hold by themselves after a minute with no key or click, so time away past that minute does not count. `m` hushes Luna.
 - `T` opens the themes over the table, as in Ghost Boat: the arrows show each palette on the table as you choose it, `Enter` (or a click, or its number) keeps it, and `Esc` puts the colours back. The clocks wait while it is open. Options, Colours, has the same list.
 - `M` lists every action at the table with its key, as Ghost Boat's `M` does; `Enter`, a row's number or a click does it.
 - `?` opens the help, and `h` there the whole manual; `F1` opens the manual at once. `Esc` or `q` opens the menu.
@@ -537,7 +538,7 @@ Sources: Wikipedia, "Calculation (card game)" (https://en.wikipedia.org/wiki/Cal
 
 Sources: The rules as Anthony gave them, 2026-12-01, where the sources leave a choice: the stock goes through once.
 
-At every patience the CARDS window gives the table in notation, a line a pile, and what you can know without peeking: the cards home, face down and unseen; the plays open, your undos (a redo does not count as one) and your record; how many unseen cards would play at once if they turned up now; and the game's odds beside your own record. The table tells you, once, when a deal is stuck: no play is left and nothing unseen can change that.
+At every patience the CARDS window gives the table in notation, a line a pile, the cards in columns (in a narrow window a ten is written T, so the columns still fit), and what you can know without peeking: the cards home, face down and unseen; the plays open, your undos (a redo does not count as one) and your record; how many unseen cards would play at once if they turned up now; and the game's odds beside your own record. The table tells you, once, when a deal is stuck: no play is left and nothing unseen can change that.
 
 ## Deals and seeds
 

@@ -62,7 +62,7 @@
   {
     "name": "klondike",
     "frame": "klondike",
-    "alt": "Klondike, deal 1cec-f10e-fcc4-ee6f, six moves in, at 106 by 38, where the cards are drawn at their largest. TABLE: the stock with 22 cards, the three of diamonds on the waste, the two of spades and the ace of hearts home, and seven columns, the first now empty, each card's suit drawn large in braille dots. CARDS beside it gives the same table in text, then the counts: three cards home, 18 face down, 40 unseen; 16 of the 40 unseen cards would play now, 40%; Solvable 90.5%. The LOG below: the nine of spades moved from column 1 to column 5, the seven of hearts drawn, then the three of diamonds.",
+    "alt": "Klondike, deal 1cec-f10e-fcc4-ee6f, six moves in, at 106 by 38, where the cards are drawn at their largest. TABLE: the stock with 22 cards, the three of diamonds on the waste, the two of spades and the ace of hearts home, and seven columns, the first now empty, each card's suit drawn large in braille dots. CARDS beside it gives the same table in text, each pile a column under the home row as the table draws it, ten written T, then the counts: three cards home, 18 face down, 40 unseen; 16 of the 40 unseen cards would play now, 40%; Solvable 90.5%. The LOG below: the nine of spades moved from column 1 to column 5, the seven of hearts drawn, then the three of diamonds.",
     "caption": "Klondike, deal 1cec-f10e-fcc4-ee6f: a 64-bit seed from the computer's own random source. Type <code>deal 1cec-f10e-fcc4-ee6f</code> at the table and you have this deal too."
   },
   {
@@ -86,7 +86,7 @@
   {
     "name": "crib-play",
     "frame": "crib-play-2",
-    "alt": "Cribbage, game 4815-e37d-dd2e-9b00, the play, at 100 by 34. The pile holds the nine of hearts, five of spades, five of diamonds and six of clubs, count 25, and Solaine has said go. Beside your hand, the point guides: card 1, the four of clubs, run of 3 for 3; card 2, the six of spades, 31 and pair for 4.",
+    "alt": "Cribbage, game 4815-e37d-dd2e-9b00, the play, at 100 by 34. THE PLAY names it your crib. The pile holds the nine of hearts, five of spades, five of diamonds and six of clubs, count 25, and Solaine has said go. Beside your hand, the point guides: card 1, the four of clubs, run of 3 for 3; card 2, the six of spades, 31 and pair for 4.",
     "caption": "The play, with the point guides beside your hand: run of 3 for 3, or 31 and pair for 4."
   },
   {
