@@ -1,6 +1,6 @@
 ---
-title: The manual
-summary: Every key, order and table in Dog Watch, and every game with its rules and odds.
+title: "The manual"
+summary: "Every key, order and table in Dog Watch, and every game with its rules and odds."
 ---
 
 # Dog Watch
@@ -168,7 +168,7 @@ Hoyle's gives about one game in ten as won. Long enough to fill a dog watch, and
 - d turns one card from the stock onto the waste, and its top card plays. The stock goes through once only.
 - Send all 104 cards home, to eight foundations by suit from the ace up to the king, to win.
 
-Odds: At least 0.4% of deals can be won: Dog Watch's simple automatic player wins that many, and a thinking player wins more. Source: Dog Watch's survey: the automatic player won 38 of 10,000 deals (0.38% ± 0.06%), a floor; Hoyle's (Morehead, 2001) puts good play at about 1 in 10.
+Odds: At least 1.4% of deals are solvable, with 95% confidence: a solver that knows where every card lies won 173 of the 10,000 deals it tried, and that bound is the lower end of the Wilson score interval. It could not settle 97.8% of them within its limit, so how many more can be won is not yet known. These are the game's mathematical odds as far as they are known; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, every card known, 2026-12-02: deals 1 to 10,000, each searched to at most 3,000,000 positions: 173 won, 49 lost, 9,778 not settled. The lower end of the Wilson score interval at 95% is 1.49% (Clopper and Pearson's exact bound, 1.48%, agrees). The share won is proved; the rest is not yet known. Earlier, the automatic player won 38 of 10,000 deals (0.38% ± 0.06%), a lower floor than the solver's, so it is not used; Hoyle's (Morehead, 2001) puts good play at about 1 in 10.
 
 Sources: Wikipedia, "Forty Thieves (card game)" (https://en.wikipedia.org/wiki/Forty_Thieves_(card_game)), read 2026-12-01, citing Henshaw (1870), Cadogan (1874), Parlett (1990) and Morehead's Hoyle's Rules of Games (2001); its facts in our own words.
 
@@ -220,7 +220,7 @@ This is Canfield turned one card at a time, as often as you like: every card of 
 - d turns one card onto the waste. When the stock is empty, the waste goes round again, as often as you like.
 - Send all fifty-two home to win.
 
-Odds: At least 20.5% of deals can be won: Dog Watch's simple automatic player wins that many, and a thinking player wins more. Source: Dog Watch's survey: the automatic player won 2,049 of 10,000 deals (20.49% ± 0.40%), a floor. Wolter (2013) found 89% to 92% of the first 10,000 deals winnable with every card known, where parts of piles may move.
+Odds: 88.9% to 99.4% of deals are solvable: a solver that knows where every card lies can win them. The solver could not settle 10.5% of the deals it tried within its limit, so the true share lies in that range. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, every card known, 2026-12-02: deals 1 to 10,000, each searched to at most 3,000,000 positions: 8,895 won, 57 lost, 1,048 not settled, so 88.95% (± 0.61%) to 99.43% (± 0.15%) at 95%. Wolter (2013) found 89% to 92% of 10,000 deals winnable with every card known, where parts of piles may move: inside our range. Earlier, the automatic player won 2,049 of 10,000 deals (20.49% ± 0.40%).
 
 Sources: Wikipedia, "Canfield (solitaire)" (https://en.wikipedia.org/wiki/Canfield_(solitaire)), read 2026-12-01, citing Parlett (1979, 1987) and Morehead and Mott-Smith (2001); its facts in our own words.
 
@@ -248,7 +248,7 @@ So the game is all digging: free the aces early, turn over the hidden cards, and
 - Only a king, with whatever is on it, goes to an empty column.
 - Send every card home, by suit from the ace up to the king, to win.
 
-Odds: At least 14.8% of deals can be won: Dog Watch's simple automatic player wins that many, and a thinking player wins more. Source: Dog Watch's survey: the automatic player won 1,481 of 10,000 deals (14.81% ± 0.36%), a floor under the game's odds.
+Odds: 85.3% to 94.9% of deals are solvable: a solver that knows where every card lies can win them. The solver could not settle 9.6% of the deals it tried within its limit, so the true share lies in that range. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, every card known, 2026-12-02: deals 1 to 10,000, each searched to at most 3,000,000 positions: 8,534 won, 508 lost, 958 not settled, so 85.34% (± 0.69%) to 94.92% (± 0.43%) at 95%. No published solver's figure was found. Earlier, the automatic player won 1,481 of 10,000 deals (14.81% ± 0.36%).
 
 Sources: Wikipedia, "Yukon (solitaire)" (https://en.wikipedia.org/wiki/Yukon_(solitaire)), read 2026-12-01; its facts in our own words.
 
@@ -390,7 +390,7 @@ This is Spider with two suits: the 104 cards are hearts and spades, four sets of
 - d deals a row: one card face up onto every column. No row is dealt while a column is empty, and there are five rows.
 - A whole suit, king down to ace, at the face of a column goes home with f or a. Send all eight home to win.
 
-Odds: At least 0% of deals can be won: Dog Watch's simple automatic player wins that many, and a thinking player wins more. Source: Dog Watch's survey: the automatic player won 1 of 10,000 deals (0.01% ± 0.01%), a floor only: it rarely untangles two suits. No solver's figure for two-suit Spider was found (Blake and Gent give one only for Spider in four suits, every card known); the higher figures quoted for play, about one deal in five, come from game sites whose methods are not given.
+Odds: At least 33.2% of deals are solvable, with 95% confidence: a solver that knows where every card lies won 706 of the 2,000 deals it tried, and that bound is the lower end of the Wilson score interval. It could not settle 64.7% of them within its limit, so how many more can be won is not yet known. These are the game's mathematical odds as far as they are known; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, every card known, 2026-12-02: deals 1 to 2,000, each searched to at most 3,000,000 positions: 706 won, 0 lost, 1,294 not settled. The lower end of the Wilson score interval at 95% is 33.2% (Clopper and Pearson's exact bound, 33.2%, agrees). The share won is proved; the rest is not yet known. Earlier, the automatic player won 1 of 10,000 deals (0.01% ± 0.01%): it rarely untangles two suits. No published solver's figure for two-suit Spider was found (Blake and Gent give one only for Spider in four suits, every card known); the higher figures quoted for play, about one deal in five, come from game sites whose methods are not given.
 
 Sources: Wikipedia, "Spider (solitaire)" (https://en.wikipedia.org/wiki/Spider_(solitaire)), read 2026-12-01, which gives the two-suit variant, usually hearts and spades; its facts in our own words.
 
@@ -529,7 +529,7 @@ So the whole game is where to put each card: keep a pile for the kings, and lay 
 - Only the top card of a waste pile plays, and only to a foundation. Nothing moves from pile to pile, and the stock goes through once.
 - Send all fifty-two home to win.
 
-Odds: At least 2.2% of deals can be won: Dog Watch's simple automatic player wins that many, and a thinking player wins more. Source: Dog Watch's survey: the automatic player won 221 of 10,000 deals (2.21% ± 0.15%), a floor; Calculation rewards planning that the automatic player does not do.
+Odds: At least 3.5% of deals are solvable, with 95% confidence: a solver that knows where every card lies won 390 of the 10,000 deals it tried, and that bound is the lower end of the Wilson score interval. It could not settle 96.1% of them within its limit, so how many more can be won is not yet known. These are the game's mathematical odds as far as they are known; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, every card known, 2026-12-02: deals 1 to 10,000, each searched to at most 3,000,000 positions: 390 won, 0 lost, 9,610 not settled. The lower end of the Wilson score interval at 95% is 3.54% (Clopper and Pearson's exact bound, 3.53%, agrees). The share won is proved; the rest is not yet known. Earlier, the automatic player won 221 of 10,000 deals (2.21% ± 0.15%); Calculation rewards planning that the automatic player does not do.
 
 Sources: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01: Calculation is one of his planners.
 
@@ -561,7 +561,7 @@ Each game's odds come with their source: a solver's figure for Klondike and Free
 
 ## Options
 
-- **Colours.** The palettes all our games share, Ghost Boat's own: the house colours, the fleet's looks, old terminals and home computers. The Themes page shows each as you choose it; `Enter` keeps it, and `Esc` goes back to the one you had. `T` at any table opens it, or give the order `theme` and a name. Luna, Dog Watch's own, is the default and stands at the top; `theme default` brings it back.
+- **Colours.** The palettes all our games share, Ghost Boat's own: the house colours, the fleet's looks, old terminals and home computers. The Themes page shows each as you choose it; `Enter` keeps it, and `Esc` goes back to the one you had. `T` at any table opens it, or give the order `theme` and a name. The Dog Watches, Dog Watch's own, is the default and stands at the top: Luna's evening purple made flatter, a dusk sky, with the titles in amber, the sunset over the mess table. `theme default` brings it back. Luna, the deep purple it grew from, is still in the list.
 - **At the table.** Luna the cat, the boat's CDO, Cat Duty Officer, or Luna the dog, who has at last turned up for the dog watch. `fetch the dog` and `fetch the cat` change over too.
 - **Luna speaks.** Whether Luna remarks on the game. Her lines never change it; `m` hushes her.
 - **Mouse.** On, the game takes clicks; off, the terminal keeps them, and a drag selects text as usual.

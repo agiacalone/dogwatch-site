@@ -62,7 +62,7 @@ sys.stdout.write(s)
 }
 
 paper() { # TITLE SUMMARY
-	printf -- '---\ntitle: %s\nsummary: %s\n---\n\n' "$1" "$2"
+	printf -- '---\ntitle: "%s"\nsummary: "%s"\n---\n\n' "$1" "$2" # quoted: a summary may hold a colon
 }
 
 {

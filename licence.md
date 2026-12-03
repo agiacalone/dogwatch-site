@@ -1,6 +1,6 @@
 ---
-title: Terms of issue
-summary: What you may do with Dog Watch: the licence.
+title: "Terms of issue"
+summary: "What you may do with Dog Watch: the licence."
 ---
 
 # Terms of issue

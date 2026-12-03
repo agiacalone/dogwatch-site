@@ -1,6 +1,6 @@
 ---
-title: Your own games
-summary: How a game of patience is written as one file, and how to make a variant of your own.
+title: "Your own games"
+summary: "How a game of patience is written as one file, and how to make a variant of your own."
 ---
 
 # Writing a game of patience
