@@ -13,7 +13,7 @@ Dog Watch is built in small steps, as Ghost Boat is. Each step that adds feature
 
 The plan as it stands. After each step that adds features comes a step of fixes and testing.
 
-- **Finishing the step on trials.** Redo beside undo, at every table. Every game's odds from Dog Watch's own solver, checked first against the published figures, so every game shows Solvable. Cards sized to fit each table better. The help, the manual and the records pages name the cipher that dealt each deal.
+- **A step of fixes and testing,** with no new features. How well Solaine plays, measured: the points she gives away at the discard and in the play, against stronger players, so each of the crew can be given a skill that is a number. A test of how readable the cards are, by the measures type designers use, and fixes where they fall short.
 - **Hints that tell the truth.** A hint from the solver says whether the deal can still be won from where you are, and a move that keeps it winnable.
 - **Winnable deals, proved.** A choice to deal only deals the solver has proved can be won.
 - **The day's deal, with no server.** Every player gets the same deal each day, made from the date, offline, and anyone can check how.
@@ -28,49 +28,39 @@ The plan as it stands. After each step that adds features comes a step of fixes 
 
 ## On trials
 
-The next release is with play-testers now, and their reports shape it. It brings:
-
-- **Solaine teaches.** Six lessons: the mess table's keys, a hand she plays both sides of while you watch, the crib, the play, the show, and a whole game to 121. She shows each move and waits for your `a`.
-- **The count at the show.** Each hand's total at the end of its row, and the count under the cards in players' words.
-- **Point guides** for new players, in the play, at the discard and at the show. Facts, never advice; Options turns them off.
-- **Eight more games of patience:** Canfield, three at a time and one at a time, Forty Thieves, Yukon, Spider in four suits, two and one, Golf, Calculation, Pyramid and TriPeaks.
-- **The patiences by family,** as David Parlett groups them.
-- **A variant is a copied file:** every rule a field, and a guide to making your own.
-- **Solvable:** a solver's figure says it is one, with every card known; a floor says it is our automatic player's.
-- **Play by ear:** listening orders in the screen-reader mode, and the computer's own voice in the full screen, saying the news and the card under the cursor. `F2` or `Ctrl-R` says it again.
-- **ASCII cards and monochrome,** for any terminal: `--ascii`, `--mono`, and `NO_COLOR` honoured.
-- **Records in open formats:** a spreadsheet, a page to print, and a Gemini page. Your own log entries, kept in a Markdown logbook.
-- **Your own time** beside the boat's clock.
-- **Both Lunas in their own characters,** the cat deadpan and the dog eager, and their lines as a data file you can rewrite.
-- **`N` deals a new game** at every table, the cribbage board included.
+Nothing is with play-testers right now. The next step is fixes and testing, and the cribbage step after it brings more of the crew to the board.
 
 ## In the game
 
-What Dog Watch already does, from the first play-test release on.
+What Dog Watch does now.
 
 ### The tables
 
-- **Cribbage against Solaine,** the featured game: the deal, the crib, the play and the show, scored in full, on a board with pegs.
-- **Klondike,** drawing one or three. **FreeCell,** with Microsoft's 32,000 classic deals as an option. **Amazons,** in a corner of the screen, and its harder way with two passes.
-- **Each patience is one file,** and your own games load from your own folder.
-- **Each game introduces itself,** with its rules in help, and its odds beside your record.
-- A stuck deal is told.
+- **Cribbage against Solaine,** the featured game: the deal, the crib, the play and the show, scored in full.
+- **The count at the show,** each hand's total at the end of its row and the count under the cards in players' words, and **point guides** for new players: facts, never advice, which Options turns off.
+- **A board with pegs:** the score bars with the skunk line marked and each score coloured against par, and on a large screen the board itself, its streets ruled, front and back pegs leapfrogging.
+- **Solaine teaches.** Six lessons: the mess table's keys, a hand she plays both sides of while you watch, the crib, the play, the show, and a whole game to 121.
+- **Eighteen games of patience** in eight of David Parlett's families: Klondike, drawing one or three; Forty Thieves; Canfield, three at a time and one at a time; Yukon; FreeCell, with Microsoft's 32,000 classic deals as an option; Fortress and Chessboard; Spider in four suits, two and one; Amazons and its harder way; Golf, Pyramid and TriPeaks; and Calculation.
+- **Each patience is one file,** every rule a field: copy one, change it, and your own game joins the table.
+- **Every game's odds** from Dog Watch's own solver, with every card known, checked against the published figures, beside your own record.
+- **Undo and redo** at every table, and **`N` deals a new game** anywhere. A stuck deal is told.
 
 ### The deals
 
-- Every deal is shuffled by ChaCha20, the cipher, with exactly uniform draws.
+- Every deal is shuffled by ChaCha20, the cipher, with exactly uniform draws, and the game says so where you look.
 - A fresh deal's seed comes from the operating system, and every deal is named by its number in the header, to play again.
 
 ### The console
 
-- The screen in windows, as Ghost Boat's console: the table, CARDS in text, and the LOG.
-- CARDS says what you can know without peeking: the cards unseen, the plays open, the odds an unseen card plays.
+- The screen in windows, as Ghost Boat's console: the table, CARDS in text, and the LOG. The cards are sized to fit each table and window, and every screen is tested from 80 by 24 up.
+- CARDS says what you can know without peeking: the cards unseen, the plays open, the odds an unseen card plays. Its piles go down in columns, as the table draws them, or across, as you like.
 - The order line: every action as a typed order, and a key for each.
-- Ghost Boat's keys, its key bar and its action menu. `Space` pauses at every table.
+- Ghost Boat's keys, its key bar and its action menu. `Space` pauses the cribbage board; a patience has no pause, and its clocks hold by themselves when you step away.
+- The mouse, as in Windows Solitaire: click, drag and drop, double-click a card home, right-click to put back or send all up; at the board, a click deals. It can be turned off.
 - A title screen and menu, Options, and the palettes all our games share.
-- The mouse, as a shortcut, and it can be turned off.
+- **ASCII cards and monochrome,** for any terminal: `--ascii`, `--mono`, and `NO_COLOR` honoured.
 - Help at every table, and the manual in the game.
-- The boat's clock and the ship's bell, on the half hour.
-- Luna the cat at the table, and Luna the dog when you fetch her.
-- Saves of a game in progress, and your records at every game.
-- The screen-reader mode.
+- The boat's clock and the ship's bell, on the half hour, and your own time beside it.
+- **Both Lunas in their own characters,** the cat deadpan and the dog eager, and Solaine too, their lines a data file you can rewrite.
+- Saves of a game in progress, and your records at every game, in open formats: a spreadsheet, a page to print, a Gemini page, and your own log entries in a Markdown logbook.
+- **Play by ear:** the screen-reader mode, and the computer's own voice in the full screen.
