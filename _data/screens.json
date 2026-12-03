@@ -60,6 +60,12 @@
     "caption": "The same title in the ASCII card style, <code>--ascii</code>: printable ASCII and nothing else."
   },
   {
+    "name": "crib-top",
+    "frame": "crib-top",
+    "alt": "Cribbage against Solaine, game 0f66-ac1b-95c5-9332, caught at a random place in the play: hand 6, your crib, at 116 by 40, the cards at their largest. The score: you 51, Solaine 61. THE PLAY: the nine of spades cut, the crib's four cards face down, and the pile of the two of spades, ten of clubs and eight of hearts, count 20. Your hand: the ace of spades, three of hearts and eight of spades, the point guides beside them: 1 makes 21, 2 makes 23, 3 pair for 2. BOARD: four streets of thirty holes ruled apart, the skunk line named before 91; your pegs in 43 and 51, Solaine's in 56 and 61. The log: Solaine, the two of spades, 2; you, the ten of clubs, 12; Solaine, the eight of hearts, 20. At the foot: your play, the count at 20.",
+    "caption": "Game 0f66-ac1b-95c5-9332, from a 64-bit seed drawn from <code>/dev/urandom</code>, caught at a random place in the play: hand 6, you 51, Solaine 61, and your eight would pair her eight for 2."
+  },
+  {
     "name": "klondike",
     "frame": "klondike",
     "alt": "Klondike, deal 1cec-f10e-fcc4-ee6f, six moves in, at 106 by 38, where the cards are drawn at their largest. TABLE: the stock with 22 cards, the three of diamonds on the waste, the two of spades and the ace of hearts home, and seven columns, the first now empty, each card's suit drawn large in braille dots. CARDS beside it gives the same table in text, each pile a column under the home row as the table draws it, ten written T, then the counts: three cards home, 18 face down, 40 unseen; 16 of the 40 unseen cards would play now, 40%; Solvable 90.5%. The LOG below: the nine of spades moved from column 1 to column 5, the seven of hearts drawn, then the three of diamonds.",
@@ -68,50 +74,50 @@
   {
     "name": "pyramid",
     "frame": "pyramid",
-    "alt": "Pyramid, deal f80b-6120-c73d-094e, at 100 by 30: twenty-eight cards face up in seven overlapping rows, the three of hearts at the top and a row of seven at the base, from the jack of diamonds to the five of spades; the stock below, showing the two of hearts, an empty waste and home. CARDS lists the pyramid row by row and gives Plays 4 and Solvable 8.3%. Luna the cat in the log: Another deal. I'm thrilled. Can't you tell?",
+    "alt": "Pyramid, deal f80b-6120-c73d-094e, at 106 by 38, the cards at their largest: twenty-eight cards face up in seven overlapping rows, the three of hearts at the top and a row of seven at the base, from the jack of diamonds to the five of spades; the stock below, showing the two of hearts, an empty waste and home. CARDS lists the pyramid row by row and gives Plays 4 and Solvable 8.3%. Luna the cat in the log: Another deal. I'm thrilled. Can't you tell?",
     "caption": "Pyramid, deal f80b-6120-c73d-094e. Pairs that add to 13 leave the table: here the eight and five of spades, or the two of hearts with either jack, and the king goes alone. Solvable 8.3%."
   },
   {
     "name": "spider",
     "frame": "spider",
-    "alt": "Spider in four suits, deal 9be0-d9cc-1928-eb43, at 100 by 30: the stock of 50, eight empty home places marked K, and ten columns of face-down cards with one card face up on each: the jack, queen, six and five of hearts, the eight of clubs, the three and two of spades, the jack of diamonds, the four of hearts and the four of clubs. CARDS: 44 face down, 94 unseen, 57 of them would play now, 61%; Plays 8; Solvable 99.9886%.",
+    "alt": "Spider in four suits, deal 9be0-d9cc-1928-eb43, at 140 by 46, as wide as ten columns of the largest cards need: the stock of 50, eight empty home places marked K, and ten columns of face-down cards with one card face up on each: the jack, queen, six and five of hearts, the eight of clubs, the three and two of spades, the jack of diamonds, the four of hearts and the four of clubs. CARDS: 44 face down, 94 unseen, 57 of them would play now, 61%; Plays 8; Solvable 99.9886%.",
     "caption": "Spider, four suits, deal 9be0-d9cc-1928-eb43. Three builds in suit to open with: the jack of hearts on the queen, the four on the five, the two of spades on the three. Solvable 99.9886%, with every card known."
   },
   {
     "name": "crib-discard",
     "frame": "crib-discard",
-    "alt": "Cribbage against Solaine, game 4815-e37d-dd2e-9b00, the discard, at 100 by 34. Your hand: the four of clubs, five of spades, six of clubs, six of spades, seven of hearts and queen of spades, numbered 1 to 6. CARDS: best keep about 15.4, and a table of what the four cards left would score for every two you could lay away: laying away cards 5 and 6 keeps 12 points, the most in the table.",
+    "alt": "Cribbage against Solaine, game 4815-e37d-dd2e-9b00, the discard, at 106 by 38, the cards at their largest. Your hand: the four of clubs, five of spades, six of clubs, six of spades, seven of hearts and queen of spades, numbered 1 to 6. CARDS: best keep about 15.4, and a table of what the four cards left would score for every two you could lay away: laying away cards 5 and 6 keeps 12 points, the most in the table.",
     "caption": "The discard. The point guides give what each keep scores. They state facts and never say which two to throw."
   },
   {
     "name": "crib-play",
     "frame": "crib-play-2",
-    "alt": "Cribbage, game 4815-e37d-dd2e-9b00, the play, at 100 by 34. THE PLAY names it your crib. The pile holds the nine of hearts, five of spades, five of diamonds and six of clubs, count 25, and Solaine has said go. Beside your hand, the point guides: card 1, the four of clubs, run of 3 for 3; card 2, the six of spades, 31 and pair for 4.",
+    "alt": "Cribbage, game 4815-e37d-dd2e-9b00, the play, at 106 by 38. THE PLAY names it your crib. The pile holds the nine of hearts, five of spades, five of diamonds and six of clubs, count 25, and Solaine has said go. Beside your hand, the point guides: card 1, the four of clubs, run of 3 for 3; card 2, the six of spades, 31 and pair for 4.",
     "caption": "The play, with the point guides beside your hand: run of 3 for 3, or 31 and pair for 4."
   },
   {
     "name": "crib-show",
     "frame": "crib-show",
-    "alt": "Cribbage, game 4815-e37d-dd2e-9b00, the show, at 100 by 34, the four of diamonds cut. Each hand's total stands at the end of its row: Solaine's 5 points, your crib 0, your hand 24. Under Solaine's five, seven, eight and nine: fifteen 2, a run of three 5. Under your crib's three, ten, seven and queen: nineteen, the hand that scores nothing. CARDS counts your four, five and two sixes in players' words: fifteen 2, 4, 6, 8, a pair 10, 12, a run of three 15, 18, 21, 24. The score bars: you 28, Solaine 8. Luna the cat in the log: Not a fifteen, not a pair. I've seen better hands on a crab.",
+    "alt": "Cribbage, game 4815-e37d-dd2e-9b00, the show, at 106 by 38, the four of diamonds cut. Each hand's total stands at the end of its row: Solaine's 5 points, your crib 0, your hand 24. Under Solaine's five, seven, eight and nine: fifteen 2, a run of three 5. CARDS counts your four, five and two sixes in players' words, fifteen 2, 4, 6, 8, a pair 10, 12, a run of three 15, 18, 21, 24, and your crib of the three, ten, seven and queen as a nineteen, the hand that scores nothing. The score bars: you 28, Solaine 8. Luna the cat in the log: Not a fifteen, not a pair. I've seen better hands on a crab.",
     "caption": "The show: every count in players' words, and Luna's opinion, which nobody asked for."
   },
   {
     "name": "lesson-show",
     "frame": "lesson-show",
-    "alt": "A lesson with Solaine, the show, at 100 by 34: Solaine has counted her hand of two jacks, a queen and a king with the five of hearts cut, the count written under it to a run of three 16. The log: COB SOLAINE: A pair is ten: the two jacks. A run of three, thirteen: the jack of hearts, the queen and the king. Another run of three, sixteen: the jack of spades, the queen and the king. At the foot: a goes on.",
+    "alt": "A lesson with Solaine, the show, at 106 by 38: Solaine has counted her hand of two jacks, a queen and a king with the five of hearts cut, the count written under it to a run of three 16. The log: COB SOLAINE: A pair is ten: the two jacks. A run of three, thirteen: the jack of hearts, the queen and the king. Another run of three, sixteen: the jack of spades, the queen and the king. At the foot: a goes on.",
     "caption": "Solaine counts the show aloud, a score at a time, and waits for your <kbd>a</kbd>."
   },
   {
     "name": "freecell-light",
     "frame": "freecell-light",
-    "alt": "FreeCell, deal 605a-8ce5-e819-d0a6, in Via Lactea, a light theme, at 100 by 30: dark bronze on pale verdigris; four empty free cells, four empty home places, and eight columns of cards fanned down the table, all face up, the ace of hearts at the foot of column 7, free to go home. The header names the deal by its seed.",
+    "alt": "FreeCell, deal 605a-8ce5-e819-d0a6, in Via Lactea, a light theme, at 116 by 40, the cards at their largest: dark bronze on pale verdigris; four empty free cells, four empty home places, and eight columns of cards fanned down the table, all face up, the ace of hearts at the foot of column 7, free to go home. The header names the deal by its seed.",
     "caption": "FreeCell, deal 605a-8ce5-e819-d0a6, shuffled by ChaCha20, in Via Lactea, one of the light themes."
   },
   {
     "name": "canfield-retro",
     "frame": "canfield-retro",
-    "alt": "Canfield, deal a401-5d16-6f95-fa4d, in Breadbin, after the Commodore 64: pale blue on deep violet. The seven of clubs starts the first foundation, so the others start with sevens too; the reserve of thirteen shows the seven of diamonds; four piles below, the three of clubs, eight of clubs, three of spades and seven of hearts; Plays 5 and Solvable 67.6% in CARDS.",
-    "caption": "Canfield, deal a401-5d16-6f95-fa4d, in Breadbin, for the C64 crowd."
+    "alt": "Canfield, deal a401-5d16-6f95-fa4d, at 80 by 24, the smallest window, in Breadbin, after the Commodore 64: pale blue on deep violet. The seven of clubs starts the first foundation, so the others start with sevens too; the reserve of thirteen shows the seven of diamonds; four piles below, the three of clubs, eight of clubs, three of spades and seven of hearts; Plays 5 and Solvable 67.6% in CARDS.",
+    "caption": "Canfield, deal a401-5d16-6f95-fa4d, in Breadbin, for the C64 crowd, at 80 by 24: the whole game still fits."
   },
   {
     "name": "crib-mono",

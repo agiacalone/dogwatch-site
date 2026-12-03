@@ -25,6 +25,17 @@ layout: null
   src: url("../fonts/JetBrainsMono-Bold.otf") format("opentype");
   font-weight: 700; font-style: normal; font-display: swap;
 }
+/* The card art's braille, from a font of our own: the braille block of
+   DejaVu Sans, narrowed to the 0.6 em cell (assets/fonts/DejaVu-LICENSE.txt).
+   Without it a Mac draws braille in Apple's braille font, which shows the
+   dots that are not raised as hollow rings, so every card showed stray
+   dots. Only U+2800 to U+28FF come from it. */
+@font-face {
+  font-family: "Dog Watch Braille";
+  src: url("../fonts/DogWatchBraille.woff2") format("woff2");
+  unicode-range: U+2800-28FF;
+  font-weight: 400 700; font-style: normal; font-display: swap;
+}
 
 :root {
   --bg: {{ lu.bg["$value"].hex }};
@@ -40,7 +51,7 @@ layout: null
   /* Two shades between the ground and the frames, for code and table rows. */
   --well: color-mix(in srgb, var(--frame) 40%, var(--bg));
   --stripe: color-mix(in srgb, var(--frame) 21%, var(--bg));
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mono: "Dog Watch Braille", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

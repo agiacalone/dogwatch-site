@@ -4,17 +4,17 @@
 # table rates best, 4 5 6 6, meets a 4 cut for 24.
 table cribbage
 seed 4815-e37d-dd2e-9b00
-shot crib-discard 100x34
+shot crib-discard 106x38
 order crib 5 6
 hurry
-shot crib-play-1 100x34
+shot crib-play-1 106x38
 order 2
 hurry
 order 2
-shot crib-play-2 100x34
+shot crib-play-2 106x38
 order 2
 hurry
-shot crib-play-3 100x34
+shot crib-play-3 106x38
 order 1
 tick 6
-shot crib-show 100x34
+shot crib-show 106x38

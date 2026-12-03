@@ -55,7 +55,7 @@ Everything can be done three ways: by keys, by typed orders, and by the mouse. E
 - `Space` pauses the clocks at the cribbage board, as in Ghost Boat, and again carries on; any play carries on too. A patience has no pause, since nobody waits on you: its clocks hold by themselves after a minute with no key or click, so time away past that minute does not count. `m` hushes Luna.
 - `T` opens the themes over the table, as in Ghost Boat: the arrows show each palette on the table as you choose it, `Enter` (or a click, or its number) keeps it, and `Esc` puts the colours back. The clocks wait while it is open. Options, Colours, has the same list.
 - `M` lists every action at the table with its key, as Ghost Boat's `M` does; `Enter`, a row's number or a click does it.
-- `?` opens the help, and `h` there the whole manual; `F1` opens the manual at once. `Esc` or `q` opens the menu.
+- `?` opens the help, and `h` there the whole manual; `Esc`, `q` or `?` closes it. `F1` opens the manual at once. At the table, `Esc` or `q` opens the menu.
 
 The keys for the table on show are along the foot, as on Ghost Boat's console; a click on one presses it.
 
@@ -80,9 +80,14 @@ The keys for the table on show are along the foot, as on Ghost Boat's console; a
 ### The mouse
 
 - In the menu, a click chooses an entry so its description shows, and a second click picks it; the wheel scrolls.
-- At a patience, a click picks cards up and puts them down, as `Enter` does; a click on the stock draws, except at Pyramid, where the stock's top card is picked up like any other.
-- At the board, a click on a card in your hand chooses it for the crib or plays it.
-- A right click is `Esc`.
+- At a patience, the mouse works as in Windows Solitaire:
+  - A click picks cards up and a second click puts them down, as `Enter` does.
+  - Or drag them: press on the cards, move to where they go, and let go. The cursor follows the drag to show where they would land. Let go on no place and they are put back.
+  - A double-click sends a card home, as `f` does.
+  - A click on the stock draws, except at Pyramid, where the stock's top card is picked up like any other.
+  - A right click puts back the cards you hold; with none held, it sends up every card that can go, as `a` does.
+- At the board, a click on a card in your hand chooses it for the crib or plays it. A click on the middle pane does what the board waits on: it lays the two chosen in the crib, hurries Solaine and the count, and once the hands are counted deals the next hand. A new game still takes `N`.
+- Anywhere else, a right click is `Esc`.
 
 While the game has the mouse, a drag does not select text; hold `Shift` as you drag (`Option` in many Mac terminals), or turn the mouse off in Options.
 

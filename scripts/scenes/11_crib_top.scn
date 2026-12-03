@@ -1,0 +1,11 @@
+# The front page's first screen: a cribbage game caught part way, at a
+# random place (Anthony, 2026-12-03: "show a random Cribbage game for the
+# highlight/top image", "at a random play-location if possible"). Game
+# 0f66-ac1b-95c5-9332, a seed drawn from /dev/urandom; the captain's
+# seat played as Solaine plays hers for 27 moves, a count also drawn from
+# /dev/urandom, stopping on the captain's turn in the play. At 116 by 40
+# the cards are at their largest and the BOARD window shows the pegs.
+table cribbage
+seed 0f66-ac1b-95c5-9332
+autoplay 27
+shot crib-top 116x40

@@ -23,7 +23,7 @@ The site is built by GitHub Pages with Jekyll, with no theme: it draws its own c
 | `_data/tokens.json` | The shared palettes as design tokens, Luna first; the stylesheet takes its colours from them |
 | `_data/screens.json` | Each of the game's screens on the site: which frame, the crop, its description and its caption |
 | `_includes/screens/` | The screens as HTML text, written by `scripts/screens.py` |
-| `assets/fonts/` | JetBrains Mono, served from the site, under the SIL Open Font License (`OFL.txt`) |
+| `assets/fonts/` | JetBrains Mono, served from the site, under the SIL Open Font License (`OFL.txt`); and Dog Watch Braille (`DogWatchBraille.woff2`), the braille block of DejaVu Sans narrowed to the 0.6 em cell, for the card art, under DejaVu's licence (`DejaVu-LICENSE.txt`) |
 | `assets/social.png` | The link-preview picture, made by `scripts/social.sh` |
 | `CNAME` | `dog-watch.net` |
 
