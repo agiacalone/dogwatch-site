@@ -89,7 +89,7 @@ FOR ALL HANDS OFF WATCH</p>
   <h2 id="deals">Every deal by the numbers</h2>
   <p>The crew shuffle with a cipher. Dog Watch deals every card with ChaCha20, the stream cipher of RFC 8439, at its full twenty rounds, and draws each card's place exactly, so the shuffle favours no order of the deck. A fresh deal's seed comes from your computer's own random source, never the clock.</p>
   <ul class="points">
-    <li><strong>A deal has a number.</strong> The header shows it. Tell a shipmate "Klondike, deal 45", they type <code>deal 45</code>, and they get the same cards. The order <code>seed</code> says where a deal came from and how to play it again.</li>
+    <li><strong>A deal has a number.</strong> The header shows it. Tell a shipmate "Klondike, deal 1cec-f10e-fcc4-ee6f", they type <code>deal 1cec-f10e-fcc4-ee6f</code>, and they get the same cards. The order <code>seed</code> says where a deal came from and how to play it again.</li>
     <li><strong>Plenty of deals.</strong> A seed is 64 bits: enough for a deal a minute for some 35 trillion years.</li>
     <li><strong>Microsoft's FreeCell deals, for fun.</strong> <code>deals microsoft</code> plays the 32,000 classic deals by Microsoft's own old generator, deal 11982 included, the one nobody wins. The paper on the deals shows why that generator is a weak one.</li>
     <li><strong>Honest about it.</strong> A deal you can replay from its number is not a secret, and 64 bits of seed reach 2<sup>64</sup> of the deck's 52! orders, not all of them. The cipher is there so the deals behave like a fair deck.</li>
@@ -115,7 +115,7 @@ FOR ALL HANDS OFF WATCH</p>
 
 <section class="window" aria-labelledby="ear">
   <h2 id="ear">By ear</h2>
-  <p><code>dogwatch --screen-reader</code> plays in plain lines of text under a prompt, cards in words, for a screen reader. Every order works as on the screen, and <code>look</code> reads the whole table. A session at Klondike, deal 45, as the game says it:</p>
+  <p><code>dogwatch --screen-reader</code> plays in plain lines of text under a prompt, cards in words, for a screen reader. Every order works as on the screen, and <code>look</code> reads the whole table. A session at Klondike, deal 1cec-f10e-fcc4-ee6f, as the game says it:</p>
   {% include screens/reader.html %}
   <p>In the full screen, turn on Speech in Options or start with <code>--speak</code>, and the computer's own voice says the game's news and the card under the cursor. <kbd>F2</kbd> or <kbd>Ctrl-R</kbd> says the last thing again. It speaks through <code>spd-say</code> on Linux and <code>say</code> on a Mac. Windows has no voice yet. <a href="{{ '/accessibility.html' | relative_url }}">Accessibility</a> says what works today and what does not.</p>
 </section>

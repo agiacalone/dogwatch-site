@@ -1,5 +1,6 @@
-# Canfield in Breadbin, after the C64.
+# Canfield, deal a401-5d16-6f95-fa4d, a seed drawn from /dev/urandom, in
+# Breadbin, after the C64.
 table Canfield
-seed 915
+seed a401-5d16-6f95-fa4d
 order theme breadbin
 shot canfield-retro 100x30

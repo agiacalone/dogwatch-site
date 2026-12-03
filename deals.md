@@ -18,7 +18,7 @@ Card players check the shuffle, and engineers check the arithmetic. This page is
 
 ## A deal has a number
 
-The header names the deal. A fresh deal's seed is shown in hex, in groups of four, as `deal 29ed-93fe-47a3-582e`; a plain number such as `deal 45` is a deal too. Type either at a table and you get that deal. So you can tell a shipmate "Klondike, deal 45", and they can play the same cards. The order `seed` says where the deal you are playing came from and how to come back to it, and a won or stuck deal says the same.
+The header names the deal. A fresh deal's seed is shown in hex, in groups of four, as `deal 29ed-93fe-47a3-582e`; a plain number such as `deal 45` is a deal too. Type either at a table and you get that deal. So you can tell a shipmate "Klondike, deal 1cec-f10e-fcc4-ee6f", and they can play the same cards. The order `seed` says where the deal you are playing came from and how to come back to it, and a won or stuck deal says the same.
 
 A seed is 64 bits, so there are 2<sup>64</sup> deals, about 1.8 × 10<sup>19</sup>: enough for a deal a minute for some 35 trillion years.
 

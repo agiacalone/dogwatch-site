@@ -23,7 +23,7 @@ The plan as it stands. After each step that adds features comes a step of fixes 
 - **More games.** La Belle Lucie and Montana. More of the crew at the cribbage board. Hearts, Spades, Gin Rummy, Euchre and Canasta, and Bridge last.
 - **Two players at the cribbage board,** each at their own terminal, and a game by email, on hold for activation.
 - **Full accessibility before 1.0,** Windows speech first.
-- **1.0.** From 1.0 a deal number is frozen: "Klondike, deal 45" deals the same cards in every later release.
+- **1.0.** From 1.0 a deal number is frozen: "Klondike, deal 1cec-f10e-fcc4-ee6f" deals the same cards in every later release.
 - **Later.** Board games the crew would have aboard, acey-deucey, checkers, chess and dominoes, with chess against the engines chess players already use.
 
 ## On trials

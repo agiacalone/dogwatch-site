@@ -1,4 +1,4 @@
-# Pyramid, deal 99.
+# Pyramid, deal f80b-6120-c73d-094e, a seed drawn from /dev/urandom.
 table Pyramid
-seed 99
+seed f80b-6120-c73d-094e
 shot pyramid 100x30

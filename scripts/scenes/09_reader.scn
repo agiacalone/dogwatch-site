@@ -1,8 +1,10 @@
-# The screen-reader mode at Klondike, deal 45.
+# The screen-reader mode at Klondike, deal 1cec-f10e-fcc4-ee6f, the deal
+# of the Klondike shot.
 table Klondike
-seed 45
+seed 1cec-f10e-fcc4-ee6f
 reader look
 reader 6 up
-reader 5 to 4
+reader 5 up
+reader 1 to 5
 reader 7 to 3
 reader time

@@ -1,8 +1,11 @@
-# Klondike, deal 45: the deal to share. The ace home, a two moved, a
-# draw or two.
+# Klondike, deal 1cec-f10e-fcc4-ee6f, a seed drawn from /dev/urandom: the
+# deal to share. Two aces and a two home, a nine moved off to leave an
+# empty column, two cards drawn.
 table Klondike
-seed 45
+seed 1cec-f10e-fcc4-ee6f
 order 6 up
-order 5 to 4
+order 5 up
+order 4 up
+order 1 to 5
 key d x2
 shot klondike 106x38

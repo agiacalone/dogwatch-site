@@ -1,6 +1,8 @@
-# Cribbage in ASCII and monochrome, at 80 by 24.
+# Cribbage in ASCII and monochrome, at 80 by 24, game
+# 7ae4-92b1-bd6e-6884, a seed drawn from /dev/urandom: the ace and the
+# three chosen for the crib.
 table cribbage
-seed 9
+seed 7ae4-92b1-bd6e-6884
 flags --ascii --mono
 key Enter
 key Right

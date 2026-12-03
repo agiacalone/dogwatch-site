@@ -1,4 +1,5 @@
-# Spider in four suits, deal 6.
+# Spider in four suits, deal 9be0-d9cc-1928-eb43, a seed drawn from
+# /dev/urandom.
 table Spider
-seed 6
+seed 9be0-d9cc-1928-eb43
 shot spider 100x30
