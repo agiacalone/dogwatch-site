@@ -26,18 +26,18 @@ A seed is 64 bits, so there are 2<sup>64</sup> deals, about 1.8 × 10<sup>19</su
 
 The deck is shuffled by Fisher and Yates's method: each place in turn takes a card drawn from those not yet placed. With exactly uniform draws, that gives every order of the deck the same chance.
 
-Turning a generator's 32-bit words into a draw from, say, 52 cards is where most programs go slightly wrong. Taking the remainder, `random % 52`, favours some cards, because 2<sup>32</sup> is not a multiple of 52. Dog Watch builds its random library, `rand`, with the feature that makes each draw exact: Canon's method, run until the carry is settled. Given uniform words from the generator, every card's place is drawn exactly, and so is every deal.
+Turning a generator's 32-bit words into a draw from, say, 52 cards is where most programs go slightly wrong. Taking the remainder, `random % 52`, favours some cards, because 2<sup>32</sup> is not a multiple of 52. Dog Watch builds its random library, [`rand`](https://docs.rs/rand/0.10.4/rand/), with [the feature that makes each draw exact](https://docs.rs/crate/rand/0.10.4/features): [Canon's method](https://docs.rs/rand/0.10.4/src/rand/distr/uniform_int.rs.html), run until the carry is settled. Given uniform words from the generator, every card's place is drawn exactly, and so is every deal.
 
 ## The cipher
 
 A random number generator in a program is almost never random. It is a small machine with a state, a rule that steps it, and a rule that reads a number out. Start it from the same seed and it gives the same numbers, which is what makes a deal replayable. A good generator's numbers cannot be told from true randomness by any practical test; a bad one's have patterns.
 
-ChaCha20 is a cipher, designed so that its output cannot be told from random without its key. Cryptographers have attacked ChaCha in public since 2008. The best published attacks reach reduced versions of seven rounds, and ChaCha20 runs twenty. That is the evidence. It is not a proof, and nobody has a proof for any practical cipher.
+ChaCha20 is a cipher, designed so that its output cannot be told from random without its key. Cryptographers have attacked ChaCha in public since [Bernstein published it in 2008](https://cr.yp.to/chacha.html). The best published attacks reach reduced versions of seven rounds, and ChaCha20 runs twenty. That is the evidence. It is not a proof, and nobody has a proof for any practical cipher.
 
 ## What a seed cannot promise
 
 - **A deal you can replay is not a secret.** The header shows the seed on purpose. Anyone with the number and the code can work out every face-down card. The cipher is there so the deals behave like a fair deck, not to hide them.
-- **2<sup>64</sup> deals, not all of them.** A deck of 52 has 52! orders, about 8.07 × 10<sup>67</sup>. Dog Watch fills ChaCha20's 256-bit key from the 64-bit seed, so at most 2<sup>64</sup> orders can ever be dealt. The `rand_chacha` documentation says so itself: "`seed_from_u64` is not suitable for usage where security is important".
+- **2<sup>64</sup> deals, not all of them.** A deck of 52 has 52! orders, about 8.07 × 10<sup>67</sup>. Dog Watch fills ChaCha20's 256-bit key from the 64-bit seed, so at most 2<sup>64</sup> orders can ever be dealt. The [`rand_chacha` documentation](https://docs.rs/rand_chacha/0.10.0/rand_chacha/) says so itself: "`seed_from_u64` is not suitable for usage where security is important".
 - **The rest is headroom.** Even 2<sup>64</sup> deals are far more than anyone will play.
 
 ## Microsoft's FreeCell deals
@@ -76,4 +76,4 @@ Read from each program's source where it is public. Microsoft's Solitaire and th
 
 Of these, only Dog Watch and AisleRiot draw without bias and seed from the operating system, and AisleRiot's deals cannot be named or shared. Only Dog Watch uses a cipher. A Mersenne Twister passes ordinary statistical tests, but anyone who sees 624 of its outputs can predict the rest.
 
-Sources: PySolFC (github.com/shlomif/PySolFC) and `pysol_cards`; Debian's copy of PySol 4.82.1; Jim Horne's FreeCell shuffle and Michael Keller's FreeCell FAQ at solitairelaboratory.com; AisleRiot (gitlab.gnome.org/GNOME/aisleriot) and GLib's `grand.c`; KPatience (invent.kde.org/games/kpat) and Qt's `QRandomGenerator` documentation; tty-solitaire (github.com/mpereira/tty-solitaire); csol (github.com/nielssp/csol).
+Sources: [PySolFC](https://github.com/shlomif/PySolFC) and [`pysol_cards`](https://pypi.org/project/pysol-cards/); [Debian's copy of PySol 4.82.1](https://sources.debian.org/src/pysol/); Jim Horne's FreeCell shuffle and Michael Keller's FreeCell FAQ, at [solitairelaboratory.com](https://www.solitairelaboratory.com/fcfaq.html); [AisleRiot](https://gitlab.gnome.org/GNOME/aisleriot) and GLib's [`grand.c`](https://gitlab.gnome.org/GNOME/glib/-/blob/main/glib/grand.c); [KPatience](https://invent.kde.org/games/kpat) and Qt's [`QRandomGenerator` documentation](https://doc.qt.io/qt-6/qrandomgenerator.html); [tty-solitaire](https://github.com/mpereira/tty-solitaire); [csol](https://github.com/nielssp/csol).

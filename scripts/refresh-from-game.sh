@@ -10,6 +10,7 @@
 #
 #   manual.md            the manual as the game shows it, the games written in
 #   game-files.md        docs/game-files.md, the guide to writing a game
+#   phone.md             docs/phone.md, the guide to playing on a phone
 #   licence.md           LICENSE, the terms of issue
 #   _includes/screens/   every shot in _data/screens.json (scripts/screens.py)
 #   _data/tokens.json    the shared palettes at the Ghost OS tag the game
@@ -17,7 +18,8 @@
 #
 # The copies are cleaned for the public, as the site's rule asks: no
 # version numbers, no dates and no attributions of who decided what.
-# Links to other papers point at the site's pages (.md becomes .html).
+# Links to other papers point at the site's pages (.md becomes .html), and
+# the technical references are linked to their sources (scripts/refs.py).
 #
 # Not copied: roadmap.md, accessibility.md and deals.md, written for
 # players by hand from the game's roadmap, accessibility facts and teaching
@@ -58,7 +60,7 @@ s = re.sub(r" (?:in|for|from|since) \d+\.\d+\.\d+\b", "", s)
 s = s.replace("[LICENSE](../LICENSE)", "the [terms of issue](licence.html)")
 s = re.sub(r"\]\(([a-z0-9-]+)\.md(#[^)]*)?\)", lambda m: "](" + m.group(1) + ".html" + (m.group(2) or "") + ")", s)
 sys.stdout.write(s)
-'
+' | python3 "$site/scripts/refs.py" # the references, linked to their sources
 }
 
 paper() { # TITLE SUMMARY
@@ -74,6 +76,11 @@ paper() { # TITLE SUMMARY
 	paper "Your own games" "How a game of patience is written as one file, and how to make a variant of your own."
 	git -C "$game" show "$ref:docs/game-files.md" | clean
 } >"$site/game-files.md"
+
+{
+	paper "On a phone" "How to play Dog Watch from a phone's terminal app, over SSH."
+	git -C "$game" show "$ref:docs/phone.md" | clean
+} >"$site/phone.md"
 
 {
 	paper "Terms of issue" "What you may do with Dog Watch: the licence."

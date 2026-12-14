@@ -24,7 +24,7 @@ This manual is in the game: `?` at any table opens that table's help, and `h` th
 - `--survey` plays thousands of games headless and prints the figures: cribbage's, and how often each patience comes out for Dog Watch's careful hand and its automatic player (the odds each game states come from the solver, `--solve`).
 - `--strength DEALS SAMPLES` measures how many points a hand Solaine gives away at cribbage: her discards against the exact best, and her play against a player who looks ahead, weighing SAMPLES hands you might hold for each card (1,000 deals and 200 samples unless given).
 - `--win-rates PAIRS SAMPLES` plays whole games of cribbage, Solaine against each of seven reference players: a naive one, players that each differ from her in one way, one with exact discards and look-ahead play, and herself as she played up to 0.4.0. Each deal is played twice with the seats swapped, so both sides hold the same cards. It prints how often she wins, with its standard error and as an Elo difference, and how often her end game changes her choice near 121 (1,000 pairs and 100 samples unless given). A third word plays only the players whose names hold it: `--win-rates 2000 100 0.4.0` plays her against herself as she played up to 0.4.0. The exact discard is slow: a long run takes hours.
-- `--readability` measures how readable the screen and the cards are in every theme: each colour's contrast against its ground by WCAG 2.2 (4.5:1 for text, 3:1 for hints and the parts of a card), whether the two card colours stay apart for players with each common kind of colour blindness, and how far apart the suits' braille pips are. `--readability NAME` gives one theme's every figure: `--readability "the dog watches"`.
+- `--readability` measures how readable the screen and the cards are in every theme: each colour's contrast against its ground by [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (4.5:1 for text, 3:1 for hints and the parts of a card), whether the two card colours stay apart for players with each common kind of colour blindness, and how far apart the suits' braille pips are. `--readability NAME` gives one theme's every figure: `--readability "the dog watches"`.
 - `--solve NAME` finds how many deals of a patience can be won with every card known, by the game's own rules, and prints the share, with the deals won, lost and unknown: `--solve klondike`. `--solve all` does every patience, your own games too. `--from K` starts at deal K and `--deals N` solves N deals (deals 1 to 10,000 unless given). `--limit M` sets how many positions it may search in one deal before it calls the deal unknown (1,000,000 unless given). `--microsoft` takes FreeCell's classic deals, Microsoft's 1 to 32,000. A long run takes time and memory.
 - `--help` (or `-h`) lists every flag, a line each, and stops.
 
@@ -153,9 +153,9 @@ Many deals can be won, but not all, and some only with care: think before you tu
 - d turns one card from the stock onto the waste; when the stock is empty, the waste goes round again.
 - Send every card home, by suit from the ace up to the king, to win.
 
-Odds: 90.5% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games (JAIR; arXiv 1906.12314): 90.480% ± 0.116% of deals drawing one, the stock gone round as often as needed, cards allowed back down from home. Dog Watch's own solver agrees: deals 1 to 2,000, 4,000,000 positions a deal, 1,740 won and 187 unknown, so between 87.0% and 96.4% (± 1.5% at 95%), 2026-12-01.
+Odds: 90.5% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games ([JAIR](https://doi.org/10.1613/jair.1.17167); [arXiv 1906.12314](https://arxiv.org/abs/1906.12314)): 90.480% ± 0.116% of deals drawing one, the stock gone round as often as needed, cards allowed back down from home. Dog Watch's own solver agrees: deals 1 to 2,000, 4,000,000 positions a deal, 1,740 won and 187 unknown, so between 87.0% and 96.4% (± 1.5% at 95%), 2026-12-01.
 
-Sources: Wikipedia, "Klondike (solitaire)" (https://en.wikipedia.org/wiki/Klondike_(solitaire)), read 2026-11-30; its facts in our own words.
+Sources: Wikipedia, "Klondike (solitaire)" (<https://en.wikipedia.org/wiki/Klondike_(solitaire)>), read 2026-11-30; its facts in our own words.
 
 #### Klondike, draw three
 
@@ -172,9 +172,9 @@ This is Klondike drawing three: the stock turns three cards at a time and only t
 - d turns three cards onto the waste, and only the top one of the three plays. When the stock is empty, the waste goes round again.
 - Send every card home, by suit from the ace up to the king, to win.
 
-Odds: 81.9% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games (JAIR; arXiv 1906.12314): 81.945% ± 0.084% of deals drawing three, the stock gone round as often as needed, cards allowed back down from home. Dog Watch's own solver agrees: deals 1 to 2,000, 4,000,000 positions a deal, 1,567 won and 207 unknown, so between 78.4% and 88.7% (± 1.8% at 95%), 2026-12-01.
+Odds: 81.9% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games ([JAIR](https://doi.org/10.1613/jair.1.17167); [arXiv 1906.12314](https://arxiv.org/abs/1906.12314)): 81.945% ± 0.084% of deals drawing three, the stock gone round as often as needed, cards allowed back down from home. Dog Watch's own solver agrees: deals 1 to 2,000, 4,000,000 positions a deal, 1,567 won and 207 unknown, so between 78.4% and 88.7% (± 1.8% at 95%), 2026-12-01.
 
-Sources: Wikipedia, "Klondike (solitaire)" (https://en.wikipedia.org/wiki/Klondike_(solitaire)), read 2026-11-30; its facts in our own words.
+Sources: Wikipedia, "Klondike (solitaire)" (<https://en.wikipedia.org/wiki/Klondike_(solitaire)>), read 2026-11-30; its facts in our own words.
 
 #### Forty Thieves
 
@@ -193,7 +193,7 @@ Hoyle's gives about one game in ten as won. Long enough to fill a dog watch, and
 
 Odds: At least 1.4% of deals are solvable, with 95% confidence: a solver that knows where every card lies won 173 of the 10,000 deals it tried, and that bound is the lower end of the Wilson score interval. It could not settle 97.8% of them within its limit, so how many more can be won is not yet known. These are the game's mathematical odds as far as they are known; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, every card known, 2026-12-02: deals 1 to 10,000, each searched to at most 3,000,000 positions: 173 won, 49 lost, 9,778 not settled. The lower end of the Wilson score interval at 95% is 1.49% (Clopper and Pearson's exact bound, 1.48%, agrees). The share won is proved; the rest is not yet known. Earlier, the automatic player won 38 of 10,000 deals (0.38% ± 0.06%), a lower floor than the solver's, so it is not used; Hoyle's (Morehead, 2001) puts good play at about 1 in 10.
 
-Sources: Wikipedia, "Forty Thieves (card game)" (https://en.wikipedia.org/wiki/Forty_Thieves_(card_game)), read 2026-12-01, citing Henshaw (1870), Cadogan (1874), Parlett (1990) and Morehead's Hoyle's Rules of Games (2001); its facts in our own words.
+Sources: Wikipedia, "Forty Thieves (card game)" (<https://en.wikipedia.org/wiki/Forty_Thieves_(card_game)>), read 2026-12-01, citing Henshaw (1870), Cadogan (1874), Parlett (1990) and Morehead's Hoyle's Rules of Games (2001); its facts in our own words.
 
 Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
 
@@ -218,11 +218,11 @@ It comes out rarely: about one game in thirty is the figure usually given. Every
 - d turns three cards onto the waste, and only the top one plays. When the stock is empty, the waste goes round again, as often as you like.
 - Send all fifty-two home to win.
 
-Odds: 67.6% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games (JAIR 85, 2026; arXiv 1906.12314), Table 2: Canfield with whole-pile moves, 67.562% ± 0.034%, every card known. Dog Watch's own solver agrees, if loosely: deals 1 to 1,000, 4,000,000 positions a deal, 628 won and 231 unknown, so between 62.8% and 85.9% (± 3.0% at 95%), 2026-12-01. Wikipedia gives about 1 in 30 as the figure usually quoted for play.
+Odds: 67.6% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games ([JAIR 85](https://doi.org/10.1613/jair.1.17167), 2026; [arXiv 1906.12314](https://arxiv.org/abs/1906.12314)), Table 2: Canfield with whole-pile moves, 67.562% ± 0.034%, every card known. Dog Watch's own solver agrees, if loosely: deals 1 to 1,000, 4,000,000 positions a deal, 628 won and 231 unknown, so between 62.8% and 85.9% (± 3.0% at 95%), 2026-12-01. Wikipedia gives about 1 in 30 as the figure usually quoted for play.
 
-Sources: Wikipedia, "Canfield (solitaire)" (https://en.wikipedia.org/wiki/Canfield_(solitaire)), read 2026-12-01, citing Parlett (1979, 1987) and Morehead and Mott-Smith (2001); its facts in our own words.
+Sources: Wikipedia, "Canfield (solitaire)" (<https://en.wikipedia.org/wiki/Canfield_(solitaire)>), read 2026-12-01, citing Parlett (1979, 1987) and Morehead and Mott-Smith (2001); its facts in our own words.
 
-Sources: The rules as Blake and Gent tabulate Wolter's (2014) Canfield, with their whole-pile variant: JAIR 85 (2026), arXiv 1906.12314, Tables 2 and 6. A space is filled from the reserve while it lasts; then by any card, the waste's included, at the player's choice (Wolter), not only from the waste.
+Sources: The rules as Blake and Gent tabulate Wolter's (2014) Canfield, with their whole-pile variant: [JAIR 85](https://doi.org/10.1613/jair.1.17167) (2026), [arXiv 1906.12314](https://arxiv.org/abs/1906.12314), Tables 2 and 6. A space is filled from the reserve while it lasts; then by any card, the waste's included, at the player's choice (Wolter), not only from the waste.
 
 Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
 
@@ -245,11 +245,11 @@ This is Canfield turned one card at a time, as often as you like: every card of 
 
 Odds: 88.9% to 99.4% of deals are solvable: a solver that knows where every card lies can win them. The solver could not settle 10.5% of the deals it tried within its limit, so the true share lies in that range. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, every card known, 2026-12-02: deals 1 to 10,000, each searched to at most 3,000,000 positions: 8,895 won, 57 lost, 1,048 not settled, so 88.95% (± 0.61%) to 99.43% (± 0.15%) at 95%. Wolter (2013) found 89% to 92% of 10,000 deals winnable with every card known, where parts of piles may move: inside our range. Earlier, the automatic player won 2,049 of 10,000 deals (20.49% ± 0.40%).
 
-Sources: Wikipedia, "Canfield (solitaire)" (https://en.wikipedia.org/wiki/Canfield_(solitaire)), read 2026-12-01, citing Parlett (1979, 1987) and Morehead and Mott-Smith (2001); its facts in our own words.
+Sources: Wikipedia, "Canfield (solitaire)" (<https://en.wikipedia.org/wiki/Canfield_(solitaire)>), read 2026-12-01, citing Parlett (1979, 1987) and Morehead and Mott-Smith (2001); its facts in our own words.
 
-Sources: The rules as Blake and Gent tabulate Wolter's (2014) Canfield, with their whole-pile variant: JAIR 85 (2026), arXiv 1906.12314, Tables 2 and 6. A space is filled from the reserve while it lasts; then by any card, the waste's included, at the player's choice (Wolter), not only from the waste.
+Sources: The rules as Blake and Gent tabulate Wolter's (2014) Canfield, with their whole-pile variant: [JAIR 85](https://doi.org/10.1613/jair.1.17167) (2026), [arXiv 1906.12314](https://arxiv.org/abs/1906.12314), Tables 2 and 6. A space is filled from the reserve while it lasts; then by any card, the waste's included, at the player's choice (Wolter), not only from the waste.
 
-Sources: Jan Wolter, Experimental Analysis of Canfield Solitaire (politaire.com/article/canfield.html, 2013), read 2026-12-01: the stock turned one at a time with unlimited passes, the redeals this file takes.
+Sources: Jan Wolter, Experimental Analysis of Canfield Solitaire ([politaire.com/article/canfield.html](https://politaire.com/article/canfield.html), 2013), read 2026-12-01: the stock turned one at a time with unlimited passes, the redeals this file takes.
 
 Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
 
@@ -273,7 +273,7 @@ So the game is all digging: free the aces early, turn over the hidden cards, and
 
 Odds: 85.3% to 94.9% of deals are solvable: a solver that knows where every card lies can win them. The solver could not settle 9.6% of the deals it tried within its limit, so the true share lies in that range. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, every card known, 2026-12-02: deals 1 to 10,000, each searched to at most 3,000,000 positions: 8,534 won, 508 lost, 958 not settled, so 85.34% (± 0.69%) to 94.92% (± 0.43%) at 95%. No published solver's figure was found. Earlier, the automatic player won 1,481 of 10,000 deals (14.81% ± 0.36%).
 
-Sources: Wikipedia, "Yukon (solitaire)" (https://en.wikipedia.org/wiki/Yukon_(solitaire)), read 2026-12-01; its facts in our own words.
+Sources: Wikipedia, "Yukon (solitaire)" (<https://en.wikipedia.org/wiki/Yukon_(solitaire)>), read 2026-12-01; its facts in our own words.
 
 Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
 
@@ -296,9 +296,9 @@ Microsoft numbered its deals from 1 to 32,000, and only one of them, 11982, cann
 - A run moves only as far as the free cells and empty columns would let you move it one card at a time.
 - Send every card home, by suit from the ace up to the king, to win.
 
-Odds: 99.9988% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Fish (2018), as Blake and Gent give it (arXiv 1906.12314): about 99.9988% of deals. Of Microsoft's 32,000 deals, every one but deal 11982. Dog Watch's own solver agrees: it wins every one of Microsoft's deals but 11982, which it searches to the end and finds lost (deal 19912 won only past 1,000,000 positions), and deals 1 to 2,000 of Dog Watch's own shuffle, every one, 2026-12-01. Shlomi Fish's Freecell Solver 6.16.0, a solver written apart, agrees deal for deal over all 32,000: 31,999 won, deal 11982 searched to the end and lost, 2026-12-01.
+Odds: 99.9988% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Fish (2018), as Blake and Gent give it ([arXiv 1906.12314](https://arxiv.org/abs/1906.12314)): about 99.9988% of deals. Of Microsoft's 32,000 deals, every one but deal 11982. Dog Watch's own solver agrees: it wins every one of Microsoft's deals but 11982, which it searches to the end and finds lost (deal 19912 won only past 1,000,000 positions), and deals 1 to 2,000 of Dog Watch's own shuffle, every one, 2026-12-01. Shlomi Fish's [Freecell Solver](https://fc-solve.shlomifish.org/) 6.16.0, a solver written apart, agrees deal for deal over all 32,000: 31,999 won, deal 11982 searched to the end and lost, 2026-12-01.
 
-Sources: Wikipedia, "FreeCell" (https://en.wikipedia.org/wiki/FreeCell), read 2026-11-30; its facts in our own words.
+Sources: Wikipedia, "FreeCell" (<https://en.wikipedia.org/wiki/FreeCell>), read 2026-11-30; its facts in our own words.
 
 #### Fortress
 
@@ -316,9 +316,9 @@ Every card is in sight, so every deal can be thought through; even so, few come 
 - One card moves at a time, and any card may go to an empty pile.
 - Send all fifty-two home to win.
 
-Odds: 19.6% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000, 1,000,000 positions a deal, 1,962 won and 8,038 lost, none unknown (19.62% ± 0.78% at 95%), 2026-12-01. It agrees with the published solvers: Jan Wolter's, 20.2% of a million deals (politaire.com, "Experimental Analysis of Fortress", 2014), and Mark Masten's, 20.25% of ten million (solitairewinrates.com, 2022), both inside our interval.
+Odds: 19.6% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000, 1,000,000 positions a deal, 1,962 won and 8,038 lost, none unknown (19.62% ± 0.78% at 95%), 2026-12-01. It agrees with the published solvers: Jan Wolter's, 20.2% of a million deals ([politaire.com](https://politaire.com), "Experimental Analysis of Fortress", 2014), and Mark Masten's, 20.25% of ten million ([solitairewinrates.com](https://solitairewinrates.com), 2022), both inside our interval.
 
-Sources: Wikipedia, "Fortress (card game)" (https://en.wikipedia.org/wiki/Fortress_(card_game)), read 2026-12-01; its facts in our own words.
+Sources: Wikipedia, "Fortress (card game)" (<https://en.wikipedia.org/wiki/Fortress_(card_game)>), read 2026-12-01; its facts in our own words.
 
 Sources: Hoyle's Rules of Games, 3rd edition, ed. Philip D. Morehead (2001), "Fortress", page 199, as Wikipedia cites it.
 
@@ -343,9 +343,9 @@ The choice of start is the whole art of it. Look for the rank whose cards come f
 - One card moves at a time, and any card may go to an empty pile.
 - Send all fifty-two home to win.
 
-Odds: 76.7% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000, 1,000,000 positions a deal, 7,670 won and 2,330 lost, none unknown (76.70% ± 0.83% at 95%), 2026-12-01; every won line of deals 1 to 2,000 was played again through the ordinary engine, and each wins. Mark Masten's solver found 73.2% of ten million deals (solitairewinrates.com, 2022), more below ours than chance allows; his page says only that the player chooses the start, so his rules may differ from Hoyle's. Two likely differences were tried and neither explains it: without the corner turned on the piles, ours finds 58.9%; with no card coming back from home, 76.3%.
+Odds: 76.7% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000, 1,000,000 positions a deal, 7,670 won and 2,330 lost, none unknown (76.70% ± 0.83% at 95%), 2026-12-01; every won line of deals 1 to 2,000 was played again through the ordinary engine, and each wins. Mark Masten's solver found 73.2% of ten million deals ([solitairewinrates.com](https://solitairewinrates.com), 2022), more below ours than chance allows; his page says only that the player chooses the start, so his rules may differ from Hoyle's. Two likely differences were tried and neither explains it: without the corner turned on the piles, ours finds 58.9%; with no card coming back from home, 76.3%.
 
-Sources: Wikipedia, "Fortress (card game)" (https://en.wikipedia.org/wiki/Fortress_(card_game)), read 2026-12-01, its section on Chessboard; its facts in our own words.
+Sources: Wikipedia, "Fortress (card game)" (<https://en.wikipedia.org/wiki/Fortress_(card_game)>), read 2026-12-01, its section on Chessboard; its facts in our own words.
 
 Sources: Hoyle's Rules of Games, 3rd edition, ed. Philip D. Morehead (2001), "Chessboard", page 200, as Wikipedia cites it: the first card home sets the rank of all four foundations.
 
@@ -373,11 +373,11 @@ Windows brought it to millions with Plus! 98, and Sun had a version for its work
 - d deals a row: one card face up onto every column. No row is dealt while a column is empty, and there are five rows.
 - A whole suit, king down to ace in one suit, at the face of a column goes home with f or a. Send all eight home to win.
 
-Odds: 99.9886% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Robinson (2020), as Blake and Gent give it (JAIR 85, 2026; arXiv 1906.12314, Table 1): 99.9886% ± 0.0114% of deals, every card known. Hoyle's (Morehead, 2001) puts good play without seeing them at about 1 in 3.
+Odds: 99.9886% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Robinson (2020), as Blake and Gent give it ([JAIR 85](https://doi.org/10.1613/jair.1.17167), 2026; [arXiv 1906.12314](https://arxiv.org/abs/1906.12314), Table 1): 99.9886% ± 0.0114% of deals, every card known. Hoyle's (Morehead, 2001) puts good play without seeing them at about 1 in 3.
 
-Sources: Wikipedia, "Spider (solitaire)" (https://en.wikipedia.org/wiki/Spider_(solitaire)), read 2026-12-01, citing Parlett's The Penguin Book of Card Games (1987) and Morehead's Hoyle's Rules of Games (2001); its facts in our own words.
+Sources: Wikipedia, "Spider (solitaire)" (<https://en.wikipedia.org/wiki/Spider_(solitaire)>), read 2026-12-01, citing Parlett's The Penguin Book of Card Games (1987) and Morehead's Hoyle's Rules of Games (2001); its facts in our own words.
 
-Sources: The rules as Blake and Gent tabulate Parlett's (1980) Spider: The Winnability of Klondike Solitaire and Many Other Patience Games (JAIR 85, 2026; arXiv 1906.12314), Table 6.
+Sources: The rules as Blake and Gent tabulate Parlett's (1980) Spider: The Winnability of Klondike Solitaire and Many Other Patience Games ([JAIR 85](https://doi.org/10.1613/jair.1.17167), 2026; [arXiv 1906.12314](https://arxiv.org/abs/1906.12314)), Table 6.
 
 Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
 
@@ -396,7 +396,7 @@ This is Spider with one suit: all 104 cards are spades, eight sets of them, so e
 
 Odds: 99.99% to 100.00% of deals are solvable: a solver that knows where every card lies can win them. The solver could not settle 0.010% of the deals it tried within its limit, so the true share lies in that range. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000, 3,000,000 positions a deal, 9,999 won, none lost and one unknown, so 99.99% to 100%, 2026-12-01. The one unknown, deal 6,303, was still open at 3,000,000 positions and 10 GB of memory. Before the solver, Dog Watch showed a floor: its automatic player won 1,406 of 10,000 deals (14.06%).
 
-Sources: Wikipedia, "Spider (solitaire)" (https://en.wikipedia.org/wiki/Spider_(solitaire)), read 2026-12-01, which gives the one-suit variant, usually spades; its facts in our own words.
+Sources: Wikipedia, "Spider (solitaire)" (<https://en.wikipedia.org/wiki/Spider_(solitaire)>), read 2026-12-01, which gives the one-suit variant, usually spades; its facts in our own words.
 
 Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
 
@@ -415,7 +415,7 @@ This is Spider with two suits: the 104 cards are hearts and spades, four sets of
 
 Odds: At least 33.2% of deals are solvable, with 95% confidence: a solver that knows where every card lies won 706 of the 2,000 deals it tried, and that bound is the lower end of the Wilson score interval. It could not settle 64.7% of them within its limit, so how many more can be won is not yet known. These are the game's mathematical odds as far as they are known; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, every card known, 2026-12-02: deals 1 to 2,000, each searched to at most 3,000,000 positions: 706 won, 0 lost, 1,294 not settled. The lower end of the Wilson score interval at 95% is 33.2% (Clopper and Pearson's exact bound, 33.2%, agrees). The share won is proved; the rest is not yet known. Earlier, the automatic player won 1 of 10,000 deals (0.01% ± 0.01%): it rarely untangles two suits. No published solver's figure for two-suit Spider was found (Blake and Gent give one only for Spider in four suits, every card known); the higher figures quoted for play, about one deal in five, come from game sites whose methods are not given.
 
-Sources: Wikipedia, "Spider (solitaire)" (https://en.wikipedia.org/wiki/Spider_(solitaire)), read 2026-12-01, which gives the two-suit variant, usually hearts and spades; its facts in our own words.
+Sources: Wikipedia, "Spider (solitaire)" (<https://en.wikipedia.org/wiki/Spider_(solitaire)>), read 2026-12-01, which gives the two-suit variant, usually hearts and spades; its facts in our own words.
 
 Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
 
@@ -440,7 +440,7 @@ It was printed in Dick's Games of Patience in 1898, played with a piquet pack, a
 
 Odds: 100% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000 of the harder way (lost after two passes with nothing going up), 1,000,000 positions a deal, every one won, and a deal won the harder way is won this way too, by the same line; searched this way directly, 9,994 won and 6 unknown within the limit. At 95%, at least 99.97% of all deals can be won (no deal lost in 10,000). 2026-12-01. The careful hand, which sends up all it can and never plans, wins about 1 in 3 (6,297 of 20,000): the gap is how much planning the order of the aces and the deals is worth.
 
-Sources: Wikipedia, "Amazons (card game)" (https://en.wikipedia.org/wiki/Amazons_(card_game)), read 2026-11-30; its facts in our own words.
+Sources: Wikipedia, "Amazons (card game)" (<https://en.wikipedia.org/wiki/Amazons_(card_game)>), read 2026-11-30; its facts in our own words.
 
 #### Amazons, two passes
 
@@ -462,7 +462,7 @@ This is the harder way: if the stock goes round twice with no card going up, the
 
 Odds: 100% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000, 1,000,000 positions a deal, every one won. At 95%, at least 99.97% of all deals can be won (no deal lost in 10,000). 2026-12-01. The careful hand, which sends up all it can and never plans, wins about 1 in 9 (2,314 of 20,000), as Anthony's own tests found, about 1 in 10.
 
-Sources: Wikipedia, "Amazons (card game)" (https://en.wikipedia.org/wiki/Amazons_(card_game)), read 2026-11-30; its facts in our own words.
+Sources: Wikipedia, "Amazons (card game)" (<https://en.wikipedia.org/wiki/Amazons_(card_game)>), read 2026-11-30; its facts in our own words.
 
 ### Reserved builders
 
@@ -481,11 +481,11 @@ It is called Golf because a game is scored as a round is: a point for every card
 - Nothing builds on the columns. d turns the stock's next card onto the heap; the stock goes through once.
 - Clear all seven columns to win, whatever is left in the stock.
 
-Odds: 26.1% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Jan Wolter, Experimental Analysis of Golf Solitaire (politaire.com, 2013): 26.1% of 100,000 deals, every card known, nothing on a king (his Golf-A). Dog Watch's own solver agrees: deals 1 to 10,000, 3,000,000 positions a deal, 2,646 won (26.5% ± 0.9% at 95%), 289 unknown, 2026-12-01.
+Odds: 26.1% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Jan Wolter, Experimental Analysis of Golf Solitaire ([politaire.com](https://politaire.com), 2013): 26.1% of 100,000 deals, every card known, nothing on a king (his Golf-A). Dog Watch's own solver agrees: deals 1 to 10,000, 3,000,000 positions a deal, 2,646 won (26.5% ± 0.9% at 95%), 289 unknown, 2026-12-01.
 
-Sources: Wikipedia, "Golf (patience)" (https://en.wikipedia.org/wiki/Golf_(patience)), read 2026-12-01, citing Parlett's Card Games for One (1994) and Morehead's Hoyle's Rules of Games (2001); its facts in our own words.
+Sources: Wikipedia, "Golf (patience)" (<https://en.wikipedia.org/wiki/Golf_(patience)>), read 2026-12-01, citing Parlett's Card Games for One (1994) and Morehead's Hoyle's Rules of Games (2001); its facts in our own words.
 
-Sources: Jan Wolter, "Experimental Analysis of Golf Solitaire" (politaire.com/article/golf.html, 2013-04-11), read 2026-12-01: the traditional rule, nothing on a king, is his Golf-A.
+Sources: Jan Wolter, "Experimental Analysis of Golf Solitaire" ([politaire.com/article/golf.html](https://politaire.com/article/golf.html), 2013-04-11), read 2026-12-01: the traditional rule, nothing on a king, is his Golf-A.
 
 Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
 
@@ -505,11 +505,11 @@ It is old and well loved, and one of the four patiences in Microsoft's Solitaire
 - d turns the stock's top card onto the waste. The stock goes through once.
 - Clear the pyramid to win, whatever is left in the stock and the waste.
 
-Odds: 8.3% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Michael Keller and Mark Masten, "Pyramid and Giza" (Solitaire Laboratory, solitairelaboratory.com/pyramidgiza.html, revised 2024-06-14): Masten's solver, knowing the order of the stock, cleared the pyramid in 82,735 of 1,000,000 one-pass deals (8.27%, ± 0.05% at 95% by our arithmetic), every card known, a card never paired with the one covering it. Blake and Gent's solver cannot play pairing games (JAIR 85, 2026; arXiv 1906.12314, section 9), so their tables give no Pyramid. Dog Watch's own solver, deals 1 to 5,000, 3,000,000 positions a deal, won 469 (9.4% ± 0.8% at 95%) with 2 unknown, 2026-12-01: a little above theirs, by 2.8 standard errors of our smaller sample; a solver written apart from the same rules agreed with ours on each of the first 120 deals (docs/design-notes.md, 0.4.0, item L).
+Odds: 8.3% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Michael Keller and Mark Masten, "Pyramid and Giza" (Solitaire Laboratory, [solitairelaboratory.com/pyramidgiza.html](https://www.solitairelaboratory.com/pyramidgiza.html), revised 2024-06-14): Masten's solver, knowing the order of the stock, cleared the pyramid in 82,735 of 1,000,000 one-pass deals (8.27%, ± 0.05% at 95% by our arithmetic), every card known, a card never paired with the one covering it. Blake and Gent's solver cannot play pairing games ([JAIR 85](https://doi.org/10.1613/jair.1.17167), 2026; [arXiv 1906.12314](https://arxiv.org/abs/1906.12314), section 9), so their tables give no Pyramid. Dog Watch's own solver, deals 1 to 5,000, 3,000,000 positions a deal, won 469 (9.4% ± 0.8% at 95%) with 2 unknown, 2026-12-01: a little above theirs, by 2.8 standard errors of our smaller sample; a solver written apart from the same rules agreed with ours on each of the first 120 deals (docs/design-notes.md, 0.4.0, item L).
 
-Sources: Wikipedia, "Pyramid (solitaire)" (https://en.wikipedia.org/wiki/Pyramid_(solitaire)), read 2026-12-01, citing Morehead's Hoyle's Rules of Games (2001) and Galt's 101 Great Card Games (1999): the layout, pairs to 13, kings alone, and clearing only the pyramid as a recognised rule (its Relaxed Pyramid); its facts in our own words.
+Sources: Wikipedia, "Pyramid (solitaire)" (<https://en.wikipedia.org/wiki/Pyramid_(solitaire)>), read 2026-12-01, citing Morehead's Hoyle's Rules of Games (2001) and Galt's 101 Great Card Games (1999): the layout, pairs to 13, kings alone, and clearing only the pyramid as a recognised rule (its Relaxed Pyramid); its facts in our own words.
 
-Sources: Michael Keller and Mark Masten, "Pyramid and Giza" (solitairelaboratory.com/pyramidgiza.html, revised 2024-06-14), read 2026-12-01: the stock dealt once, one card at a time; the card turned and the waste's top both available, so they may pair with each other; Morehead and Mott-Smith's estimate of one in fifty.
+Sources: Michael Keller and Mark Masten, "Pyramid and Giza" ([solitairelaboratory.com/pyramidgiza.html](https://www.solitairelaboratory.com/pyramidgiza.html), revised 2024-06-14), read 2026-12-01: the stock dealt once, one card at a time; the card turned and the waste's top both available, so they may pair with each other; Morehead and Mott-Smith's estimate of one in fifty.
 
 Sources: The family: Wikipedia files Pyramid among David Parlett's reserved builders, as its "Patience (game)" gives his classes, read 2026-12-01.
 
@@ -526,9 +526,9 @@ Robert Hogue made it in 1989, and it shipped in Microsoft's Windows Entertainmen
 - Nothing builds on the peaks. d turns the stock's next card onto the heap; the stock goes through once.
 - Clear all three peaks to win, whatever is left in the stock.
 
-Odds: 96.9% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000, 3,000,000 positions a deal, 9,685 won and 315 lost, none unknown (96.85% ± 0.34% at 95%), 2026-12-01. No other solver's figure was found: Blake and Gent's tables (JAIR 85, 2026; arXiv 1906.12314) and Jan Wolter's analyses at politaire.com have no TriPeaks; Wikipedia's "over 90% of all the games dealt are completely solvable", from Robert Hogue's own analysis, gives no method or source, and agrees.
+Odds: 96.9% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000, 3,000,000 positions a deal, 9,685 won and 315 lost, none unknown (96.85% ± 0.34% at 95%), 2026-12-01. No other solver's figure was found: Blake and Gent's tables ([JAIR 85](https://doi.org/10.1613/jair.1.17167), 2026; [arXiv 1906.12314](https://arxiv.org/abs/1906.12314)) and Jan Wolter's analyses at [politaire.com](https://politaire.com) have no TriPeaks; Wikipedia's "over 90% of all the games dealt are completely solvable", from Robert Hogue's own analysis, gives no method or source, and agrees.
 
-Sources: Wikipedia, "Tri Peaks (game)" (https://en.wikipedia.org/wiki/Tri_Peaks_(game)), read 2026-12-01: the layout, the play onto the waste a rank up or down regardless of suit, Robert Hogue in 1989, Windows Entertainment Pack 3; its facts in our own words. It does not say whether the ranks turn the corner; king and ace following each other is the rule of Microsoft's game, as most play it.
+Sources: Wikipedia, "Tri Peaks (game)" (<https://en.wikipedia.org/wiki/Tri_Peaks_(game)>), read 2026-12-01: the layout, the play onto the waste a rank up or down regardless of suit, Robert Hogue in 1989, Windows Entertainment Pack 3; its facts in our own words. It does not say whether the ranks turn the corner; king and ace following each other is the rule of Microsoft's game, as most play it.
 
 Sources: The family: Golf's, the reserved builders of David Parlett's The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01; the game is a decade younger than his list.
 
@@ -556,7 +556,7 @@ Odds: At least 3.5% of deals are solvable, with 95% confidence: a solver that kn
 
 Sources: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01: Calculation is one of his planners.
 
-Sources: Wikipedia, "Calculation (card game)" (https://en.wikipedia.org/wiki/Calculation_(card_game)), read 2026-12-01: its rules, and its other names, Broken Intervals, Hopscotch and Four Kings; its facts in our own words.
+Sources: Wikipedia, "Calculation (card game)" (<https://en.wikipedia.org/wiki/Calculation_(card_game)>), read 2026-12-01: its rules, and its other names, Broken Intervals, Hopscotch and Four Kings; its facts in our own words.
 
 Sources: The rules as Anthony gave them, 2026-12-01, where the sources leave a choice: the stock goes through once.
 
@@ -566,7 +566,7 @@ At every patience the CARDS window gives the table in notation, a line a pile, t
 
 Every deal is named by its seed, shown in the header, so it can be played again. A fresh deal's seed comes from your computer's own random source and is shown in hex, in groups of four: `deal 29ed-93fe-47a3-582e`. Type it back to play that deal again; a plain number, `deal 42`, is a deal too. The order `seed` says where the deal came from and how to come back to it, and a won or stuck deal tells you the same.
 
-The cards are shuffled by ChaCha20, the cipher of RFC 8439, at its full twenty rounds. The help (`?`) and the records pages say it in one sentence, the same in every Ghost OS game: "Drawn by ChaCha20, the cipher of RFC 8439, from seed 45." No known test can tell ChaCha20's output from true randomness, and every draw from it is exact, so every order of the deck is as likely as any other. Cribbage shuffles and cuts each hand from a stream of its own of the game's seed. A seed is 64 bits, so there are 2^64 deals, enough for a deal a minute for some 35 trillion years: far more than any game here can tell apart, or anyone will ever play.
+The cards are shuffled by ChaCha20, the cipher of [RFC 8439](https://www.rfc-editor.org/rfc/rfc8439), at its full twenty rounds. The help (`?`) and the records pages say it in one sentence, the same in every Ghost OS game: "Drawn by ChaCha20, the cipher of [RFC 8439](https://www.rfc-editor.org/rfc/rfc8439), from seed 45." No known test can tell ChaCha20's output from true randomness, and every draw from it is exact, so every order of the deck is as likely as any other. Cribbage shuffles and cuts each hand from a stream of its own of the game's seed. A seed is 64 bits, so there are 2^64 deals, enough for a deal a minute for some 35 trillion years: far more than any game here can tell apart, or anyone will ever play.
 
 The seed is shown on purpose. The cipher's strength here is the quality and fairness of the draws, not secrecy: the same seed deals the same cards on every computer, which is what lets you play a deal again or share it. Anyone with the seed can work out the whole deck.
 

@@ -10,7 +10,10 @@
    footer), a skip link to #main, every image with alt text, every
    role="img" with a label, every aria-labelledby naming an id that is
    there, and every focusable scrolling screen labelled.
-3. Contrast. The stylesheet's text colours against its grounds, worked
+3. References. No technical reference that scripts/refs.py links (an
+   RFC, a paper, a standard, a bare address) is left as plain text,
+   outside a link, code or the screens.
+4. Contrast. The stylesheet's text colours against its grounds, worked
    out from _data/tokens.json and assets/css/site.css by WCAG 2.2's
    formula: body text must reach 4.5 to 1.
 
@@ -22,6 +25,13 @@ import os
 import re
 import sys
 from urllib.parse import urlsplit, unquote
+
+sys.dont_write_bytecode = True  # no __pycache__ in the repository
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import refs  # noqa: E402
+
+# Where a reference may stand as plain text: in a link, code or a screen.
+UNLINKED_OK = {"a", "code", "pre", "script", "style", "title"}
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
@@ -48,6 +58,8 @@ class Page(html.parser.HTMLParser):
         self.labelledby = []
         self.nav_unlabelled = 0
         self.focusable_unlabelled = 0
+        self.inside = []         # open tags a reference may stand in
+        self.plain = []          # text outside them
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -58,6 +70,8 @@ class Page(html.parser.HTMLParser):
             self.lang = a.get("lang")
         if tag == "title":
             self.in_title = True
+        if tag in UNLINKED_OK:
+            self.inside.append(tag)
         if re.fullmatch(r"h[1-6]", tag):
             self.headings.append(int(tag[1]))
         for attr in ("href", "src"):
@@ -77,10 +91,22 @@ class Page(html.parser.HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        if tag in self.inside:
+            while self.inside.pop() != tag:
+                pass
 
     def handle_data(self, data):
         if self.in_title:
             self.title += data
+        if not self.inside:
+            self.plain.append(data)
+
+    def unlinked(self):
+        text = " ".join(self.plain)
+        found = []
+        for pattern in [p for p, _ in refs.REFS] + [refs.SITES, refs.BARE]:
+            found += [m.group(0) for m in re.finditer(pattern, text)]
+        return found
 
 
 def pages(root):
@@ -146,6 +172,8 @@ def check_pages(root):
         for i in pg.labelledby:
             if i not in pg.ids:
                 fail(f"{name}: aria-labelledby names #{i}, which is not there")
+        for ref in sorted(set(pg.unlinked())):
+            fail(f"{name}: {ref} is not linked (scripts/refs.py)")
         # Links.
         for tag, attr, url in pg.links:
             f, frag = target(root, p, url)
