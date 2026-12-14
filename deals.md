@@ -11,7 +11,7 @@ Card players check the shuffle, and engineers check the arithmetic. This page is
 
 ## In short
 
-- Every deal is shuffled with **ChaCha20**, the stream cipher the IETF standardises in RFC 8439, at its full twenty rounds.
+- Every deal is shuffled with **ChaCha20**, the stream cipher the IETF standardises in [RFC 8439](https://www.rfc-editor.org/rfc/rfc8439), at its full twenty rounds.
 - Each card's place is drawn **exactly**, so the shuffle favours no order of the deck.
 - A fresh deal's **seed comes from your computer's own random source**, the full 64 bits, never the clock.
 - Every deal is **named by its number**, so it can be shared and played again.
