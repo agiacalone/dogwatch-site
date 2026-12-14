@@ -36,10 +36,11 @@ What Dog Watch does now.
 
 ### The tables
 
-- **Cribbage against Solaine,** the featured game: the deal, the crib, the play and the show, scored in full.
+- **Cribbage against Solaine,** the featured game, by the Wahoo Rules: six cards each, to 61, in rubbers of three, a lurch worth two games. The deal, the crib, the play and the show, scored in full. Cribbage to 121 is on the menu too.
+- **The lucky hands:** a 29 or a 28 is marked with its odds, and your records keep the deal.
 - **The count at the show,** each hand's total at the end of its row and the count under the cards in players' words, and **point guides** for new players: facts, never advice, which Options turns off.
-- **A board with pegs:** the score bars with the skunk line marked and each score coloured against par, and on a large screen the board itself, its streets ruled, front and back pegs leapfrogging.
-- **Solaine teaches.** Six lessons: the mess table's keys, a hand she plays both sides of while you watch, the crib, the play, the show, and a whole game to 121.
+- **A board with pegs:** the score bars with the corner marked at 31 and each score coloured against par, and on a large screen the board itself, its streets ruled, front and back pegs leapfrogging.
+- **Solaine teaches.** Seven lessons: the mess table's keys, a hand she plays both sides of while you watch, the crib, the play, the show, a whole game to 61, and the lucky hand.
 - **Eighteen games of patience** in eight of David Parlett's families: Klondike, drawing one or three; Forty Thieves; Canfield, three at a time and one at a time; Yukon; FreeCell, with Microsoft's 32,000 classic deals as an option; Fortress and Chessboard; Spider in four suits, two and one; Amazons and its harder way; Golf, Pyramid and TriPeaks; and Calculation.
 - **Each patience is one file,** every rule a field: copy one, change it, and your own game joins the table.
 - **Every game's odds** from Dog Watch's own solver, with every card known, checked against the published figures, beside your own record.
@@ -57,7 +58,7 @@ What Dog Watch does now.
 - The order line: every action as a typed order, and a key for each.
 - Ghost Boat's keys, its key bar and its action menu. `Space` pauses the cribbage board; a patience has no pause, and its clocks hold by themselves when you step away.
 - The mouse, as in Windows Solitaire: click, drag and drop, double-click a card home, right-click to put back or send all up; at the board, a click deals. It can be turned off.
-- A title screen and menu, Options, and the palettes all our games share.
+- A title screen and menu, Options, and the palettes all our games share. On a large screen a mess-deck poster hangs beside the menu, in the theme's colours; add your own as a file.
 - **ASCII cards and monochrome,** for any terminal: `--ascii`, `--mono`, and `NO_COLOR` honoured.
 - Help at every table, and the manual in the game.
 - The boat's clock and the ship's bell, on the half hour, and your own time beside it.

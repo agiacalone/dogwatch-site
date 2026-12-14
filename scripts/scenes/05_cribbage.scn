@@ -1,8 +1,8 @@
-# Cribbage, game 4815-e37d-dd2e-9b00, a seed drawn from /dev/urandom:
+# Wahoo's Cribbage, the featured game, game 4815-e37d-dd2e-9b00, a seed drawn from /dev/urandom:
 # the discard with the table of keeps, the play with the point guides
 # beside the hand, then the show counted under the cards. The keep the
 # table rates best, 4 5 6 6, meets a 4 cut for 24.
-table cribbage
+table Wahoo's Cribbage
 seed 4815-e37d-dd2e-9b00
 shot crib-discard 106x38
 order crib 5 6

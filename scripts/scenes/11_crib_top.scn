@@ -2,10 +2,12 @@
 # random place (Anthony, 2026-12-03: "show a random Cribbage game for the
 # highlight/top image", "at a random play-location if possible"). Game
 # 0f66-ac1b-95c5-9332, a seed drawn from /dev/urandom; the captain's
-# seat played as Solaine plays hers for 27 moves, a count also drawn from
+# seat played as Solaine plays hers for 14 moves (27 until 0.6.0, when the
+# game to 61 ended first), a count also drawn from
 # /dev/urandom, stopping on the captain's turn in the play. At 116 by 40
 # the cards are at their largest and the BOARD window shows the pegs.
-table cribbage
+# Wahoo's Cribbage, the featured game, since 0.6.0.
+table Wahoo's Cribbage
 seed 0f66-ac1b-95c5-9332
-autoplay 27
+autoplay 14
 shot crib-top 116x40
