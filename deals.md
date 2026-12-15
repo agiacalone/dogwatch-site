@@ -15,6 +15,8 @@ Card players check the shuffle, and engineers check the arithmetic. This page is
 - Each card's place is drawn **exactly**, so the shuffle favours no order of the deck.
 - A fresh deal's **seed comes from your computer's own random source**, never the clock: 256 bits, the cipher's whole key, with room for every order of a pack. A game of two packs takes three keys.
 - Every deal is **named by its seed**, so it can be shared and played again.
+- **The day's deal** is the same for every player on the same day, made from the date with no server, and anyone can check it.
+- **Winnable deals**, an option, are proved winnable before they are dealt, and stay as fair among themselves as any deal.
 
 ## A deal has a number
 
@@ -63,6 +65,29 @@ They are there for fun, and to show the difference between a good generator and 
 | 5 | all 32,000 |
 
 So five cards tell you the deal, and the deal tells you every card. In FreeCell every card is face up anyway, so this costs nothing. If this generator dealt Klondike, a player who noted five cards could know every face-down card.
+
+## The day's deal
+
+The order `today`, or "the day's deal" in the `M` list, deals the day's deal of the patience on the table: the same deal for every player in the world on the same day, with no server and nothing sent anywhere. The day is the date in UTC, so the whole world changes deal at the same moment.
+
+The seed is the SHA-256 of a line of plain text that names the rule, the game and the date:
+
+```
+printf 'ghost-os daily v2 dogwatch klondike 2026-12-15' | sha256sum
+0defabf747a306829aa425f2382658d2fcac4e04c6a6698c4f01b9cdd63b2da7  -
+```
+
+Those 64 hex digits are the deal's key, all 256 bits of it, so the day's deal is as wide as any fresh deal. A game of two packs hashes the line again with ` 2` and ` 3` after it, for its other two keys. In the game, `seed` gives the lines and the command to check each one. The rule's name is in the line, so a later rule is a new line, and an old day's deal can always be checked by its own.
+
+What a day's deal cannot be is secret. Anyone can work out next Tuesday's deal today, and solve it before it comes. So it suits a run of days you keep for yourself, not a prize. Won on its own day, it adds to your records: the days won, the run of days in a row, and the best run.
+
+## Winnable deals
+
+With **Winnable deals** on in Options, each deal the game picks for you is first solved with every card known, and dealt only if the solver proves it can be won. A deal it cannot prove is set aside unseen, and a fresh one is drawn. Most deals are proved in a fraction of a second; at the slowest game offered, Canfield, the wait is about half a second on average. The search runs while you watch the table, and any key deals an ordinary deal instead.
+
+Setting deals aside does not bend the shuffle. Each candidate is a fresh draw, so every deal the solver proves is exactly as likely as any other it could give: the same rejection that makes each card's place exact, one level up. What it leaves out is a winnable deal too hard for the solver to settle within its million positions, about one winnable Klondike deal in sixteen. So the deals given are the ones the solver can prove, not every deal that can be won.
+
+It is offered at eighteen games. At Pyramid, Calculation, Spider, Spider in two suits, Spiderette and Forty Thieves a proof takes from two seconds to forever, so their deals come as they are. A deal you choose, by its name, Microsoft's or the day's, is always dealt as asked. Wins on winnable deals are kept in records of their own, apart from your ordinary record.
 
 ## How other programs deal
 

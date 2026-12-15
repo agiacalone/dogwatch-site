@@ -60,6 +60,7 @@ Everything can be done three ways: by keys, by typed orders, and by the mouse. E
 - `d` draws from the stock; at Amazons and Spider, deals a row; at Golf and TriPeaks, turns a card onto the heap; at Pyramid, turns the stock's face-up top onto the waste. At Calculation it turns one card, which must be placed before the next.
 - `f` sends the card under the cursor up to its foundation (at Spider, a whole suit; at Golf and TriPeaks, onto the heap; at Pyramid, a king alone); `a` sends up every card that can go. At Chessboard the first card you send home, whatever its rank, sets the start of all four foundations; `a` sends nothing up until you have chosen, and `u` takes the first card back and the choice is free again. At Pyramid, `Enter` on a free card and `Enter` on its partner take the two away.
 - `F` finishes a deal once all that is left is sending cards home: every card in sight, none face down, and the stock empty, or turned one card at a time with no limit on passes, where the order of its cards cannot change the end. The board says so once, "Every card can go home now: F finishes the deal.", and the key bar shows `F` while it can. `F` then turns the stock and sends every card home for you, each step a move that `u` can take back. The orders `finish` and `solve` do the same. The board never offers it on a card you have not seen, so it gives nothing away.
+- `H` (Shift-h) asks the solver for a hint: what it knows of the deal as it stands, with every card known, the face-down cards and the stock's order too. Where the deal can still be won, it names a move from a line that wins ("This deal can still be won, every card known: try 9♣ and 2 more from column 7 to column 3."), picks those cards up and puts the cursor where they go, so `Enter` makes the move and `Esc` puts them back. Where no line wins from here, it looks back through your moves and says how many `u` presses reach a position that could still be won, or that the deal could never be won. Where the solver cannot settle the deal within a million positions, it says so plainly; at Spider, Spiderette, Forty Thieves and Calculation that is the usual answer. The search takes under a second, or a few seconds when it looks back; "Working it out…" shows while it runs, and any key stops it. Asked again before you move, the same hint comes at once. The order `hint` does the same. A hint is free: it never counts as a loss or ends a streak. Your records count the hints you take, and a deal won after a hint counts as won but sets no best time or fewest moves. Iron gives no hints.
 - `u` takes a move back. `U` (Shift-u) makes it again: the moves you took back come again in order, the last taken back first, until you make a new move, which clears them. A move made again counts as a move, as it did the first time, and leaves your count of undos as it was. The key bar shows `u/U undo/redo` where it fits on one row; at 80 columns with a stock it has room only for `u undo`, and `M` and `?` list both.
 - `v` turns how CARDS writes the piles: down, each pile a column under the home row as the table draws them, where it fits the window; or across, a line a pile. Down is the default. Options keeps the choice too, as "CARDS piles".
 - `N` (Shift-n) deals a new game, from a fresh seed; the Shift keeps a stray key from throwing a deal away. The order `next` deals the next numbered deal, and `deal 45` a deal by its number. `g` goes to the next game.
@@ -67,7 +68,7 @@ Everything can be done three ways: by keys, by typed orders, and by the mouse. E
 - `Space` pauses the clocks at the cribbage board, as in Ghost Boat, and again carries on; any play carries on too. A patience has no pause, since nobody waits on you: its clocks hold by themselves after a minute with no key or click, so time away past that minute does not count. `m` hushes Luna.
 - `T` opens the themes over the table, as in Ghost Boat: the arrows show each palette on the table as you choose it, `Enter` (or a click, or its number) keeps it, and `Esc` puts the colours back. The clocks wait while it is open. Options, Colours, has the same list.
 - `M` lists every action at the table with its key, as Ghost Boat's `M` does; `Enter`, a row's number or a click does it.
-- `?` opens the help, and `h` there the whole manual; `Esc`, `q` or `?` closes it. `F1` opens the manual at once. At the table, `Esc` or `q` opens the menu.
+- `?` opens the help, and `h` there the whole manual; `Esc`, `q` or `?` closes it, and `M` closes it and lists every action. `F1` opens the manual at once. At the table, `Esc` or `q` opens the menu.
 
 The keys for the table on show are along the foot, as on Ghost Boat's console; a click on one presses it.
 
@@ -83,10 +84,10 @@ The keys for the table on show are along the foot, as on Ghost Boat's console; a
 
 `:` opens the order line at the foot of the screen (at a table `Enter` acts on the cards, as Ghost Boat's acts on what is chosen); `↑` brings back an order given before. An order refused says why.
 
-- At a patience: `7 to 3`, `waste to 4`, `cell 1 to 4`, `3 up`, `3 to foundation 2`, `up`, `all up`, `finish`, `draw`, `undo`, `redo`; at Pyramid, `22 to 27` (a pair), `waste to 23` and `stock to waste`.
+- At a patience: `7 to 3`, `waste to 4`, `cell 1 to 4`, `3 up`, `3 to foundation 2`, `up`, `all up`, `finish`, `hint`, `draw`, `undo`, `redo`; at Pyramid, `22 to 27` (a pair), `waste to 23` and `stock to waste`.
 - At the board: `discard 5h jc` or `crib 1 4`, `play 7d` (or just `7d`, or `3` for your third card), `go`.
 - A card is its rank and suit: `a`, `2` to `10` or `t`, `j`, `q`, `k`, then `c`, `d`, `h` or `s`.
-- At any table: `deal`, `deal 42` (a deal by its number or seed), `seed`, `game klondike`, `records`, `theme gold key`, `fetch the dog`, `fetch the cat`, `pause`, `hush`, `help`.
+- At any table: `deal`, `deal 42` (a deal by its number or seed), `today` (at a patience, the day's deal; see "Deals and seeds"), `seed`, `game klondike`, `records`, `theme gold key`, `fetch the dog`, `fetch the cat`, `pause`, `hush`, `help`.
 - In FreeCell: `deals microsoft` and `deals strong` (see "Deals and seeds").
 
 ### The mouse
@@ -744,6 +745,28 @@ The seed is shown on purpose. The cipher's strength here is the quality and fair
 
 In FreeCell, `deals microsoft` switches to Microsoft's 32,000 numbered deals, dealt by Microsoft's own old generator, not ChaCha20: the weak kind the teaching notes take apart. The help says so for each of those deals, and `deals strong` returns to Dog Watch's own. Deal 11982 is the one that cannot be won.
 
+### The day's deal
+
+`today`, or "the day's deal" in the `M` list, deals the day's deal of the game on the table: the same deal for every player in the world on the same day, with no server and nothing sent anywhere. The day is the date in UTC, so it turns over at the same moment everywhere (4 pm in California, midnight in London). The header says "the day's deal, 2026-12-15". It has no key of its own, so a stray key never throws away the deal you are playing.
+
+The deal comes from a line of plain text, `ghost-os daily v2 dogwatch klondike 2026-12-15`: the rule, the game and the date. Its seed is that line's SHA-256, all 256 bits. At Spider and Forty Thieves, which take three keys, the line is hashed again with ` 2` and ` 3` after it. `seed` gives the lines, and you can check them yourself:
+
+```
+printf 'ghost-os daily v2 dogwatch klondike 2026-12-15' | sha256sum
+```
+
+The 64 hex digits it prints are the deal's key. Each game has its own day's deal; its word in the line is its name in small letters with dashes (`klondike-draw-three`, `bakers-game`).
+
+Won on its own day, the day's deal counts toward a run of days in your records: the days won, the run of days in a row up to the last, and the best run. Each day counts once. Played again, or won after its day, it is an ordinary deal. Anyone can work out any day's deal in advance, so the run is for you, not a competition: a fair competition would need a secret revealed on the day. Iron does not deal it, since it is a chosen deal.
+
+### Winnable deals
+
+With **Winnable deals** on in Options, each deal the game picks for you (`N`, the next deal, or a game you sit down to) is first solved with every card known, and dealt only if the solver proves it can be won. A deal it cannot prove is set aside unseen and a fresh one drawn. The status line says what the proof found: "Proved winnable before it was dealt: the solver found a line of 112 moves." Finding one takes under half a second on average; "Finding a winnable deal…" shows if it takes longer, and any key deals an ordinary deal instead.
+
+It holds at the 18 games where the solver is quick enough. At Pyramid, Calculation, Spider, Spider in two suits, Spiderette and Forty Thieves a proof takes from two seconds to forever, so their deals come as they are. A deal you choose is always dealt as asked: a number, Microsoft's deals, the day's deal. Winnable deals keep records of their own, as "Klondike, winnable", since their share won is not comparable with the game's own. Iron ignores the option: a real table's shuffle is not checked first.
+
+Setting deals aside keeps the shuffle fair among the deals it gives: each is exactly as likely as any other it can give. But a winnable deal the solver cannot settle within its million positions is never given. At Klondike that is roughly one winnable deal in sixteen: the solver proved 85 of 100 deals, and about 90.5% of deals can be won (Blake and Gent). It is at most one in seven, if every deal it left unsettled could be won. The teaching notes (docs/teaching/random.md) and the proofs (docs/math/shuffle.md, section 9) say why.
+
 Each game's odds come with their source: a solver's figure for Klondike and FreeCell, from the literature, and Dog Watch's own survey for Amazons. `records` gives the full sentence and the source.
 
 ## The windows
@@ -789,6 +812,7 @@ The screen reader hears the tab line in words when its tabs change: "Tabs: table
 - **Mobile.** Auto, on or off: the layout for a phone's screen (see "On a phone"). Auto uses it below 80 columns; on uses it at any width; off keeps the desktop layout at any width. `--mobile` turns it on for one run.
 - **Keywords in colour.** On or off: in the log, CARDS, the status line and the help, each card in its suit's colour, who speaks in bold, the scores in the value colour, and go, his heels, his nobs, a skunk, a lurch, a rubber, muggins and a win in the caution colour, as a code editor colours its words. The words say it all without the colour. On by default.
 - **Iron.** On or off, from the next game or deal: the challenge, with no help and no second tries (see "Iron").
+- **Winnable deals.** On or off, from the next deal: each deal the game picks is proved winnable first, at the games where the solver is quick enough (see "Winnable deals" under "Deals and seeds"). Off by default.
 
 Your choices are kept between sessions.
 
@@ -819,8 +843,8 @@ Everything a colour marks is also said in words or shown by a letter, so nothing
 
 Iron is the challenge: the game as it is played at a real table, with no help and no second tries. Turn it on in Options; it applies from the next game or deal. A game in progress keeps the mode it began in, so Iron cannot be turned off halfway through, and its save keeps it too. While a game is Iron, the header says **IRON**.
 
-- **No second tries.** No undo and no redo. No chosen deal: `deal 11982` and Microsoft's deals are refused, and every deal or game is fresh. Its number is hidden until it ends: when a patience is won, or a game of cribbage is over, the status line says "It was deal 24301."; a deal or game left before then has its number in the log.
-- **No help.** No point guides, and no point explanations at the show. CARDS keeps what you could count at a real table (the stock, home, the cards face down and unseen) and leaves out the plays open and the odds. A double-click's obvious move and `F`'s finish stay: they choose nothing you could get wrong.
+- **No second tries.** No undo and no redo. No chosen deal: `deal 11982`, Microsoft's deals and the day's deal are refused, and every deal or game is fresh, never checked for a win first. Its number is hidden until it ends: when a patience is won, or a game of cribbage is over, the status line says "It was deal 24301."; a deal or game left before then has its number in the log.
+- **No help.** No point guides, and no point explanations at the show. CARDS keeps what you could count at a real table (the stock, home, the cards face down and unseen) and leaves out the plays open and the odds. No hints from the solver. A double-click's obvious move and `F`'s finish stay: they choose nothing you could get wrong.
 - **You count your own hands.** At the cribbage board Iron calls your own hand and crib, with muggins on, whatever Options says (see "Cribbage counts" under "Options"). The board still counts the pegging for you. Lowball keeps its board count, since there calls and muggins would work backwards.
 - **Records of its own.** A game in Iron is recorded apart, as "Klondike, iron" or "Wahoo's Cribbage, iron", on the Records page and in `records.csv`. Its bests, streaks and lucky hands count only there.
 - **Lessons are never Iron.** A lesson teaches, so it keeps its help with Iron on, and keeps no Iron record.
@@ -836,7 +860,7 @@ Put a poster's file in your own posters folder, beside your games folder (`~/.lo
 
 ## Your records as a spreadsheet, a page and a Gemini page
 
-Your records are kept in `records.ron`, and, each time the game is kept, also in `records.csv` beside it in your data folder: a row a game, each game of cribbage first (and again for each of the crew you have played it against, with their name in the Opponent column), with how many you have played and won, your streaks, best times and fewest moves, and cribbage's skunks and best hands, and,, its lurches, double skunks and rubbers, and the counts you called, those called right, and the points muggins took, the 29s and 28s you have held, and your nineteens that sent you back ten. `records.ron` keeps each 29 and 28, yours and the other player's, with its date, game and hand number, and the crew who witnessed it from the doorway. A column that does not apply to a game is empty. Any spreadsheet opens it. Records kept at cribbage before 0.6.0 are Cribbage to 121's, the game they were played at.
+Your records are kept in `records.ron`, and, each time the game is kept, also in `records.csv` beside it in your data folder: a row a game, each game of cribbage first (and again for each of the crew you have played it against, with their name in the Opponent column), with how many you have played and won, your streaks, best times and fewest moves, and cribbage's skunks and best hands, and,, its lurches, double skunks and rubbers, and the counts you called, those called right, and the points muggins took, the 29s and 28s you have held, and your nineteens that sent you back ten; and at each patience the hints you have taken, and the day's deals you have won on their day: how many, your run of days in a row up to the last day won, your best run and that last day. Winnable deals have rows of their own, as "Klondike, winnable". `records.ron` keeps each 29 and 28, yours and the other player's, with its date, game and hand number, and the crew who witnessed it from the doorway. A column that does not apply to a game is empty. Any spreadsheet opens it. Records kept at cribbage before 0.6.0 are Cribbage to 121's, the game they were played at.
 
 The same records are written as `records.html`, a page in your colours that any browser opens and prints, and `records.gmi`, a gemtext page for a Gemini capsule. Each says it was written by Dog Watch, and Dog Watch replaces only its own: a file of yours with either name is left alone, and the game says so once.
 

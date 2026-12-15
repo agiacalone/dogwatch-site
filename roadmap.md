@@ -14,12 +14,9 @@ Dog Watch is built in small steps, as Ghost Boat is. Each step that adds feature
 The plan as it stands. After each step that adds features comes a step of fixes and testing.
 
 - **A step of fixes and testing,** with no new features. How well Solaine plays, measured: the points she gives away at the discard and in the play, against stronger players, so each of the crew can be given a skill that is a number. A test of how readable the cards are, by the measures type designers use, and fixes where they fall short.
-- **Hints that tell the truth.** A hint from the solver says whether the deal can still be won from where you are, and a move that keeps it winnable.
-- **Winnable deals, proved.** A choice to deal only deals the solver has proved can be won.
-- **The day's deal, with no server.** Every player gets the same deal each day, made from the date, offline, and anyone can check how.
 - **The laboratory of chance.** Watch any game again from its seed and its moves. Explore seeds. Look inside the shuffle, step by step, and deal a game by another program's generator to see the difference.
 - **Dice games.** Liar's Dice first, a bluffing game of hidden cups; then Ship, Captain and Crew, the sailors' own; Yacht; craps; poker dice; and backgammon. Every die is an exact, unbiased draw from the same cipher as the cards.
-- **Iron mode,** as Ghost Boat's: the game for real, with no point guides and records of its own.
+- **Cribbage drills.** Hand after hand to count, at your own pace, with your time and your right answers kept, until the count comes as automatically as it did to the wardroom's own players; and for experienced players, six cards dealt and the question which two to lay away, answered by the game's own engine.
 - **More games.** La Belle Lucie and Montana. More of the crew at the cribbage board. Hearts, Spades, Gin Rummy, Euchre and Canasta, and Bridge last.
 - **Two players at the cribbage board,** each at their own terminal, and a game by email, on hold for activation.
 - **Full accessibility before 1.0,** Windows speech first.
@@ -45,12 +42,16 @@ What Dog Watch does now.
 - **Each patience is one file,** every rule a field: copy one, change it, and your own game joins the table.
 - **Every game's odds** from Dog Watch's own solver, with every card known, checked against the published figures, beside your own record.
 - **Undo and redo** at every table, and **`N` deals a new game** anywhere. A stuck deal is told.
+- **Hints that tell the truth.** `H` asks the deal's own solver, with every card known: where the deal can still be won, a move from a winning line; where it cannot, that no line wins, and how many undos reach one that does; and where it cannot tell in time, that it cannot tell. A hint is free and never counts as a loss.
+- **Iron mode,** as Ghost Boat's: the game as it is played for real. Fresh deals only, no undo, no point guides, no hints and no odds in CARDS, and records of its own.
 
 ### The deals
 
 - Every deal is shuffled by ChaCha20, the cipher, with exactly uniform draws, and the game says so where you look.
 - A fresh deal's seed comes from the operating system: 256 bits, the cipher's whole key, with room for every order of a pack; three keys for two packs.
 - Every deal is named by its seed, written like a serial code with a check that refuses a mistyped character, to share and play again.
+- **The day's deal,** with no server: the same deal for every player in the world on the same day, at each patience, made from the date by SHA-256, so anyone can check it with `sha256sum`. Won on its day, it adds to a run of days in your records.
+- **Winnable deals,** an option: each deal the game picks is proved winnable by the solver before it is dealt, at the eighteen games where a proof is quick; the deals it gives stay equally likely among themselves.
 
 ### The console
 

@@ -85,6 +85,7 @@ FOR ALL HANDS OFF WATCH</p>
   </ul>
   <p>Every game's help gives its rules, its family and its odds. Where a solver has published the share of deals that can be won with every card known, the game shows it as <strong>Solvable</strong>, with its source: Klondike 90.5% (81.9% drawing three), FreeCell 99.9988%, Spider in four suits 99.9886%, Spiderette 99.6%, Beleaguered Castle 68.2%, Canfield 67.6%, Streets and Alleys 51.2%, Golf 26.1% and Pyramid 8.3%. For the other games it shows a floor from its own automatic player, or its own survey, and says which. Your own record stands beside the odds.</p>
   <p>The CARDS window beside the table says what you can know without peeking: cards home, face down and unseen, the plays open, and how many unseen cards would play if they turned up now.</p>
+  <p>Stuck? <code>H</code> asks the deal's own solver for a hint. It knows every card, the face-down ones too, so it tells the truth: a move from a winning line, or that no line wins from here and how many undos reach one that does. A hint is free, and never counts as a loss.</p>
   {% include shot.html name="pyramid" %}
   {% include shot.html name="spider" %}
 </section>
@@ -95,6 +96,8 @@ FOR ALL HANDS OFF WATCH</p>
   <ul class="points">
     <li><strong>A deal has a number.</strong> The header shows it. The order <code>seed</code> gives its whole name, written like a serial code, with a check that refuses a mistyped character. Give a shipmate the name, they type <code>deal</code> and the name, and they get the same cards.</li>
     <li><strong>Room for every deal.</strong> A fresh seed is 256 bits, the cipher's whole key: about 1.4 billion seeds for each of the deck's 52! orders. Games of two packs take three keys.</li>
+    <li><strong>The day's deal.</strong> <code>today</code> deals the same deal to every player in the world on the same day, with no server: its seed is the SHA-256 of the date and the game's name, so anyone can check it.</li>
+    <li><strong>Winnable deals, if you like.</strong> An option proves each deal winnable with the solver before it is dealt, and the deals it gives stay exactly as fair among themselves.</li>
     <li><strong>Microsoft's FreeCell deals, for fun.</strong> <code>deals microsoft</code> plays the 32,000 classic deals by Microsoft's own old generator, deal 11982 included, the one nobody wins. The paper on the deals shows why that generator is a weak one.</li>
     <li><strong>Honest about it.</strong> A deal you can replay from its name is not a secret. That there is room for every order is a count; that every order comes about equally often rests on the cipher, not on a proof. The cipher is there so the deals behave like a fair deck.</li>
   </ul>
