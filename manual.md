@@ -19,7 +19,7 @@ This manual is in the game: `?` at any table opens that table's help, and `h` th
 - `--no-guides` hides the point guides at the cribbage board for this run, and `--guides` shows them (see "Cribbage").
 - `--mobile` lays the game out for a phone's screen at any width, for this run (see "On a phone").
 - `--game NAME` sits you down at a game straight away: `--game freecell`. `--game wahoo` is Wahoo's Cribbage and `--game cribbage` is Cribbage to 121.
-- `--seed SEED` deals that seed: a number, or a seed in hex as the header shows it.
+- `--seed SEED` deals that seed: a number, or a seed's name as the order `seed` shows it.
 - `--data DIR` reads the built-in games from another folder.
 - `--survey` plays thousands of games headless and prints the figures: cribbage's, and how often each patience comes out for Dog Watch's careful hand and its automatic player (the odds each game states come from the solver, `--solve`).
 - `--strength DEALS SAMPLES` measures how many points a hand Solaine gives away at cribbage: her discards against the exact best, and her play against a player who looks ahead, weighing SAMPLES hands you might hold for each card (1,000 deals and 200 samples unless given).
@@ -37,6 +37,9 @@ On a large enough window (about 120 by 40), a mess-deck notice hangs beside the 
 - **Continue** goes back to the game in progress.
 - **Wahoo's Cribbage**, the featured game, sits you down at the board by the boat's house rules: to 61, in rubbers of three (see "Cribbage").
 - **Cribbage to 121** sits you down at the board as most clubs play cribbage today: to 121, each game alone.
+- **Cribbage for three** sits you down with two of the crew, each playing alone: to 61, a single game (see "Cribbage for three").
+- **Cribbage for four** sits you down with Solaine as your partner, against Maren and Oskar: to 121, a single game (see "Cribbage for four").
+- **Lowball cribbage** turns the game on its head: every point counts against whoever makes it, and the first to 61 loses (see "Lowball cribbage").
 - **Patience** lists every patience by its family, after David Parlett's grouping of the patiences (packers, builders, spiders, planners and the rest), with a line on what makes each family; beside the list, the game chosen: its description, its family, odds, your record and its rules. Your own games join their family, or stand under YOUR OWN if they name none.
 - **Lessons**: Solaine, the chief of the boat, teaches the mess table and cribbage a step at a time, as she teaches the trainer's first lessons in Ghost Boat. Each lesson says what to do and how, in the log and at the foot of the screen; when you have done it, she has her word and the next step comes up. Another game ends a lesson; take it again from here at any time. A lesson finished is marked done on the Lessons page and counted in your records; finish them all and Solaine signs you off for the mess table. In the second, you only watch: Solaine plays both hands of one deal and calls it as she goes. She goes a step at a time and waits for you: before she plays your hand she shows her choice (the two she throws to the crib light up; the cursor moves to the card) and says it; when she plays her own card it stays lit; and each count of the show comes on its own. Press `a` (acknowledge, as in Ghost Boat; Enter does the same) to go on. Space pauses; the log, help and the themes work as ever. In the third, once you lay your two in her crib, Solaine says how your keep compares with hers, by the point guides' figures, and what your two give her crib. In the fifth, the show, you watch again: Solaine plays two hands and counts every hand and crib aloud, a score at a time, lighting the cards that make each score, and you press `a` for each. In the seventh, Solaine deals you the lucky hand and tells its story. The point guides are always on in a lesson.
 - **Records** shows your record at every game.
@@ -52,10 +55,11 @@ Everything can be done three ways: by keys, by typed orders, and by the mouse. E
 ### At a patience
 
 - The arrows move the cursor; the number keys jump to a column. Where the foundations fill the top row (Amazons, Calculation, Canfield), the reserve, the stock and the waste sit at its right end. In orders, Canfield's reserve is `reserve` (`reserve to 2`, `reserve up`).
-- At Pyramid and TriPeaks the cards lie in a layout, each row over the one above: a card is free when no card lies over it. The arrows move among the free cards and the stock, the waste and home, as they are drawn; the number keys jump to the free cards, counted from the left. In orders, a place is its number, row by row from the top: `22 to 27`, `25 up`; `look` reads the numbers out.
+- At Pyramid, TriPeaks and Carpet the cards lie in a layout, each row over the one above: a card is free when no card lies over it. At Carpet no card lies over another, so every card is free, and a gap in the carpet takes any card from the waste. The arrows move among the free cards, Carpet's gaps, and the stock, the waste and home, as they are drawn; the number keys jump to the free cards, counted from the left. In orders, a place is its number, row by row from the top: `22 to 27`, `25 up`; `look` reads the numbers out.
 - `Enter` picks cards up and puts them down, as Ghost Boat's `Enter` acts on what is chosen; `Esc` puts them back.
 - `d` draws from the stock; at Amazons and Spider, deals a row; at Golf and TriPeaks, turns a card onto the heap; at Pyramid, turns the stock's face-up top onto the waste. At Calculation it turns one card, which must be placed before the next.
 - `f` sends the card under the cursor up to its foundation (at Spider, a whole suit; at Golf and TriPeaks, onto the heap; at Pyramid, a king alone); `a` sends up every card that can go. At Chessboard the first card you send home, whatever its rank, sets the start of all four foundations; `a` sends nothing up until you have chosen, and `u` takes the first card back and the choice is free again. At Pyramid, `Enter` on a free card and `Enter` on its partner take the two away.
+- `F` finishes a deal once all that is left is sending cards home: every card in sight, none face down, and the stock empty, or turned one card at a time with no limit on passes, where the order of its cards cannot change the end. The board says so once, "Every card can go home now: F finishes the deal.", and the key bar shows `F` while it can. `F` then turns the stock and sends every card home for you, each step a move that `u` can take back. The orders `finish` and `solve` do the same. The board never offers it on a card you have not seen, so it gives nothing away.
 - `u` takes a move back. `U` (Shift-u) makes it again: the moves you took back come again in order, the last taken back first, until you make a new move, which clears them. A move made again counts as a move, as it did the first time, and leaves your count of undos as it was. The key bar shows `u/U undo/redo` where it fits on one row; at 80 columns with a stock it has room only for `u undo`, and `M` and `?` list both.
 - `v` turns how CARDS writes the piles: down, each pile a column under the home row as the table draws them, where it fits the window; or across, a line a pile. Down is the default. Options keeps the choice too, as "CARDS piles".
 - `N` (Shift-n) deals a new game, from a fresh seed; the Shift keeps a stray key from throwing a deal away. The order `next` deals the next numbered deal, and `deal 45` a deal by its number. `g` goes to the next game.
@@ -79,7 +83,7 @@ The keys for the table on show are along the foot, as on Ghost Boat's console; a
 
 `:` opens the order line at the foot of the screen (at a table `Enter` acts on the cards, as Ghost Boat's acts on what is chosen); `↑` brings back an order given before. An order refused says why.
 
-- At a patience: `7 to 3`, `waste to 4`, `cell 1 to 4`, `3 up`, `3 to foundation 2`, `up`, `all up`, `draw`, `undo`, `redo`; at Pyramid, `22 to 27` (a pair), `waste to 23` and `stock to waste`.
+- At a patience: `7 to 3`, `waste to 4`, `cell 1 to 4`, `3 up`, `3 to foundation 2`, `up`, `all up`, `finish`, `draw`, `undo`, `redo`; at Pyramid, `22 to 27` (a pair), `waste to 23` and `stock to waste`.
 - At the board: `discard 5h jc` or `crib 1 4`, `play 7d` (or just `7d`, or `3` for your third card), `go`.
 - A card is its rank and suit: `a`, `2` to `10` or `t`, `j`, `q`, `k`, then `c`, `d`, `h` or `s`.
 - At any table: `deal`, `deal 42` (a deal by its number or seed), `seed`, `game klondike`, `records`, `theme gold key`, `fetch the dog`, `fetch the cat`, `pause`, `hush`, `help`.
@@ -91,7 +95,7 @@ The keys for the table on show are along the foot, as on Ghost Boat's console; a
 - At a patience, the mouse works as in Windows Solitaire:
   - A click picks cards up and a second click puts them down, as `Enter` does.
   - Or drag them: press on the cards, move to where they go, and let go. The cursor follows the drag to show where they would land. Let go on no place and they are put back.
-  - A double-click sends a card home, as `f` does.
+  - A double-click makes the obvious move. Home comes first, as `f`. If the card cannot go home, it goes where it plainly fits: a move that turns a card or clears a pile, or a card from the waste, a cell or the reserve onto a pile, first; then another pile with cards; then an empty pile; then a free cell. Where it fits more than one place alike, the leftmost wins. At Pyramid it pairs the card with a partner. A card with no move stays, and the board says why.
   - A click on the stock draws, except at Pyramid, where the stock's top card is picked up like any other.
   - A right click puts back the cards you hold; with none held, it sends up every card that can go, as `a` does.
 - At the board, a click on a card in your hand chooses it for the crib or plays it. A click on the middle pane does what the board waits on: it lays the two chosen in the crib, hurries Solaine and the count, and once the hands are counted deals the next hand. A new game still takes `N`.
@@ -101,7 +105,7 @@ While the game has the mouse, a drag does not select text; hold `Shift` as you d
 
 ## Cribbage
 
-You play against Solaine, the chief of the boat. The menu offers two games of cribbage. Wahoo's Cribbage, the featured game, is played by the boat's house rules, the Wahoo Rules: to 61, in rubbers of three, as USS Wahoo's wardroom played in 1943. Cribbage to 121 is the game as most clubs play it today, each game alone. Each game keeps its own record. She thinks for a moment before each card; any key hurries her. She keeps the four worth most on average and plays the card that scores most now, as an average player does, until either of you is near the end, within 15 points of 61 or 30 of 121: from there she plays the score, choosing whatever is likeliest to win the game this hand. `--strength` and `--win-rates` measure how well she plays.
+You play against Solaine, the chief of the boat, or one of the crew in her place (see "The crew at the board", below). The menu offers five games of cribbage. Wahoo's Cribbage, the featured game, is played by the boat's house rules, the Wahoo Rules: to 61, in rubbers of three, as USS Wahoo's wardroom played in 1943. Cribbage to 121 is the game as most clubs play it today, each game alone. Cribbage for three seats two of the crew with you, and Cribbage for four seats you with Solaine as partners; Lowball cribbage turns the game on its head (all three below). Each game keeps its own record. She thinks for a moment before each card; any key hurries her. She keeps the four worth most on average and plays the card that scores most now, as an average player does, until either of you is near the end, within 15 points of 61 or 30 of 121: from there she plays the score, choosing whatever is likeliest to win the game this hand. `--strength` and `--win-rates` measure how well she plays, and `--crew-rates` measures the crew against her.
 
 - Each of you is dealt six and lays two in the dealer's crib. The cut is turned; a jack cut is heels, two for the dealer.
 - In the play you lay cards in turn, the count never past 31. Fifteen or 31 scores two, a pair two, three alike six, four alike twelve, a run one a card.
@@ -112,10 +116,51 @@ You play against Solaine, the chief of the boat. The menu offers two games of cr
 - At Wahoo's Cribbage the first to win two games takes the rubber, so a lurch takes it alone. Options can make its games single instead. The title shows the rubber's games once one is won, and the log says the rubber's score after each game. `n`, or the order `deal`, after a game deals the rubber's next game, or a new rubber once one is decided.
 - At Cribbage to 121 the first to 121 wins, twice around the board. A loser short of 91 is skunked, and one short of 61 double skunked.
 - At the show the board counts every hand for you. To call your own, choose "Cribbage counts: you call them" in Options. The show then stops at your hand, and at your crib, and asks for the count, which stays hidden until you call it, even with the point guides on. Type the number and press Enter, or give the order `count 12`, or just `12`; Backspace or Esc takes it back. A count called short or over is put right, and you peg the right count. The log says what you called and shows the count in full. With muggins on, a count called short pegs only what you called: Solaine calls "Muggins!" and pegs the points you missed, which can win her the game. A count called over is only put right. Solaine's own counts are always right, and the lessons always count for you.
+- With **Back up ten** on in Options, a hand or a crib that scores nothing with the cut, a nineteen, sends its owner back ten points at its turn in the show, never below nothing. The front peg goes back ten holes and the back peg marks where it was. Only a true nothing counts: if you call your counts, a hand of nothing goes back whatever you call, and a hand that scores never does. At four the side goes back together. A score sent back below the corner can be lurched after all. Solaine and the crew know the rule, and keep away from a hand that could score nothing. The rule is Cribbage Codex's; no rulebook of Wahoo's day has it.
 
 **The lucky hands.** A hand of 29 is the most a hand can count: three fives and the jack of the cut's suit, with the fourth five cut. A 28 is the same count without the jack's point. When you or Solaine show either, in a hand or a crib, the log marks it with the chance of a kept hand making it, one in 216,580 for a 29 and one in 15,028 for a 28 (counted exactly in `docs/math/wahoo-hands.md`), and Solaine and Luna have their say. A crib's chances are not counted yet, so a crib's 29 is marked without them. Each is kept in your records with its game and hand number. A hand is dealt from its game's number and its own number alone, so the two name the deal. The `records` order lists them. Twenty-nine is the boat's lucky number, and the crew mark your twenty-ninth game won at each game of cribbage. Nothing changes the odds.
 
 **The submariners' lucky hand.** Cribbage was the submariners' game, and the 29 is its legend. At 2030 on 18 March 1943, ten miles north of the Shantung Promontory in the Yellow Sea, Lieutenant Commander Dudley Morton, captain of USS Wahoo, dealt his executive officer, Richard O'Kane, three fives and the jack of spades. O'Kane cut the five of spades. The wardroom took it for an omen, and before dawn Wahoo sank a freighter. Three days later, after breakfast, O'Kane held four fives and the cut was a jack: 28, which ran out the rubber game. Morton swore he would never play him again, and kept his word for nearly two weeks (O'Kane, *Wahoo*, pages 200 to 211). O'Kane's cribbage board is now kept in the wardroom of the oldest fast-attack submarine in the Pacific Fleet, and passed on when she is decommissioned (COMSUBPAC, DVIDS, 2019; Horne, 2025). Lesson 7 deals you the hand, and Solaine tells the story in her own way.
+
+**The crew at the board.** Options, Across the board, seats one of the crew in Solaine's place, from the next game of cribbage:
+
+- **Kai Thackeray**, the sensors striker, the newest hand aboard and Solaine's pupil. Kai plays her way, but a learner's choice is sometimes only near the best. Measured against her in games to 61, Kai wins about 29 games in 100: about 150 Elo points below her.
+- **Maren Iyer**, the navigator, who works out every discard exactly, over every cut and every two you could give the crib. She wins about 50 games in 100 from Solaine, level with her.
+- **Oskar Mensah**, the chief engineer, who looks ahead in the play, trying each card against the hands you could hold. He wins about 54 games in 100 from Solaine: about 30 Elo points above her, the strongest player aboard.
+
+The skills are measured, not set: `--crew-rates` plays each against Solaine, deal for deal in both seats, and prints what it finds. Each plays the score near the end of the game as Solaine does, Kai excepted.
+
+At the board the smoking lamp is lit, as on Wahoo, where the crew filled the doorways to watch the cut and all protocol was brushed aside. The crew call you "Skipper" and say what they think of your cards, though never of your command. Solaine lights the lamp the first time each sits down in a session, and Luna has a word for them. At eight bells they put the lamp out and call you "Captain" again. Whoever is not at the board watches from the doorway: a hand of 24 or more, or a lurch, brings a word from one of them, and a 29 or a 28 is kept in your records with their names as its witnesses. Each opponent's games have records of their own, apart from Solaine's. A game saved against one of the crew comes back with them across the board. Solaine teaches every lesson, whoever you have chosen.
+
+**Cribbage for three.** The wardroom also played three-handed: O'Kane writes of a "triple hand" with Morton and George Grider. Cribbage for three seats you, Solaine and one more of the crew, each playing alone. The third player is whoever Across the board names in Options, or Maren when that is Solaine. The rules are Foster's *Complete Hoyle* (1914):
+
+- Each of you is dealt five, and one card from the pack starts the crib. Each lays one card in it, so the dealer's crib holds four. To lay your card, choose it (`Enter`, a click, or its number) and press `c`, or give the order `crib 3`.
+- The player on the dealer's left leads, and the play goes round to the left. A player who cannot play says go, and the next on the left plays or passes it on. When no one can play, the last to play takes one for the go.
+- The show counts from the dealer's left round to the dealer, then the crib.
+- The first to 61 wins, once around the board. Each game stands alone. A loser short of 31 is lurched.
+- With muggins on, the points you miss go to the player on your left.
+
+The other two hands sit side by side at the top, each named in the pane's title, from your left. The board has a track for each player, and CARDS a score bar for each, with the cards each still holds. At the discard the point guides list each card you could lay away: what the four left score by the cards alone, and the average crib that card goes into. The crib figures were measured over four million deals (`docs/math/solaine-strength.md`, section 7). Par is measured for two players only, so the scores are not coloured against it here. The table keeps its own record, by who sat at it: "Cribbage for three, against Solaine and Kai". `--table-rates` measures each of the crew at this table.
+
+**Cribbage for four.** Four play as two sides, partners sitting opposite: you and Solaine, your partner, against Maren on your left and Oskar on your right. Whoever Across the board names, the table is always the same, and Kai watches from the doorway. The rules are Foster's *Complete Hoyle* (1914):
+
+- Each of you is dealt five, and each lays one card in the dealer's crib, so it holds four. The crib counts for the dealer's side.
+- The player on the dealer's left leads, and the play goes round to the left. A go passes on as at three.
+- The show counts from the dealer's left round to the dealer, then the crib.
+- Every point counts for the side: partners peg as one. The first side to 121 wins, twice around the board. Each game stands alone. A side short of 61 is lurched; there is no skunk at four.
+- If you call your counts, you call your own hand, and your crib when you deal; Solaine counts her own. With muggins on, the points you miss go to the player on your left, Maren.
+
+The other three hands sit side by side at the top, from your left: Maren, Solaine, Oskar. The board has two tracks, one a side ("Y+S" and "M+O"), and CARDS a score bar for each side. At the discard the point guides list each card as at three, with the average crib at four, measured the same way. The crew lay their card by those figures, and play a card as Solaine does; of two cards that score the same, they play the one that sets up the next player, always an opponent, least. The end game and Oskar's look-ahead play two players only, so no one plays the score at four. The table keeps its own record: "Cribbage for four, against Maren and Oskar, with Solaine".
+
+**Lowball cribbage.** Every rule is the ordinary game's and every point scores as before, but the aim is turned round: each point counts against whoever makes it, and the first to reach 61 loses. Players call it lowball, losing or backwards cribbage; this is Charlie Frost's form, to 61, from pagat.com's "Cribbage Variations". You play whoever Across the board names, two-handed.
+
+- Keep the four that score least, and lay your two the other way round: in your own crib, cards that make little; in the other's crib, the best you can spare. Heels still goes to the dealer, wanted or not.
+- In the play you must lay a card if you can. Lay the one that pegs least, and leave the other player something to peg.
+- Each game stands alone, with no lurch and no rubber. The board counts every hand here: calls, muggins and back up ten are off whatever Options says, since each would work backwards.
+- The end says who reached 61: "Solaine reaches 61 and loses. You win, 54 to 61."
+- The point guides keep their facts; CARDS gives the `Least keep` in place of the `Best keep`. Scores are not coloured against par, which is the ordinary game's.
+- Solaine and the crew play to score least, each with their own margin; nobody plays the end game here. They keep quiet about a big hand or a hand of nothing, since their usual words would run the wrong way, and the log keeps the facts. A 29 or a 28 is still marked and kept in the records.
+- The deal is a burden: the crib's points are the dealer's. Played by Solaine on both sides, a hand gives the dealer about 10.8 points and the pone 4.2, against 16.0 and 10.2 in the ordinary game, and a game lasts about 7.8 hands, against 4.6.
 
 **The count at the show.** As each hand is counted, in cribbage's order (the pone's hand, the dealer's, then the crib), its total appears at the right end of its row: Solaine's beside her cards, the crib's beside the crib, yours beside yours. Where the screen has room, the count is written under the cards as players say it, each score with the count so far: "fifteen 2, fifteen 4, a pair 6, his nobs 7". At 80 by 24 there is room for the totals alone; the log keeps every count in full.
 
@@ -126,7 +171,7 @@ You play against Solaine, the chief of the boat. The menu offers two games of cr
 - At the show: the whole count, even where only the totals would fit; where a row has no room under its cards, its count goes to CARDS, said fast ("fifteen 2, 4, 6, a pair 8").
 - Why each score counts, in the log: the show a score at a time with the cards that make it ("How it counts: fifteen 2 (7♥ + 8♣), fifteen 4 (7♥ + 8♦), a pair 6 (8♣ 8♦), a run of four 10 (6♣ 7♥ 8♣ 9♠)"), each point in the play ("fifteen 2 (7♥ + 8♣ make 15)"), and the go and the last card with the rule that gives them. When you can count without them, turn the guides off.
 
-With the guides on, the words for the card under the cursor say what it would score too. Solaine's lessons always show them; Iron mode, when it comes, never will.
+With the guides on, the words for the card under the cursor say what it would score too. Solaine's lessons always show them; Iron never does.
 
 At the board each hand has a pane of its own: Solaine's, her cards face down; THE PLAY, with the cut, the crib, the count and the pile; and YOUR HAND, numbered for the keys. The CARDS window keeps the score as bars, each with the corner marked where 31 falls (the skunk line where 91 falls, in the game to 121) while that player is short of it; once a hand has been played through, each score is coloured against par, what an average player has made by then: red behind par, amber on it, the accent colour ahead of it. Par adds about 16.3 points for each hand a player dealt and 10.4 for each they did not, the figures Dog Watch's own survey measures (Colvert's "Twenty-Six Theory": about 26 every two hands), and "on par" is within twice the square root of h points after h hands, so an average player sits in each colour about a third of the time. In the screen-reader mode, `score` says the same in words. CARDS also shows your hand, the cut and the count, the pile, and what you can work out: the best keep's average worth while you choose, and how many cards you can play and how many are unseen in the play. When the screen is large enough, about 116 by 40, the board itself has a window of its own, BOARD, under CARDS: two streets of thirty holes and the game hole at 61, once around, a row each for you and Solaine, ruled apart, the rule before 31 named as the corner; in the game to 121, four streets, the rule before 91 named as the skunk line. Each player's front peg is ● and the back peg ○, leapfrogging as on a real board, moving as the log tells each score.
 
@@ -277,6 +322,25 @@ Sources: Wikipedia, "Yukon (solitaire)" (<https://en.wikipedia.org/wiki/Yukon_(s
 
 Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
 
+#### Russian Solitaire
+
+Russian Solitaire is Yukon with its building rule made harder: a card goes on the next card up of its own suit, where Yukon takes the other colour.
+
+Every card is dealt at the start into seven columns, the hidden ones under five face-up cards in each column but the first; there is no stock. Any face-up card may move, with every card on top of it, in order or not, so long as the card you take builds on the one you put it on. Only a king may go to an empty column.
+
+With suits in place of colours, a card has one place to go where in Yukon it has two, and the game comes out far less often. Do not confuse it with Russian Patience or Nidgi Novgorod, older games sometimes given the same name.
+
+- Seven columns: the first holds one card face up; each other holds one more face down than the last, then five face up. There is no stock.
+- Build down by suit: the six of hearts on the seven of hearts.
+- Any face-up card moves with all the cards on top of it, in order or not, if it builds on the card it goes to. Only a king goes to an empty column.
+- Send every card home, by suit from the ace up to the king, to win.
+
+Odds: 6.9% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000, 3,000,000 positions a deal, 691 won and 9,309 lost, none unknown (6.91% ± 0.50% at 95%), 2026-12-14. A plain search with no shortcuts agrees on deals 1 to 5. No published solver's figure was found; Yukon, building in colours, comes out at least twelve times as often.
+
+Sources: Wikipedia, "Yukon (solitaire)" (<https://en.wikipedia.org/wiki/Yukon_(solitaire)>), its variants, read 2026-12-14 (its "Russian Solitaire" page leads there): "very similar in layout and play to Yukon. Its difference from Yukon is that building is by suit"; its facts in our own words.
+
+Sources: Rory Heaney, "A Guide to Russian Solitaire", MobilityWare (2021), as Wikipedia cites it.
+
 ### Open packers
 
 Every card face up from the start: nothing is luck once the cards are dealt, only thought.
@@ -353,6 +417,69 @@ Sources: Lady Adelaide Cadogan, Illustrated Games of Patience, new revised editi
 
 Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
 
+#### Baker's Game
+
+Baker's Game is FreeCell before FreeCell: the whole pack dealt face up into eight columns, four free cells that each hold one card for a while, and four foundations built up by suit from the ace.
+
+It differs from FreeCell in one rule only. The columns build down by suit, the six of hearts on the seven of hearts, where FreeCell builds in alternate colours. That one rule makes it much harder: about three deals in four can be won, against nearly every deal of FreeCell.
+
+Martin Gardner described it in his Mathematical Games column in Scientific American in June 1968, as a game of C. L. Baker's, taught to Baker by his father, who learned it from an Englishman in the 1920s. That column led Paul Alfille to write FreeCell, with its alternate colours, on the PLATO system ten years later.
+
+- Every card is dealt face up in eight columns, four of seven cards and four of six. Build them down by suit.
+- Each of the four free cells holds one card, and any card or run may go to an empty column.
+- A run moves only as far as the free cells and empty columns would let you move it one card at a time.
+- Send every card home, by suit from the ace up to the king, to win.
+
+Odds: 75.4% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000, 3,000,000 positions a deal, 7,541 won and 2,459 lost, none unknown (75.41% ± 0.84% at 95%), 2026-12-14. It agrees with Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games ([JAIR](https://doi.org/10.1613/jair.1.17167); [arXiv 1906.12314](https://arxiv.org/abs/1906.12314), Table 1): 75.053% ± 0.028%, and Shlomi Fish's solver, 75.011% ± 0.028%, as they give it.
+
+Sources: Wikipedia, "Baker's Game" (<https://en.wikipedia.org/wiki/Baker%27s_Game>), read 2026-12-14; its facts in our own words.
+
+Sources: Martin Gardner, "Mathematical Games", Scientific American, vol. 218, no. 6 (June 1968), page 114, as Wikipedia cites it.
+
+Sources: The odds beside it: Shlomi Fish's [Freecell Solver](https://fc-solve.shlomifish.org/) over the first ten million of Microsoft's numbered deals, 7,431,962 won (74.3%), as Wikipedia cites it from the solver's own lists.
+
+#### Beleaguered Castle
+
+Beleaguered Castle is the head of the castle family: an open patience with no stock, no cells and nothing hidden.
+
+The four aces are laid out first, as the foundations, the castle; the other forty-eight cards are dealt face up into eight rows of six, the wings on either side, laying siege to it. A row builds down regardless of suit, the six of anything on the seven of anything, one card at a time, and a row emptied takes any card. Send every card home, by suit from the ace to the king.
+
+William Dick first recorded it in 1883, in Dick's Games of Patience, and the compendia have carried it ever since. It is also called Laying Siege and Sham Battle, and Wikipedia calls it FreeCell without the cells. Streets and Alleys is the same game with the aces shuffled in; Fortress and Chessboard build by suit, both ways.
+
+- The four aces go home first. The other forty-eight cards are dealt face up into eight rows of six. There is no stock.
+- Each foundation builds up by suit from its ace to the king.
+- On the rows a card goes on the next card up, whatever its suit. One card moves at a time, and any card may go to an empty row.
+- Send all fifty-two home to win.
+
+Odds: 68.2% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games ([JAIR](https://doi.org/10.1613/jair.1.17167); [arXiv 1906.12314](https://arxiv.org/abs/1906.12314), Table 2): 68.170% ± 0.099% of deals, every card known, their solver's rules the same as ours. Dog Watch's own solver agrees: deals 1 to 1,000, 1,000,000 positions a deal, 653 won, 302 lost and 45 unknown, so between 65.3% and 69.8%, 2026-12-14.
+
+Sources: Wikipedia, "Beleaguered Castle" (<https://en.wikipedia.org/wiki/Beleaguered_Castle>), read 2026-12-14; its facts in our own words.
+
+Sources: William Brisbane Dick, Dick's Games of Patience, or Solitaire with Cards (Dick & Fitzgerald, New York, 1883), pages 70 to 72, as Wikipedia cites it.
+
+Sources: David Parlett, The Penguin Book of Patience (1979), pages 314 and 315, for the castle family's variants, as Wikipedia cites it.
+
+#### Streets and Alleys
+
+Streets and Alleys is Beleaguered Castle with one help taken away: the aces are not laid out first but shuffled into the pack with the rest.
+
+All fifty-two cards are dealt face up into eight rows, four of seven and four of six. A row builds down regardless of suit, one card at a time, and a row emptied takes any card. The aces go home as they come free, and each foundation builds up by suit to the king.
+
+Parlett gives it among Beleaguered Castle's variants, and the Bicycle rules print it under its own name. Its streets and alleys are the rows on either side of the castle, now with the castle still buried in them.
+
+- All fifty-two cards are dealt face up into eight rows: four of seven cards, then four of six. There is no stock.
+- The aces go home as they come free, and each foundation builds up by suit to the king.
+- On the rows a card goes on the next card up, whatever its suit. One card moves at a time, and any card may go to an empty row.
+- Send all fifty-two home to win.
+
+Odds: 51.2% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games ([JAIR](https://doi.org/10.1613/jair.1.17167); [arXiv 1906.12314](https://arxiv.org/abs/1906.12314), Table 2): 51.187% ± 0.186% of deals, every card known, their solver's rules the same as ours. Dog Watch's own solver agrees: deals 1 to 1,000, 1,000,000 positions a deal, 460 won, 447 lost and 93 unknown, so between 46.0% and 55.3%, 2026-12-14.
+
+Sources: Wikipedia, "Beleaguered Castle" (<https://en.wikipedia.org/wiki/Beleaguered_Castle>), its variants, read 2026-12-14 (its "Streets and Alleys" page leads there); its facts in our own words.
+
+Sources: David Parlett, The Penguin Book of Patience (1979), pages 314 and 315, as Wikipedia cites it.
+
+Sources: Joli Quentin Kansil, ed., Bicycle Official Rules of Card Games (1999), "Streets and Alleys", page 312, as Wikipedia cites it.
+
 ### Spiders
 
 Build whole suits on the table, king down to ace; a finished suit leaves the table.
@@ -418,6 +545,25 @@ Odds: At least 33.2% of deals are solvable, with 95% confidence: a solver that k
 Sources: Wikipedia, "Spider (solitaire)" (<https://en.wikipedia.org/wiki/Spider_(solitaire)>), read 2026-12-01, which gives the two-suit variant, usually hearts and spades; its facts in our own words.
 
 Sources: The family: David Parlett, The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01.
+
+#### Spiderette
+
+Spiderette is Spider made small: one pack in place of two, dealt in Klondike's layout of seven columns, from one card to seven, only the top card of each face up.
+
+It plays as Spider does. A card goes on the next card up in any suit, but a run moves as one only while it is in one suit, and a whole suit, from the king down to the ace, leaves the table at once. The other twenty-four cards wait in the stock, dealt a row at a time, one card onto each column, and not while a column is empty; the last row is three cards.
+
+With one pack there are four suits to make, not eight, but fewer columns to work with, and a single deck leaves no second card of a rank to fall back on.
+
+- One deck. Seven columns of one card to seven, only the top card of each face up; the other twenty-four make the stock.
+- Build down in any suit, but a run moves as one only while it is in one suit. Any card or run may go to an empty column.
+- The stock deals a row, one card onto each column, and only when no column is empty; the last row is three cards.
+- A whole suit, king down to ace in one suit, goes home at once. Make all four to win.
+
+Odds: 99.6% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Blake and Gent, The Winnability of Klondike Solitaire and Many Other Patience Games ([JAIR](https://doi.org/10.1613/jair.1.17167); [arXiv 1906.12314](https://arxiv.org/abs/1906.12314), Table 2): 99.620% ± 0.018% of deals with every card known, the hidden cards included. Dog Watch's own solver cannot yet settle a deal of it: deals 1 to 5 were each still open at 2,000,000 positions, 2026-12-14. A player who cannot see the hidden cards wins far fewer.
+
+Sources: Wikipedia, "Spider (solitaire)" (<https://en.wikipedia.org/wiki/Spider_(solitaire)>), its variants, read 2026-12-14 (its "Spiderette" page leads there): "Only one pack, a Klondike layout with 7 stacks ranging from 1 to 7 cards in each"; the rest as Spider's; its facts in our own words.
+
+Sources: "Spiderette", The Little Book of Solitaire (Running Press, 2002), pages 78 and 79, as Wikipedia cites it.
 
 ### Simple builders
 
@@ -532,6 +678,32 @@ Sources: Wikipedia, "Tri Peaks (game)" (<https://en.wikipedia.org/wiki/Tri_Peaks
 
 Sources: The family: Golf's, the reserved builders of David Parlett's The Penguin Book of Patience (1979), as Wikipedia's "Patience (game)" gives his classes, read 2026-12-01; the game is a decade younger than his list.
 
+#### Carpet
+
+Carpet is a quick, gentle patience. The four aces start the foundations, and twenty cards are dealt face up in a grid of four rows of five, the carpet. The other twenty-eight make the stock.
+
+The aim is to build each foundation up by suit from its ace to its king. Any card of the carpet may go home when it is next in its suit, and so may the top card of the waste. Nothing is built on the carpet itself.
+
+Turn the stock one card at a time onto the waste. A gap left in the carpet takes any card from the waste, so a card that is not wanted yet can wait there and free the waste beneath it. The stock is turned only once.
+
+Every card of the carpet is in sight and free from the start, so the game is mostly about which gaps to fill, and with what. Wikipedia calls it a simple game that comes out more often than not.
+
+- The four aces start the foundations. Twenty cards are dealt face up in four rows of five, the carpet; the rest make the stock.
+- Each foundation builds up by suit, from the ace to the king. A card goes home from the carpet or from the top of the waste.
+- Nothing is built on the carpet. A gap in it takes any card from the waste.
+- Turn the stock one card at a time onto the waste. It is turned only once.
+- Send all fifty-two home to win.
+
+Odds: 95.1% of deals are solvable: a solver that knows where every card lies can win them. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, with every card known: deals 1 to 10,000, 1,000,000 positions a deal, 9,505 won, 494 lost and one unknown, deal 3,191, which 50,000,000 positions won (9,506 won, 95.06% ± 0.43% at 95%), 2026-12-14. No other solver's figure was found. SolSuite's "about 1 in 2" gives no study and is far under it; Wikipedia's "more often than not" agrees.
+
+Sources: Wikipedia, "Carpet (card game)" (<https://en.wikipedia.org/wiki/Carpet_(card_game)>), read 2026-12-14; its facts in our own words. It cites Hoyle's Official Rules of Card Games for the grid of five by four.
+
+Sources: PySolFC's Carpet (pysollib/games/royalcotillion.py, read 2026-12-14): the aces dealt home, twenty single places, and one pass of the stock onto a waste, agreeing with Wikipedia.
+
+Sources: Basil Dalton's The Complete Patience Book leaves the aces in the pack, as Wikipedia notes; Dog Watch deals them home, as Wikipedia, Hoyle and PySolFC do.
+
+Sources: The family: Wikipedia's "Carpet (card game)" files it among the reserved builders, read 2026-12-14.
+
 ### Planners
 
 Every card turned must be placed at once: plan where each will wait for its turn.
@@ -564,9 +736,9 @@ At every patience the CARDS window gives the table in notation, a line a pile, t
 
 ## Deals and seeds
 
-Every deal is named by its seed, shown in the header, so it can be played again. A fresh deal's seed comes from your computer's own random source and is shown in hex, in groups of four: `deal 29ed-93fe-47a3-582e`. Type it back to play that deal again; a plain number, `deal 42`, is a deal too. The order `seed` says where the deal came from and how to come back to it, and a won or stuck deal tells you the same.
+Every deal is named by its seed, shown in the header, so it can be played again. A fresh deal's seed comes from your computer's own random source: 256 bits, the cipher's whole key, at a game of one pack. Two packs have far more orders than that, so a fresh deal at Spider or Forty Thieves takes three such keys, 768 bits, and Spider in one or two suits takes two. A seed is written like a serial code, in groups of four letters and digits, `7K4Q-2MXD-…`, 56 characters a key; the last four are a check. The header shows its first two groups; the order `seed` and the log show it whole. Type it back, or paste it, to play that deal again. Small letters, spaces and missing dashes are fine, and I, L and O read as 1, 1 and 0; but a wrong character, or two swapped, is refused, so a mistyped name never deals another deal. A wide seed from before was written as 64 hex digits, and it still deals the same cards. A shorter seed is a deal too: a plain number, `deal 42`, or up to 16 hex digits, `deal 29ed-93fe-47a3-582e`, as every deal was named before 0.6.0, and each still deals the same cards. The order `seed` says where the deal came from and how to come back to it, and a won or stuck deal tells you the same.
 
-The cards are shuffled by ChaCha20, the cipher of [RFC 8439](https://www.rfc-editor.org/rfc/rfc8439), at its full twenty rounds. The help (`?`) and the records pages say it in one sentence, the same in every Ghost OS game: "Drawn by ChaCha20, the cipher of [RFC 8439](https://www.rfc-editor.org/rfc/rfc8439), from seed 45." No known test can tell ChaCha20's output from true randomness, and every draw from it is exact, so every order of the deck is as likely as any other. Cribbage shuffles and cuts each hand from a stream of its own of the game's seed. A seed is 64 bits, so there are 2^64 deals, enough for a deal a minute for some 35 trillion years: far more than any game here can tell apart, or anyone will ever play.
+The cards are shuffled by ChaCha20, the cipher of [RFC 8439](https://www.rfc-editor.org/rfc/rfc8439), at its full twenty rounds. The help (`?`) and the records pages say it in one sentence, the same in every Ghost OS game: "Drawn by ChaCha20, the cipher of [RFC 8439](https://www.rfc-editor.org/rfc/rfc8439), from seed 45." No known test can tell ChaCha20's output from true randomness, and every draw from it is exact, so the shuffle has no bias. Cribbage shuffles and cuts each hand from a stream of its own of the game's seed. A fresh seed is the cipher's whole 256-bit key, one of 2^256 seeds, each exactly as likely as any other. That is about 1.4 billion seeds for each of the 52! ways to order a pack (about 8 × 10^67), so every order of the cards can come. That room is one pack's. Spider and Forty Thieves shuffle two packs, more than 10^150 orders, and a 256-bit seed reaches fewer than one in 10^73 of them; at those games the help and the records say so. A 64-bit seed, as Dog Watch used before 0.6.0, could reach only a vanishing share of them: a cipher cannot add to the bits of its seed. The teaching notes (docs/teaching/random.md) and the proofs (docs/math/shuffle.md, section 6) say what each claim rests on.
 
 The seed is shown on purpose. The cipher's strength here is the quality and fairness of the draws, not secrecy: the same seed deals the same cards on every computer, which is what lets you play a deal again or share it. Anyone with the seed can work out the whole deck.
 
@@ -590,6 +762,7 @@ Dog Watch plays in a phone's terminal, such as ShadowTerm or Blink, held upright
 - **Tabs.** The windows that do not fit become tabs on a line under the header: `[table]  cards  log`. Tap a tab to show it, and tap `table` to come back; or press `Tab` and `Shift+Tab` to step through them, and `Esc` to come back. `l` shows the log's tab, and `l` again the whole log. A tab with news since you last saw it is marked: `log•`, or `log*` in ASCII.
 - **Narrow cards.** Where the cards drawn in full will not fit, each card is three cells on one row, its rank and suit in the suit's colour: `10♥`, `A♠`. A card face down is two shaded cells. In ASCII they are `10h`, `AS` and `##`. Each pile reads down its column. Ten piles, as in Spider, close up so all ten fit 40 columns. The cribbage board keeps its small cards, where six fit across.
 - **Taps.** A tap on the log, at the foot of the column or on its tab, opens the whole log, and a tap anywhere on it closes it. At the cribbage board, once a hand is counted, a tap anywhere else deals the next hand, as `n` does, and the status line says so. A tap never deals in the middle of a hand, and never starts a new game: at the end of a game, and at a patience, the next deal still takes `N`.
+- **CARDS's piles down.** At a patience, CARDS takes the rows it needs to write the piles down, as on a larger screen, where the phone's screen has them; where it does not, it writes them across, a line a pile. In its own tab it has the whole screen. `v` turns them across and back, as everywhere.
 - **The status line.** A line too long for the screen ends with an ellipsis, three dots, so it reads as cut.
 - **The keys.** The key bar keeps what fits in two rows, and always `M`, which lists every action. Every key on it takes a tap, and so does every row of a menu. The menus, the manual and the log have key bars of their own on a phone.
 - **The keyboard up.** With the on-screen keyboard up, below 16 rows, only the header, the log's last lines and the order line stay, so you see what you type and the answer. Everything comes back when the keyboard goes away.
@@ -609,10 +782,13 @@ The screen reader hears the tab line in words when its tabs change: "Tabs: table
 - **Wahoo's Cribbage.** Rubbers of three, the default, or single games (see "Cribbage"). A rubber under way keeps its own. Cribbage to 121 is always single games.
 - **Cribbage counts.** By the board, the default, or you call them, your hand and your crib at the show (see "Cribbage"), at both games of cribbage. A game under way keeps its own.
 - **Muggins.** Off, the default, or on: a count you call short loses the points you missed to Solaine, at both games of cribbage. A game under way keeps its own.
+- **Back up ten.** Off, the default, or on: a hand or crib of nothing sends its owner back ten points (see "Cribbage"), at every game of cribbage. A game under way keeps its own.
+- **Across the board.** Solaine, the default, or Kai, Maren or Oskar of the crew, from the next game of cribbage (see "The crew at the board" under "Cribbage"). `←` and `→` choose.
 - **Point guides.** On or off: at the cribbage board, what each card would score, what each keep holds by its cards alone, and the whole count at the show (see "Cribbage").
 - **CARDS piles.** Down or across (see "At a patience").
 - **Mobile.** Auto, on or off: the layout for a phone's screen (see "On a phone"). Auto uses it below 80 columns; on uses it at any width; off keeps the desktop layout at any width. `--mobile` turns it on for one run.
 - **Keywords in colour.** On or off: in the log, CARDS, the status line and the help, each card in its suit's colour, who speaks in bold, the scores in the value colour, and go, his heels, his nobs, a skunk, a lurch, a rubber, muggins and a win in the caution colour, as a code editor colours its words. The words say it all without the colour. On by default.
+- **Iron.** On or off, from the next game or deal: the challenge, with no help and no second tries (see "Iron").
 
 Your choices are kept between sessions.
 
@@ -639,6 +815,17 @@ Everything a colour marks is also said in words or shown by a letter, so nothing
 
 `--ascii` and `--mono` (or `--cards` and `--colour` with a name) choose for one run, over what Options keeps; a change in Options then replaces the flag and is kept. If the `NO_COLOR` environment variable is set and not empty (no-color.org), the game starts in mono, unless a flag or your choice in Options says otherwise.
 
+## Iron
+
+Iron is the challenge: the game as it is played at a real table, with no help and no second tries. Turn it on in Options; it applies from the next game or deal. A game in progress keeps the mode it began in, so Iron cannot be turned off halfway through, and its save keeps it too. While a game is Iron, the header says **IRON**.
+
+- **No second tries.** No undo and no redo. No chosen deal: `deal 11982` and Microsoft's deals are refused, and every deal or game is fresh. Its number is hidden until it ends: when a patience is won, or a game of cribbage is over, the status line says "It was deal 24301."; a deal or game left before then has its number in the log.
+- **No help.** No point guides, and no point explanations at the show. CARDS keeps what you could count at a real table (the stock, home, the cards face down and unseen) and leaves out the plays open and the odds. A double-click's obvious move and `F`'s finish stay: they choose nothing you could get wrong.
+- **You count your own hands.** At the cribbage board Iron calls your own hand and crib, with muggins on, whatever Options says (see "Cribbage counts" under "Options"). The board still counts the pegging for you. Lowball keeps its board count, since there calls and muggins would work backwards.
+- **Records of its own.** A game in Iron is recorded apart, as "Klondike, iron" or "Wahoo's Cribbage, iron", on the Records page and in `records.csv`. Its bests, streaks and lucky hands count only there.
+- **Lessons are never Iron.** A lesson teaches, so it keeps its help with Iron on, and keeps no Iron record.
+- **Nothing from another game.** Iron takes no bonus from owning or playing another game, now or later.
+
 ## Your own games
 
 Put a game's file in your own games folder, and Dog Watch loads it after its own games the next time it starts: `~/.local/share/dogwatch/games/` on Linux and macOS (or `$XDG_DATA_HOME/dogwatch/games/`), `%APPDATA%\dogwatch\games\` on Windows. Copying one of Dog Watch's own from `data/games` and changing a few fields is the quickest start: a variant is only values, and each built-in file says in its comments which of its fields make it differ from Klondike. A file that will not load is named in the log with the reason. `docs/game-files.md` is the guide, family by family, and the full reference.
@@ -649,13 +836,13 @@ Put a poster's file in your own posters folder, beside your games folder (`~/.lo
 
 ## Your records as a spreadsheet, a page and a Gemini page
 
-Your records are kept in `records.ron`, and, each time the game is kept, also in `records.csv` beside it in your data folder: a row a game, each game of cribbage first, with how many you have played and won, your streaks, best times and fewest moves, and cribbage's skunks and best hands, and,, its lurches, double skunks and rubbers, and the counts you called, those called right, and the points muggins took, and the 29s and 28s you have held. `records.ron` keeps each 29 and 28, yours and Solaine's, with its date, game and hand number. A column that does not apply to a game is empty. Any spreadsheet opens it. Records kept at cribbage before 0.6.0 are Cribbage to 121's, the game they were played at.
+Your records are kept in `records.ron`, and, each time the game is kept, also in `records.csv` beside it in your data folder: a row a game, each game of cribbage first (and again for each of the crew you have played it against, with their name in the Opponent column), with how many you have played and won, your streaks, best times and fewest moves, and cribbage's skunks and best hands, and,, its lurches, double skunks and rubbers, and the counts you called, those called right, and the points muggins took, the 29s and 28s you have held, and your nineteens that sent you back ten. `records.ron` keeps each 29 and 28, yours and the other player's, with its date, game and hand number, and the crew who witnessed it from the doorway. A column that does not apply to a game is empty. Any spreadsheet opens it. Records kept at cribbage before 0.6.0 are Cribbage to 121's, the game they were played at.
 
 The same records are written as `records.html`, a page in your colours that any browser opens and prints, and `records.gmi`, a gemtext page for a Gemini capsule. Each says it was written by Dog Watch, and Dog Watch replaces only its own: a file of yours with either name is left alone, and the game says so once.
 
 ## The crew's lines
 
-Both Lunas' lines are in `data/luna.ron`: a list of lines for each moment at the table (a deal, a refused move, a win, the bell and the rest), for the cat and for the dog, with a note at the top on each one's character. Solaine's lines at the cribbage board are in `data/solaine.ron`, the same way; her lessons' lines are in the lesson files. To rewrite them, or put them in another language, copy a file to your data folder (`~/.local/share/dogwatch/luna.ron` or `solaine.ron` on Linux) and change the lines: the game reads yours first. A moment you leave out keeps the game's own lines, and every line must be a whole sentence; if your file does not read, the game says why in the log and the crew keep their own lines.
+Both Lunas' lines are in `data/luna.ron`: a list of lines for each moment at the table (a deal, a refused move, a win, the bell and the rest), for the cat and for the dog, with a note at the top on each one's character. Solaine's lines at the cribbage board are in `data/solaine.ron`, the same way; her lessons' lines are in the lesson files. The crew's are in `data/crew/` (`kai.ron`, `maren.ron` and `oskar.ron`), the same way again; to change one, copy it to a `crew` folder in your data folder. To rewrite them, or put them in another language, copy a file to your data folder (`~/.local/share/dogwatch/luna.ron` or `solaine.ron` on Linux) and change the lines: the game reads yours first. A moment you leave out keeps the game's own lines, and every line must be a whole sentence; if your file does not read, the game says why in the log and the crew keep their own lines.
 
 ## Your own log entries
 

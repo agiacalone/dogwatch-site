@@ -41,7 +41,7 @@ What Dog Watch does now.
 - **The count at the show,** each hand's total at the end of its row and the count under the cards in players' words, and **point guides** for new players: facts, never advice, which Options turns off.
 - **A board with pegs:** the score bars with the corner marked at 31 and each score coloured against par, and on a large screen the board itself, its streets ruled, front and back pegs leapfrogging.
 - **Solaine teaches.** Seven lessons: the mess table's keys, a hand she plays both sides of while you watch, the crib, the play, the show, a whole game to 61, and the lucky hand.
-- **Eighteen games of patience** in eight of David Parlett's families: Klondike, drawing one or three; Forty Thieves; Canfield, three at a time and one at a time; Yukon; FreeCell, with Microsoft's 32,000 classic deals as an option; Fortress and Chessboard; Spider in four suits, two and one; Amazons and its harder way; Golf, Pyramid and TriPeaks; and Calculation.
+- **Twenty-four games of patience** in eight of David Parlett's families: Klondike, drawing one or three; Forty Thieves; Canfield, three at a time and one at a time; Yukon and Russian Solitaire; FreeCell, with Microsoft's 32,000 classic deals as an option, and Baker's Game; Fortress and Chessboard; Beleaguered Castle and Streets and Alleys; Spider in four suits, two and one, and Spiderette; Amazons and its harder way; Golf, Pyramid, TriPeaks and Carpet; and Calculation.
 - **Each patience is one file,** every rule a field: copy one, change it, and your own game joins the table.
 - **Every game's odds** from Dog Watch's own solver, with every card known, checked against the published figures, beside your own record.
 - **Undo and redo** at every table, and **`N` deals a new game** anywhere. A stuck deal is told.
@@ -49,7 +49,8 @@ What Dog Watch does now.
 ### The deals
 
 - Every deal is shuffled by ChaCha20, the cipher, with exactly uniform draws, and the game says so where you look.
-- A fresh deal's seed comes from the operating system, and every deal is named by its number in the header, to play again.
+- A fresh deal's seed comes from the operating system: 256 bits, the cipher's whole key, with room for every order of a pack; three keys for two packs.
+- Every deal is named by its seed, written like a serial code with a check that refuses a mistyped character, to share and play again.
 
 ### The console
 

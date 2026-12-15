@@ -13,14 +13,18 @@ Card players check the shuffle, and engineers check the arithmetic. This page is
 
 - Every deal is shuffled with **ChaCha20**, the stream cipher the IETF standardises in [RFC 8439](https://www.rfc-editor.org/rfc/rfc8439), at its full twenty rounds.
 - Each card's place is drawn **exactly**, so the shuffle favours no order of the deck.
-- A fresh deal's **seed comes from your computer's own random source**, the full 64 bits, never the clock.
-- Every deal is **named by its number**, so it can be shared and played again.
+- A fresh deal's **seed comes from your computer's own random source**, never the clock: 256 bits, the cipher's whole key, with room for every order of a pack. A game of two packs takes three keys.
+- Every deal is **named by its seed**, so it can be shared and played again.
 
 ## A deal has a number
 
-The header names the deal. A fresh deal's seed is shown in hex, in groups of four, as `deal 29ed-93fe-47a3-582e`; a plain number such as `deal 45` is a deal too. Type either at a table and you get that deal. So you can tell a shipmate "Klondike, deal 1cec-f10e-fcc4-ee6f", and they can play the same cards. The order `seed` says where the deal you are playing came from and how to come back to it, and a won or stuck deal says the same.
+The header names the deal by its seed's first two groups, `deal EJ4E-WE12…`. The order `seed` and the log show the whole name, written like a serial code, in groups of four letters and digits:
 
-A seed is 64 bits, so there are 2<sup>64</sup> deals, about 1.8 × 10<sup>19</sup>: enough for a deal a minute for some 35 trillion years.
+`EJ4E-WE12-6QGM-XHQ6-0FDV-VGNT-E8HN-9VDZ-VAGM-54BK-6X44-34BW-QDG0-CF0V`
+
+Type it at a table, or paste it, and you get that deal, so a shipmate can play the same cards. The name is 56 characters for each of the seed's keys, and the last four are a check: a wrong character, or two swapped, is refused, so a mistyped name never deals another deal. Small letters, spaces and missing dashes are fine, and I, L and O are read as 1, 1 and 0. A plain number such as `deal 45` is a deal too, and so is a seed in up to 16 hex digits, as deals were named before. The order `seed` says where the deal you are playing came from and how to come back to it, and a won or stuck deal says the same.
+
+The name is long because the seed is wide. A deck of 52 has 52! orders, about 8.07 × 10<sup>67</sup>, or 2<sup>225.6</sup>. A fresh seed has 256 bits, about 1.4 billion seeds for each order, so there is room for every one.
 
 ## The shuffle
 
@@ -37,8 +41,9 @@ ChaCha20 is a cipher, designed so that its output cannot be told from random wit
 ## What a seed cannot promise
 
 - **A deal you can replay is not a secret.** The header shows the seed on purpose. Anyone with the number and the code can work out every face-down card. The cipher is there so the deals behave like a fair deck, not to hide them.
-- **2<sup>64</sup> deals, not all of them.** A deck of 52 has 52! orders, about 8.07 × 10<sup>67</sup>. Dog Watch fills ChaCha20's 256-bit key from the 64-bit seed, so at most 2<sup>64</sup> orders can ever be dealt. The [`rand_chacha` documentation](https://docs.rs/rand_chacha/0.10.0/rand_chacha/) says so itself: "`seed_from_u64` is not suitable for usage where security is important".
-- **The rest is headroom.** Even 2<sup>64</sup> deals are far more than anyone will play.
+- **Room is a count; that every order comes is a belief about the cipher.** A seed of *b* bits can deal at most 2<sup>*b*</sup> orders, whatever the cipher does. That is why Dog Watch's seeds are wide: a 64-bit seed, as Dog Watch's seeds once were, reaches at most 2<sup>64</sup> of a deck's 2<sup>225.6</sup> orders. The [`rand_chacha` documentation](https://docs.rs/rand_chacha/0.10.0/rand_chacha/) warns about exactly that: "`seed_from_u64` is not suitable for usage where security is important". With 256 bits there is room for every order. That every order then comes, each about equally often, rests on ChaCha20 behaving like a random function of its key: a standard assumption, not a theorem.
+- **Two packs need more.** Spider and Forty Thieves shuffle 104 cards, about 2<sup>499.5</sup> distinct orders. One 256-bit key reaches fewer than one in 10<sup>73</sup> of them, so a fresh deal there takes three keys, 768 bits, and Spider in one or two suits takes two. The generator combines the keys' ChaCha20 streams with XOR, which is never weaker than its strongest key: anyone who could tell the combined stream from random could tell that key's stream from random too, by working out the others and XORing them in.
+- **A short seed reaches less.** A number you type, a lesson's deal and Microsoft's numbered deals are short seeds, and each deals the cards it always dealt.
 
 ## Microsoft's FreeCell deals
 
@@ -65,7 +70,7 @@ Read from each program's source where it is public. Microsoft's Solitaire and th
 
 | Program | Generator | A fresh seed from | Shuffle |
 |---|---|---|---|
-| **Dog Watch** | ChaCha20, a stream cipher | The operating system, the whole 64 bits | Fisher-Yates, exactly uniform |
+| **Dog Watch** | ChaCha20, a stream cipher | The operating system, 256 bits a key, the cipher's whole key; three keys for two packs | Fisher-Yates, exactly uniform |
 | PySolFC 3.7 | Mersenne Twister; Microsoft's for deals below 32,000 | The clock | Fisher-Yates, with a bias near *n* / 2<sup>53</sup> |
 | PySol 4.82 | A 64-bit linear congruential generator | The clock | Fisher-Yates, with a bias near *n* / 2<sup>31</sup> |
 | Microsoft FreeCell, Windows 3.1 to 7 | The C library's, 15 bits of output | Not documented | A Fisher-Yates variant, with modulo bias |

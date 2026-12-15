@@ -46,10 +46,11 @@ Below 80 columns it takes the phone layout by itself. If your screen is wider th
 
 The manual's part "On a phone" tells what you will see: the windows in one column, tabs for what does not fit, narrow cards, and the key bar. In short:
 
-- Tap a card to choose it, and tap the keys on the key bar.
+- Tap a card to choose it, and tap the keys on the key bar. At a patience, a double tap on a card makes its obvious move, home first, as a double-click does.
 - Tap a tab to show that window. `Esc` brings back the table.
 - Tap the log to read all of it, and tap again to close it.
 - At cribbage, once a hand is counted, a tap anywhere deals the next one.
+- Iron, the challenge with no undo and no help, is in Options; the header says IRON while a game is played in it.
 - With the on-screen keyboard up, the screen keeps only the header, the log's last lines and the line you type on.
 
 The game is kept after every move. If the connection drops, connect again and choose Continue: you lose nothing.

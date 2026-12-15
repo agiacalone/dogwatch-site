@@ -3,7 +3,7 @@
 table Klondike
 seed 42
 key Esc
-key Down x3
+key Down x7
 key Enter
 key Down x4
 key Enter

@@ -69,7 +69,7 @@
     "name": "klondike",
     "frame": "klondike",
     "alt": "Klondike, deal 1cec-f10e-fcc4-ee6f, six moves in, at 106 by 38, where the cards are drawn at their largest. TABLE: the stock with 22 cards, the three of diamonds on the waste, the two of spades and the ace of hearts home, and seven columns, the first now empty, each card's suit drawn large in braille dots. CARDS beside it gives the same table in text, each pile a column under the home row as the table draws it, ten written T, then the counts: three cards home, 18 face down, 40 unseen; 16 of the 40 unseen cards would play now, 40%; Solvable 90.5%. The LOG below: the nine of spades moved from column 1 to column 5, the seven of hearts drawn, then the three of diamonds.",
-    "caption": "Klondike, deal 1cec-f10e-fcc4-ee6f: a 64-bit seed from the computer's own random source. Type <code>deal 1cec-f10e-fcc4-ee6f</code> at the table and you have this deal too."
+    "caption": "Klondike, deal 1cec-f10e-fcc4-ee6f, a short seed in hex, as deals were once named. Type <code>deal 1cec-f10e-fcc4-ee6f</code> at the table and you have this deal too; a fresh deal's longer name works the same way."
   },
   {
     "name": "pyramid",
