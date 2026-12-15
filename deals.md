@@ -22,7 +22,7 @@ The header names the deal by its seed's first two groups, `deal EJ4E-WE12…`. T
 
 `EJ4E-WE12-6QGM-XHQ6-0FDV-VGNT-E8HN-9VDZ-VAGM-54BK-6X44-34BW-QDG0-CF0V`
 
-Type it at a table, or paste it, and you get that deal, so a shipmate can play the same cards. The name is 56 characters for each of the seed's keys, and the last four are a check: a wrong character, or two swapped, is refused, so a mistyped name never deals another deal. Small letters, spaces and missing dashes are fine, and I, L and O are read as 1, 1 and 0. A plain number such as `deal 45` is a deal too, and so is a seed in up to 16 hex digits, as deals were named before. The order `seed` says where the deal you are playing came from and how to come back to it, and a won or stuck deal says the same.
+Where the name is wider than the log, it breaks between its groups of four, so every character shows, even on a phone. Type it at a table, or paste it, and you get that deal, so a shipmate can play the same cards. The name is 56 characters for each of the seed's keys, and the last four are a check: a wrong character, or two swapped, is refused, so a mistyped name never deals another deal. Small letters, spaces and missing dashes are fine, and I, L and O are read as 1, 1 and 0. A plain number such as `deal 45` is a deal too, and so is a seed in up to 16 hex digits, as deals were named before. The order `seed` says where the deal you are playing came from and how to come back to it, and a won or stuck deal says the same.
 
 The name is long because the seed is wide. A deck of 52 has 52! orders, about 8.07 × 10<sup>67</sup>, or 2<sup>225.6</sup>. A fresh seed has 256 bits, about 1.4 billion seeds for each order, so there is room for every one.
 
