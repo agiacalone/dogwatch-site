@@ -1,11 +1,12 @@
-# Klondike, deal 1cec-f10e-fcc4-ee6f, a seed drawn from /dev/urandom: the
-# deal to share. Two aces and a two home, a nine moved off to leave an
-# empty column, two cards drawn.
+# Klondike, a deal from a fresh 256-bit seed, named like a serial code:
+# the deal to share. The ace of spades home, the three of spades onto the
+# four of hearts to empty a column, the king of clubs into it and the
+# queen of diamonds on the king, two cards drawn.
 table Klondike
-seed 1cec-f10e-fcc4-ee6f
-order 6 up
-order 5 up
+seed AZX2-H106-WRYK-N0WS-HG61-8B06-XQAJ-TD85-ADDA-A2F3-CJXT-1ZKX-70H0-4PC5
 order 4 up
-order 1 to 5
+order 1 to 2
+order 7 to 1
+order 3 to 1
 key d x2
 shot klondike 106x38

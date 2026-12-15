@@ -1,6 +1,6 @@
-# FreeCell, deal 605a-8ce5-e819-d0a6, a seed drawn from /dev/urandom and
-# shuffled by ChaCha20, in Via Lactea, a light theme.
+# FreeCell, a deal from a fresh 256-bit seed, shuffled by ChaCha20, in
+# Via Lactea, a light theme.
 table FreeCell
-seed 605a-8ce5-e819-d0a6
+seed FFWJ-W8D8-ZHBQ-PPZY-KQ36-47YC-HBQT-7BQN-MQ0G-91PN-GGJE-8C31-F1B0-GWNX
 order theme via lactea
 shot freecell-light 116x40

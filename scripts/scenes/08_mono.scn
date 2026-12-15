@@ -1,8 +1,7 @@
-# Wahoo's Cribbage in ASCII and monochrome, at 80 by 24, game
-# 7ae4-92b1-bd6e-6884, a seed drawn from /dev/urandom: the ace and the
-# three chosen for the crib.
+# Wahoo's Cribbage in ASCII and monochrome, at 80 by 24, a game from a
+# fresh 256-bit seed: the ace and the three chosen for the crib.
 table Wahoo's Cribbage
-seed 7ae4-92b1-bd6e-6884
+seed PS8J-SG5R-CQY8-C0AG-X09B-B2DA-P3CP-CQA5-JNRY-MFYC-1Y58-PX41-F6SG-MRFM
 flags --ascii --mono
 key Enter
 key Right

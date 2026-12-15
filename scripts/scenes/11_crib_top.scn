@@ -1,13 +1,13 @@
 # The front page's first screen: a cribbage game caught part way, at a
 # random place (Anthony, 2026-12-03: "show a random Cribbage game for the
-# highlight/top image", "at a random play-location if possible"). Game
-# 0f66-ac1b-95c5-9332, a seed drawn from /dev/urandom; the captain's
+# highlight/top image", "at a random play-location if possible"). A game
+# from a fresh 256-bit seed (a 64-bit one until 0.6.0); the captain's
 # seat played as Solaine plays hers for 14 moves (27 until 0.6.0, when the
 # game to 61 ended first), a count also drawn from
 # /dev/urandom, stopping on the captain's turn in the play. At 116 by 40
 # the cards are at their largest and the BOARD window shows the pegs.
 # Wahoo's Cribbage, the featured game, since 0.6.0.
 table Wahoo's Cribbage
-seed 0f66-ac1b-95c5-9332
+seed 5DN7-528C-SNCA-8AG1-7G7Z-BEB7-2ZGX-FRB9-J8HS-4RNM-1BA3-ZMSP-P3JG-Q8XG
 autoplay 14
 shot crib-top 116x40

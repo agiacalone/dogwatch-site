@@ -1,5 +1,5 @@
-# Spider in four suits, deal 9be0-d9cc-1928-eb43, a seed drawn from
-# /dev/urandom.
+# Spider in four suits, a deal from a fresh seed of three keys, 768 bits,
+# as two packs need.
 table Spider
-seed 9be0-d9cc-1928-eb43
+seed 1CW8-QJMD-G36G-QA7M-7B5X-ZQEA-G8JN-Y2VM-0ERJ-3RAB-WPSD-CSX6-KW0N-D0JZ-GV7D-575G-AYY2-2QAQ-MV9R-MTWA-X4XS-3XYQ-4MGW-H0EN-5EK6-6JS2-J6T1-GAKS-8V3R-BNXV-CKTM-RP0N-HE49-Q6T1-2K92-23C2-0ZCC-1S8P-GC43-ED
 shot spider 140x46

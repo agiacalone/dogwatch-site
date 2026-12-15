@@ -1,4 +1,4 @@
-# Pyramid, deal f80b-6120-c73d-094e, a seed drawn from /dev/urandom.
+# Pyramid, a deal from a fresh 256-bit seed.
 table Pyramid
-seed f80b-6120-c73d-094e
+seed SNK7-5B3M-PY44-G40A-R355-YV9W-JK3T-7ENM-SPVV-R583-PMRV-PR55-M71G-7WK0
 shot pyramid 106x38

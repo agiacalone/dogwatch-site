@@ -1,10 +1,10 @@
-# The screen-reader mode at Klondike, deal 1cec-f10e-fcc4-ee6f, the deal
-# of the Klondike shot.
+# The screen-reader mode at Klondike, the deal of the Klondike shot: the
+# ace up, two moves that work and one the rules refuse.
 table Klondike
-seed 1cec-f10e-fcc4-ee6f
+seed AZX2-H106-WRYK-N0WS-HG61-8B06-XQAJ-TD85-ADDA-A2F3-CJXT-1ZKX-70H0-4PC5
 reader look
-reader 6 up
-reader 5 up
-reader 1 to 5
-reader 7 to 3
+reader 4 up
+reader 1 to 2
+reader 7 to 1
+reader 6 to 2
 reader time
