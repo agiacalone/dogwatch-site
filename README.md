@@ -8,7 +8,7 @@
 
 *Out of uniform:* Dog Watch is a card game for your terminal: cribbage against a computer player, by the house rules a wartime submarine's wardroom played, and twenty-six games of patience in David Parlett's families. It runs on Linux, macOS and Windows, in any terminal of 80 by 24 or more, over SSH too. The keyboard does everything, and the mouse is optional. Every deal is shuffled with ChaCha20 and has a number you can share and play again. It is the companion to [Ghost Boat](https://ghost-boat.com): the card games the boat's crew play in the dog watches of a long, quiet patrol.
 
-This repository is the website, [dog-watch.net](https://dog-watch.net). Dog Watch is in play-testing; write to [command@ghost-boat.net](mailto:command@ghost-boat.net) for a build. Talk cards in #dog-watch on [the Ghost Boat Discord](https://discord.gg/xZev6bc79A).
+This repository is the website, [dog-watch.net](https://dog-watch.net). Dog Watch is in play-testing; builds are in #dog-watch on [the Ghost Boat Discord](https://discord.gg/xZev6bc79A), where you can talk cards too.
 
 ## What is here
 
