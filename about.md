@@ -15,7 +15,7 @@ Dog Watch is the companion to [Ghost Boat](https://ghost-boat.com), my submarine
 
 The two Lunas, the boat's cat and the Kelpie, are named for real ones.
 
-Write to me at [command@ghost-boat.net](mailto:command@ghost-boat.net).
+Write to me at [command@ghost-boat.net](mailto:command@ghost-boat.net). Players gather on [the Ghost Boat Discord](https://discord.gg/xZev6bc79A), where Dog Watch has its own channel, #dog-watch; come and say hello.
 
 ## The signing key
 
