@@ -13,11 +13,13 @@ Dog Watch is built in small steps, as Ghost Boat is. Each step that adds feature
 
 The plan as it stands. After each step that adds features comes a step of fixes and testing.
 
-- **A step of fixes and testing,** with no new features. How well Solaine plays, measured: the points she gives away at the discard and in the play, against stronger players, so each of the crew can be given a skill that is a number. A test of how readable the cards are, by the measures type designers use, and fixes where they fall short.
+- **A step of fixes and testing,** with no new features: the cribbage release's code reviewed, tests for everything it added, and every older test run again. How strong Solaine and the crew play, checked against how players find them.
+- **Dice games.** Liar's Dice first, a bluffing game of hidden cups; then Ship, Captain and Crew, the sailors' own; Yacht; craps; poker dice; and backgammon later. Every die is an exact, unbiased draw from the same cipher as the cards.
+- **Bulls and Cows, the radio shack's way.** Break a four-figure code group by guesses sent in real radio procedure, in Morse if you like, every exchange kept in a radio log.
 - **The laboratory of chance.** Watch any game again from its seed and its moves. Explore seeds. Look inside the shuffle, step by step, and deal a game by another program's generator to see the difference.
-- **Dice games.** Liar's Dice first, a bluffing game of hidden cups; then Ship, Captain and Crew, the sailors' own; Yacht; craps; poker dice; and backgammon. Every die is an exact, unbiased draw from the same cipher as the cards.
+- **Pedro,** the first game of tricks, played four-handed in partnerships.
 - **Cribbage puzzles,** after the drills: what to play on a count of 21, a drill of the day the same for every player, and drills at three and four hands.
-- **More games.** More of the crew at the cribbage board. Hearts, Spades, Gin Rummy, Euchre and Canasta, and Bridge last.
+- **More games.** Hearts, Spades, Euchre, Gin Rummy and Canasta, and Bridge last.
 - **Saves you keep:** save a game under a name, list your saves, restore one, and export it as a small text file to archive or share.
 - **Two players at the cribbage board,** each at their own terminal, and a game by email, on hold for activation.
 - **Full accessibility before 1.0,** Windows speech first.
@@ -26,7 +28,7 @@ The plan as it stands. After each step that adds features comes a step of fixes 
 
 ## On trials
 
-The cribbage release is with play-testers now, as a release candidate: everything under *In the game* below. Newest in it are La Belle Lucie and Montana, larger cards on a large screen, and a continuous track for the games to 121. The next step is fixes and testing.
+The cribbage release is out to play-testers: everything under *In the game* below. Newest in it are one game of each kind kept, so you can go back and forth between cribbage and patience, and each deal named by the last four characters of its seed. Builds for Linux, macOS and Windows are in [#dog-watch](https://discord.gg/xZev6bc79A), Dog Watch's channel on the Ghost Boat Discord. The next step is fixes and testing.
 
 ## In the game
 
