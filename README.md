@@ -17,7 +17,7 @@ The site is built by GitHub Pages with Jekyll, with no theme: it draws its own c
 | Path | What it is |
 |---|---|
 | `index.html` | The home page: the mess deck's notice board |
-| `manual.md`, `game-files.md`, `licence.md` | Papers copied from the game by `scripts/refresh-from-game.sh` |
+| `manual.md`, `game-files.md`, `phone.md`, `modern-vs-wahoo-cribbage.md`, `licence.md` | Papers copied from the game by `scripts/refresh-from-game.sh` |
 | `roadmap.md`, `accessibility.md`, `deals.md` | Papers written for players by hand |
 | `_config.yml` | The tagline, in `description`, and the only copy of it: every page title, the home page and the link previews read it |
 | `_data/tokens.json` | The shared palettes as design tokens, Luna first; the stylesheet takes its colours from them |
@@ -34,6 +34,7 @@ The site is built by GitHub Pages with Jekyll, with no theme: it draws its own c
 | `scripts/refresh-from-game.sh REF` | Brings the papers, screens and colours up to a branch or tag of the game (at `../dev`). Runs the next two. |
 | `scripts/game-dump.sh REF` | Builds the game at `REF` in a scratch folder and plays the scenes in `scripts/scenes/` through its own regression harness, writing each screen's cells and the manual as the game shows it. `HOME` and the XDG folders point into the scratch folder, so no player's saves or settings are touched. |
 | `scripts/screens.py` | Turns those cells into HTML text, coloured from the game's own 24-bit colours. |
+| `scripts/comparison.py` | Makes the game's comparison of modern and Wahoo cribbage public: its status table, attributions, dates and links into the game's repository taken out. It stops, publishing nothing, if any are left. |
 | `scripts/tokens.py` | Writes `_data/tokens.json` from Ghost OS's `crates/ui/palettes.ron`. |
 | `scripts/social.sh` | Photographs the title art for `assets/social.png`, with a headless Chromium on 127.0.0.1. |
 | `scripts/pngs.sh OUTDIR NAME...` | Photographs screens as PNG pictures in the site's own stylesheet, for the game's README, which cannot show the HTML screens: `scripts/pngs.sh ../dev/docs/screenshots crib-show klondike`. |

@@ -11,6 +11,10 @@
 #   manual.md            the manual as the game shows it, the games written in
 #   game-files.md        docs/game-files.md, the guide to writing a game
 #   phone.md             docs/phone.md, the guide to playing on a phone
+#   modern-vs-wahoo-cribbage.md
+#                        docs/modern-vs-wahoo-cribbage.md, modern cribbage
+#                        beside the wardroom's, first through
+#                        scripts/comparison.py
 #   licence.md           LICENSE, the terms of issue
 #   _includes/screens/   every shot in _data/screens.json (scripts/screens.py)
 #   _data/tokens.json    the shared palettes at the Ghost OS tag the game
@@ -36,7 +40,7 @@ site=$(cd "$(dirname "$0")/.." && pwd)
 
 case "${1:-}" in
 -h | --help)
-	sed -n '2,29p' "$0" | sed 's/^# \{0,1\}//'
+	sed -n '2,34p' "$0" | sed 's/^# \{0,1\}//'
 	exit 0
 	;;
 '')
@@ -81,6 +85,11 @@ paper() { # TITLE SUMMARY
 	paper "On a phone" "How to play Dog Watch from a phone's terminal app, over SSH."
 	git -C "$game" show "$ref:docs/phone.md" | clean
 } >"$site/phone.md"
+
+{
+	paper "Cribbage, then and now" "How the cribbage clubs play today differs from the game a submarine's wardroom played in 1943, and where Dog Watch plays each."
+	git -C "$game" show "$ref:docs/modern-vs-wahoo-cribbage.md" | python3 "$site/scripts/comparison.py" | clean
+} >"$site/modern-vs-wahoo-cribbage.md"
 
 {
 	paper "Terms of issue" "What you may do with Dog Watch: the licence."
