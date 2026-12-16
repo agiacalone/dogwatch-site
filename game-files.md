@@ -67,18 +67,19 @@ Then choose how the cards leave: Golf's heap (`home: Heap` and a stock with `dea
 
 ## Variants, family by family
 
-The families are David Parlett's, from *The Penguin Book of Patience* (1979, pages 7 to 9, as Wikipedia's "Patience (game)" gives his classes): first by how much of the pack is in sight (**closed**, the cards come from a hidden stock; **open**, every card in sight from the deal; **half-open**, closed at first and open by the end), then by how the cards are built (**builders** build up on the foundations; **packers** pack down on the table first, the other way, so the cards can go home later; **non-builders** do neither). Dog Watch plays eight of his families. To make a game of one, start from its file:
+The families are David Parlett's, from *The Penguin Book of Patience* (1979, pages 7 to 9, as Wikipedia's "Patience (game)" gives his classes): first by how much of the pack is in sight (**closed**, the cards come from a hidden stock; **open**, every card in sight from the deal; **half-open**, closed at first and open by the end), then by how the cards are built (**builders** build up on the foundations; **packers** pack down on the table first, the other way, so the cards can go home later; **non-builders** do neither). Dog Watch plays nine of his families. To make a game of one, start from its file:
 
 | Family (`family:`) | What makes it | Start from | Change these fields |
 |---|---|---|---|
 | Simple packers (`SimplePackers`) | Pack the piles down, turn the hidden cards over, draw from the stock for more | `01_klondike.ron`, `06_forty_thieves.ron` | `stock` (`draw`, `redeals`), `tableau.deal`, `build`, `empty`, `moves`, `decks` |
 | Reserved packers (`ReservedPackers`) | Pack the piles down and feed them from a reserve | `12_canfield.ron`, `13_canfield_one_at_a_time.ron` | `stock.draw`, `stock.redeals`, `reserve`, `base`, `wrap`, `moves` |
 | Half-open packers (`HalfOpenPackers`) | No stock: some cards start hidden, and all come into sight | `07_yukon.ron`, `23_russian_solitaire.ron` | `tableau.deal`, `build`, `moves`, `empty` |
-| Open packers (`OpenPackers`) | Every card face up from the start | `03_freecell.ron`, `20_bakers_game.ron`, `17_fortress.ron`, `21_beleaguered_castle.ron` | `cells`, `tableau.columns`, `tableau.deal`, `build`, `empty`, `moves`, `base`, `wrap` |
+| Open packers (`OpenPackers`) | Every card face up from the start | `03_freecell.ron`, `20_bakers_game.ron`, `17_fortress.ron`, `21_beleaguered_castle.ron`, `25_la_belle_lucie.ron` | `cells`, `tableau.columns`, `tableau.deal`, `build`, `empty`, `moves`, `base`, `wrap`, `regather`, `merci`, `tableau.show` |
 | Spiders (`Spiders`) | All building on the table; whole suits leave it | `08_spider.ron`, `09_spider_one_suit.ron`, `24_spiderette.ron` | `suits`, `decks`, `tableau.columns`, `tableau.deal`, `stock.fill_first` |
 | Simple builders (`SimpleBuilders`) | Build up from the aces with few choices | `04_amazons.ron` | `ranks`, `feeds`, `stock.idle_passes` |
 | Reserved builders (`ReservedBuilders`) | Play up from a spread in sight onto the home pile, as the stock allows | `10_golf.ron`, `15_pyramid.ron`, `16_tripeaks.ron`, `19_carpet.ron` | `tableau.deal`, `ranks`, `wrap`, `layout`, `home: Pairs(...)`, `stock.top_up`, `won_when` |
 | Planners (`Planners`) | Each card turned is placed at once, to wait its turn | `11_calculation.ron` | `home: Intervals([...])`, `tableau.columns` |
+| Non-builders (`NonBuilders`) | Nothing is built: the cards are put in order where they lie | `26_montana.ron` | `grid` (`redeals`, `fixed_suits`), `ranks` |
 
 Some worked examples, each a matter of values:
 
@@ -91,6 +92,8 @@ Some worked examples, each a matter of values:
 - **Spiderette** is a shipped example (one deck, seven columns as Klondike's): `24_spiderette.ron` is `08_spider.ron` with `decks: 1`, `tableau.columns: 7`, `deal: Columns([(0, 1), (1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1)])` and `draw: 7`. The stock then holds 24 cards, three rows of seven and three over (the last row is short).
 - **Golf, turning the corner** (Wolter's Golf-C, 93.0% can be won): copy `10_golf.ron`, set `wrap: true`; a king and an ace then follow each other. **Golf-B** (a queen on a king, but no corner) is not a field yet.
 - **Calculation with three foundations** cannot be made: three foundations in steps hold 39 cards, and the file is refused because the steps must use the whole pack.
+- **The Fan** (Blake and Gent's rules: sixteen fans of three and two of two, a king to an empty fan, no redeal; they find 48.78% of deals winnable): copy `25_la_belle_lucie.ron`, delete `regather` and `merci`, set `empty: KingsOnly` and the deal to sixteen `(0, 3)` and two `(0, 2)`.
+- **Montana with no redeal**, or **fixed suits** (each row's two must be of its suit, clubs, diamonds, hearts, spades from the top; Blake and Gent's "Basic Variant", 24.90%): copy `26_montana.ron` and set `grid: Some((rows: 4, columns: 13, redeals: 0))`, adding `fixed_suits: true` for the second. Dog Watch's solver checks both against the published figures (`docs/math/patience.md`).
 - **Pyramid, all fifty-two** (the strict rule Wikipedia gives; Keller and Masten's solver takes all fifty-two away in 6.03% of one-pass deals, every card known): copy `15_pyramid.ron`, add `won_when: Some(AllHome)`. The stock and the waste must then be paired away too.
 - **Par Pyramid**, the stock through three times (Keller's name for it; Microsoft's Pyramid also turns the waste over twice): copy `15_pyramid.ron`, set `redeals: Some(2)`.
 - **Pyramid with no stock-to-waste pairs** (Keller and Masten: 3.42% of pyramids cleared, every card known): copy `15_pyramid.ron`, drop `top_up: true`. The stock is then face down, and only the card just turned, on the waste's top, pairs with the pyramid.
@@ -129,14 +132,14 @@ Only `name`, `about` and `tableau` are required. Every other field has a default
 |---|---|---|---|
 | `name` | The game's name, shown in the header and the log | Text, unique among the games | (required) |
 | `about` | A line or two: the game and its aim, said when you sit down | Text | (required) |
-| `family` | The family the menu shows it under, after Parlett (see above) | `Some(SimplePackers)`, `Some(ReservedPackers)`, `Some(HalfOpenPackers)`, `Some(OpenPackers)`, `Some(Spiders)`, `Some(SimpleBuilders)`, `Some(ReservedBuilders)`, `Some(Planners)`, or `None` | `None`: under YOUR OWN |
+| `family` | The family the menu shows it under, after Parlett (see above) | `Some(SimplePackers)`, `Some(ReservedPackers)`, `Some(HalfOpenPackers)`, `Some(OpenPackers)`, `Some(Spiders)`, `Some(SimpleBuilders)`, `Some(ReservedBuilders)`, `Some(Planners)`, `Some(NonBuilders)`, or `None` | `None`: under YOUR OWN |
 | `bio` | A short introduction for a player who has never played it: what kind of game it is, its aim, how a game goes, a little history. First in the HELP window (`?`) and in the manual | A list of text, a sentence or a few each | none |
 | `sources` | Where the introduction's facts come from, a sentence each; write the introduction in your own words | A list of text | none |
 | `rules` | The rules in whole sentences, for the HELP window (`?`) | A list of text | none |
 | `decks` | How many decks are shuffled together | 1 to 4 | `1` |
 | `suits` | The suits the pack is made of, each repeated so a deck still holds 52 cards | One, two or four of `Clubs`, `Diamonds`, `Hearts`, `Spades`, in a list | all four |
 | `ranks` | The ranks the deck holds, in the order the foundations build. 1 is the ace, 11 to 13 the jack, queen and king | A list of distinct numbers from 1 to 13 | `[1, 2, ..., 13]`, the full deck |
-| `home` | How the foundations build (below) | `UpBySuit`, `Heap`, `WholeSuits`, `Intervals([...])`, `Pairs(13)` | `UpBySuit` |
+| `home` | How the foundations build (below) | `UpBySuit`, `Heap`, `WholeSuits`, `Intervals([...])`, `Pairs(13)`, `Nothing` | `UpBySuit` |
 | `base` | The rank each foundation starts from | `Lowest`: the deck's lowest, the ace. `Ranks([1, 2, 3, 4])`: foundation `i` starts with a card of that rank, taken from the pack at the deal (Calculation); `Ranks([1, 1, 1, 1])` deals the four aces home at the start (Carpet, Beleaguered Castle). `Dealt`: the card dealt after the reserve starts the first foundation, and the others start from its rank (Canfield). `Chosen`: the player chooses; until a card is home, any card may go to any empty foundation, and its rank is then every foundation's start (Chessboard). An undo of that first card makes the choice free again, and `a` (all up) never makes it. Needs `home: UpBySuit` and `wrap: true` | `Lowest` |
 | `wrap` | The ranks run round the corner: a foundation goes on past the king to the ace until it holds every rank; on the piles a king goes on an ace (and, where they build up or down, an ace on a king too); on a heap, a king and an ace follow each other | `true` or `false` | `false` |
 | `reserve` | A pile dealt first, face down but for its top card, which plays home or onto a pile; nothing goes on it | `Some((cards: 13, fills_spaces: true))`; `fills_spaces`: an empty pile is filled from it at once while it lasts | `None` |
@@ -148,7 +151,10 @@ Only `name`, `about` and `tableau` are required. Every other field has a default
 | `classic` | Classic numbered deals the game offers as an option, beside Dog Watch's own shuffle: `deals microsoft` switches to them, `deals strong` back | `Some(MicrosoftFreeCell)`: Microsoft's FreeCell deals 1 to 32,000 | `None` |
 | `odds` | How often the game comes out, shown beside the player's record | `Some((chance: 0.612, unknown: 0.018, means: CanBeWon, source: "..."))`; `means` and `unknown` below | `None` |
 | `layout` | Places that cover one another, in place of piles side by side: each one card, playable once nothing covers it (see "A layout of your own") | `Some((places: [(x: 6, y: 0, covered_by: [2, 3]), ...], covered_down: true))`; `covered_down`: a covered card is dealt face down and turned up when freed | `None` |
-| `won_when` | When the deal is won | `Some(TableClear)`: every place or pile empty, whatever the stock and the waste hold. `Some(AllHome)`: every card of the pack home | `None`: the home's own rule, the table clear for `Heap` and `Pairs`, every card home for the others |
+| `won_when` | When the deal is won | `Some(TableClear)`: every place or pile empty, whatever the stock and the waste hold. `Some(AllHome)`: every card of the pack home. `Some(RowsInSuit)`: each row of a `grid` runs through the deck's ranks in one suit from its left end, the gap at its right (Montana) | `None`: the home's own rule, the table clear for `Heap` and `Pairs`, every card home for the others |
+| `regather` | The table redealt (La Belle Lucie): `d`, or the order `gather`, takes every card off the piles, puts them in the pack's own order, shuffles them on a stream of the deal's seed kept for that redeal, and deals them again into piles of `piles_of`, the last pile short. Needs no stock and room for the deck in the piles | `Some((redeals: 2, piles_of: 3))` | `None` |
+| `merci` | Once, after the last redeal, one buried card may be drawn out from under the cards on it and put on top of its pile (La Belle Lucie's merci; the order `merci 7c`). Needs `regather` | `true` or `false` | `false` |
+| `grid` | The piles as a grid of places, one card each (Montana): the whole pack, the ranks the deck leaves out included, is dealt a card a place, row by row, and the cards the deck does not hold are taken away to leave the gaps. A gap takes the card one rank higher, in the same suit, than the card on its left; a gap at a row's left end takes the deck's lowest rank; a gap after the top rank is dead. `redeals`: how often the cards out of place may be gathered, shuffled on the seed's stream for that redeal, and dealt back, a gap left after each row's run from its left end. `fixed_suits`: each row's lowest card must be of its own suit, clubs, diamonds, hearts and spades from the top. Needs one gap a row (`columns` one more than the deck's ranks), `columns` in the tableau equal to the places, `deal: AllFaceUp`, no stock, `home: Nothing` and `won_when: Some(RowsInSuit)` | `Some((rows: 4, columns: 13, redeals: 2))`, with `fixed_suits: true` if wanted | `None` |
 
 ### The foundations (`home`)
 
@@ -158,6 +164,7 @@ Only `name`, `about` and `tableau` are required. Every other field has a default
 | `Heap` | One heap, started by the stock's first card. A card goes on it one rank up or down, any suit; nothing on the king; no turning the corner. The deal is won when the table is clear, whatever is left in the stock. Needs a stock with `deals_to: Home` | Golf |
 | `WholeSuits` | Four a deck, each taking a whole suit at once, from the deck's top rank down to the ace in one suit, from the face of a column; no single card goes home and nothing comes back | Spider |
 | `Intervals([1, 2, 3, 4])` | One foundation a step: foundation `i` builds up by `steps[i]` whatever the suit, until it holds thirteen. Needs `base: Ranks([...])` (where each starts), `wrap: true` (past the king and round from the ace), the full ranks, and steps that fill the pack exactly (four for 52 cards) | Calculation |
+| `Nothing` | No foundations: the cards stay on the table, and the deal is won by `won_when`. Only with a `grid` | Montana |
 | `Pairs(13)` | One discard pile, taking two free cards together whose ranks add up to the total (an ace 1, a jack 11, a queen 12, a king 13), or one card alone whose rank is the total, a king at 13. The player puts one card on its partner: on the table, on the waste, or on the stock's top where it shows (`top_up`). The total is from 2 to 26. The deal is won when the table is clear, unless `won_when` says otherwise | Pyramid |
 
 ### The stock
@@ -180,6 +187,7 @@ Only `name`, `about` and `tableau` are required. Every other field has a default
 | `deal` | How the piles are dealt | `Columns([(down, up), ...])`: for each pile, how many cards face down and then face up, left to right; the rest make the stock. `(0, 0)` is an empty pile. `AllFaceUp`: every card face up, dealt round the piles one at a time. `Layout`: one card to each place of the `layout`, in its order (and `columns` is the number of places) |
 | `build` | How a card goes on a pile | `DownAlternateColour`: one rank lower, the other colour. `DownSameSuit`. `DownAnySuit`. `UpOrDownSameSuit`: one rank lower or one rank higher, the same suit, the direction changing as the player pleases (Fortress, Chessboard). `Nothing`: nothing builds on the piles. `FromWaste`: any card on any pile, but only from the waste, and nothing moves from pile to pile (Calculation's waste piles) |
 | `empty` | What an empty pile takes | `AnyCard`, `KingsOnly`, `Nothing`, or `FromWaste`: any card, but only from the waste (Carpet; needs a stock that deals to a waste) |
+| `show` | How the piles are drawn: `Piles`, side by side; `Fans(6)`, as fans, the cards of each overlapping left to right with the top card whole, as many to a row as the screen holds, up to the number given (La Belle Lucie). Optional | `Piles` |
 | `moves` | How many cards move from a pile at once | `One`. `Runs`: any run that builds, as one. `SuitedRuns`: a run moves as one only while it is in one suit (Spider). `AnyFaceUp`: any face-up card moves with every card on it, in order or not, if it builds on the target; where two would fit, the group nearer the face moves (Yukon). `WholePile`: only a whole pile moves, never part of it (Canfield). `Supermove`: as long a run as free cells and empty piles would let you move a card at a time |
 
 ### The odds (`means`)
@@ -222,6 +230,8 @@ Dog Watch refuses a file, with the reason, when:
 - a `layout` is given without `deal: Layout`, or `deal: Layout` without a layout; the layout's places are not as many as `columns`; or a place is covered by itself, by a place before it, or by a number past the last;
 - `home: Pairs` has a total outside 2 to 26;
 - `top_up` is given with a stock that does not turn onto a waste;
+- `regather` is given with a stock or a grid, or its piles cannot hold the deck; `merci` is given without `regather`; `show: Fans(0)`;
+- a `grid` does not hold the whole pack in as many places as `columns`, with one gap a row, or comes with another deal than `AllFaceUp`, a stock, a home other than `Nothing` or another win than `RowsInSuit`; `fixed_suits` without four rows and four suits; or `home: Nothing` or `RowsInSuit` without a grid;
 - `odds` gives a chance outside 0 to 1, or an `unknown` below 0 or that comes, with `chance`, to more than 1;
 - its name is already taken.
 
@@ -235,6 +245,4 @@ The engine grows as games ask for more, always as a field with a default, never 
 
 - **A card paired with the one covering it** (Keller and Masten's "overlap discards", which more than double Pyramid's solvable deals): a covered card never plays, even with its only cover as partner.
 - **Pairs of three or more ranks**, as Elevens takes a jack, queen and king together.
-- **Fans**: eighteen piles of three, too many to stand side by side at 80 columns, and a redeal that gathers and shuffles the table (La Belle Lucie, an open packer).
-- **A grid with gaps**, cards moved into a space after the card one lower of their suit (Montana, also called Gaps, Parlett's open non-builders).
 - Foundations that build down, piles that build only up, and a stock turned face up (Thoughtful Klondike).

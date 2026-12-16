@@ -17,7 +17,7 @@ The plan as it stands. After each step that adds features comes a step of fixes 
 - **The laboratory of chance.** Watch any game again from its seed and its moves. Explore seeds. Look inside the shuffle, step by step, and deal a game by another program's generator to see the difference.
 - **Dice games.** Liar's Dice first, a bluffing game of hidden cups; then Ship, Captain and Crew, the sailors' own; Yacht; craps; poker dice; and backgammon. Every die is an exact, unbiased draw from the same cipher as the cards.
 - **Cribbage puzzles,** after the drills: what to play on a count of 21, a drill of the day the same for every player, and drills at three and four hands.
-- **More games.** La Belle Lucie and Montana. More of the crew at the cribbage board. Hearts, Spades, Gin Rummy, Euchre and Canasta, and Bridge last.
+- **More games.** More of the crew at the cribbage board. Hearts, Spades, Gin Rummy, Euchre and Canasta, and Bridge last.
 - **Two players at the cribbage board,** each at their own terminal, and a game by email, on hold for activation.
 - **Full accessibility before 1.0,** Windows speech first.
 - **1.0.** From 1.0 a deal number is frozen: "Klondike, deal AZX2-H106-WRYK-N0WS-HG61-8B06-XQAJ-TD85-ADDA-A2F3-CJXT-1ZKX-70H0-4PC5" deals the same cards in every later release.
@@ -25,7 +25,7 @@ The plan as it stands. After each step that adds features comes a step of fixes 
 
 ## On trials
 
-Nothing is with play-testers right now. The next step is fixes and testing, and the cribbage step after it brings more of the crew to the board.
+The cribbage release is with play-testers now, as a release candidate: everything under *In the game* below. Newest in it are La Belle Lucie and Montana, larger cards on a large screen, and a continuous track for the games to 121. The next step is fixes and testing.
 
 ## In the game
 
@@ -36,10 +36,10 @@ What Dog Watch does now.
 - **Cribbage against Solaine,** the featured game, by the Wahoo Rules: six cards each, to 61, in rubbers of three, a lurch worth two games. The deal, the crib, the play and the show, scored in full. Cribbage to 121 is on the menu too.
 - **The lucky hands:** a 29 or a 28 is marked with its odds, and your records keep the deal.
 - **The count at the show,** each hand's total at the end of its row and the count under the cards in players' words.
-- **A board with pegs:** the score bars with the corner marked at 31 and each score coloured against par, and on a large screen the board itself, its streets ruled, front and back pegs leapfrogging.
+- **A board with pegs:** the score bars with the corner marked at 31 and each score coloured against par, and on a large screen the board itself, its streets ruled, front and back pegs leapfrogging: two straight tracks for a game to 61, and for a game to 121 a continuous track that winds as a modern board does.
 - **Solaine trains.** Seven lessons, with point guides that show what each card and keep would score: the mess table's keys, a hand she plays both sides of while you watch, the crib, the play, the show, a whole game to 61, and the lucky hand.
 - **Cribbage drills.** Count the hand and count the crib, hand after hand, until the count comes as automatically as it did to the wardroom's own players; and lay away, six cards and which two to throw, every choice ranked by its exact average. Your time and your best run of right answers are kept.
-- **Twenty-four games of patience** in eight of David Parlett's families: Klondike, drawing one or three; Forty Thieves; Canfield, three at a time and one at a time; Yukon and Russian Solitaire; FreeCell, with Microsoft's 32,000 classic deals as an option, and Baker's Game; Fortress and Chessboard; Beleaguered Castle and Streets and Alleys; Spider in four suits, two and one, and Spiderette; Amazons and its harder way; Golf, Pyramid, TriPeaks and Carpet; and Calculation.
+- **Twenty-six games of patience** in nine of David Parlett's families: Klondike, drawing one or three; Forty Thieves; Canfield, three at a time and one at a time; Yukon and Russian Solitaire; FreeCell, with Microsoft's 32,000 classic deals as an option, and Baker's Game; Fortress and Chessboard; Beleaguered Castle and Streets and Alleys; La Belle Lucie; Spider in four suits, two and one, and Spiderette; Amazons and its harder way; Golf, Pyramid, TriPeaks and Carpet; Calculation; and Montana.
 - **Each patience is one file,** every rule a field: copy one, change it, and your own game joins the table.
 - **Every game's odds** from Dog Watch's own solver, with every card known, checked against the published figures, beside your own record.
 - **Undo and redo** at every table, and **`N` deals a new game** anywhere. A stuck deal is told.
@@ -52,11 +52,11 @@ What Dog Watch does now.
 - A fresh deal's seed comes from the operating system: 256 bits, the cipher's whole key, with room for every order of a pack; three keys for two packs.
 - Every deal is named by its seed, written like a serial code with a check that refuses a mistyped character, to share and play again.
 - **The day's deal,** with no server: the same deal for every player in the world on the same day, at each patience, made from the date by SHA-256, so anyone can check it with `sha256sum`. Won on its day, it adds to a run of days in your records.
-- **Winnable deals,** an option: each deal the game picks is proved winnable by the solver before it is dealt, at the eighteen games where a proof is quick; the deals it gives stay equally likely among themselves.
+- **Winnable deals,** an option: each deal the game picks is proved winnable by the solver before it is dealt, at the twenty games where a proof is quick; the deals it gives stay equally likely among themselves.
 
 ### The console
 
-- The screen in windows, as Ghost Boat's console: the table, CARDS in text, and the LOG. The cards are sized to fit each table and window, and every screen is tested from 80 by 24 up.
+- The screen in windows, as Ghost Boat's console: the table, CARDS in text, and the LOG. The cards are sized to fit each table and window, larger as the screen grows, and every screen is tested from 80 by 24 up.
 - CARDS says what you can know without peeking: the cards unseen, the plays open, the odds an unseen card plays. Its piles go down in columns, as the table draws them, or across, as you like.
 - The order line: every action as a typed order, and a key for each.
 - Ghost Boat's keys, its key bar and its action menu. `Space` pauses the cribbage board; a patience has no pause, and its clocks hold by themselves when you step away.

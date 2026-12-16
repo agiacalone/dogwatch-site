@@ -55,6 +55,8 @@ Everything can be done three ways: by keys, by typed orders, and by the mouse. E
 
 - The arrows move the cursor; the number keys jump to a column. Where the foundations fill the top row (Amazons, Calculation, Canfield), the reserve, the stock and the waste sit at its right end. In orders, Canfield's reserve is `reserve` (`reserve to 2`, `reserve up`).
 - At Pyramid, TriPeaks and Carpet the cards lie in a layout, each row over the one above: a card is free when no card lies over it. At Carpet no card lies over another, so every card is free, and a gap in the carpet takes any card from the waste. The arrows move among the free cards, Carpet's gaps, and the stock, the waste and home, as they are drawn; the number keys jump to the free cards, counted from the left. In orders, a place is its number, row by row from the top: `22 to 27`, `25 up`; `look` reads the numbers out.
+- At La Belle Lucie the eighteen piles are drawn as fans, the cards of each overlapping left to right with the top card whole, and as many fans to a row as the screen holds. A fan is its number, as a column is (`7 to 3`, `fan 7`). `d` gathers the cards still on the table, shuffles them and deals them again in fans of three, twice a deal. After the second redeal the merci is yours, once: `merci 7c` draws that card out from under the cards on it and puts it on top of its fan.
+- At Montana the pack lies in four rows of thirteen places, the aces taken away to leave four gaps. A gap takes the card one higher, in the same suit, than the card on its left; a gap at a row's left end takes any two; a gap after a king takes nothing. `Enter` on a card moves it to the gap it fits, and `Enter` on a gap brings the card that fits it. In orders a card is its name (`5h`), a gap its count in reading order (`gap 2`), and a place its number (`2c to 27`). `d` gathers every card not yet in its row's run from the two, shuffles them and deals them back with a gap after each run, twice a deal. There is no home: the deal is won when every row runs two to king in one suit.
 - `Enter` picks cards up and puts them down, as Ghost Boat's `Enter` acts on what is chosen; `Esc` puts them back.
 - `d` draws from the stock; at Amazons and Spider, deals a row; at Golf and TriPeaks, turns a card onto the heap; at Pyramid, turns the stock's face-up top onto the waste. At Calculation it turns one card, which must be placed before the next.
 - `f` sends the card under the cursor up to its foundation (at Spider, a whole suit; at Golf and TriPeaks, onto the heap; at Pyramid, a king alone); `a` sends up every card that can go. At Chessboard the first card you send home, whatever its rank, sets the start of all four foundations; `a` sends nothing up until you have chosen, and `u` takes the first card back and the choice is free again. At Pyramid, `Enter` on a free card and `Enter` on its partner take the two away.
@@ -83,7 +85,7 @@ The keys for the table on show are along the foot, as on Ghost Boat's console; a
 
 `:` opens the order line at the foot of the screen (at a table `Enter` acts on the cards, as Ghost Boat's acts on what is chosen); `↑` brings back an order given before. An order refused says why.
 
-- At a patience: `7 to 3`, `waste to 4`, `cell 1 to 4`, `3 up`, `3 to foundation 2`, `up`, `all up`, `finish`, `hint`, `draw`, `undo`, `redo`; at Pyramid, `22 to 27` (a pair), `waste to 23` and `stock to waste`.
+- At a patience: `7 to 3`, `waste to 4`, `cell 1 to 4`, `3 up`, `3 to foundation 2`, `up`, `all up`, `finish`, `hint`, `draw`, `undo`, `redo`; at Pyramid, `22 to 27` (a pair), `waste to 23` and `stock to waste`; at La Belle Lucie, `gather` (or `d`) and `merci 7c`; at Montana, `5h`, `gap 2`, `2c to 27` and `gather`. `redeal` still deals a new game, at every table.
 - At the board: `discard 5h jc` or `crib 1 4`, `play 7d` (or just `7d`, or `3` for your third card), `go`.
 - A card is its rank and suit: `a`, `2` to `10` or `t`, `j`, `q`, `k`, then `c`, `d`, `h` or `s`.
 - At any table: `deal`, `deal 42` (a deal by its number or seed), `today` (at a patience, the day's deal; see "Deals and seeds"), `seed`, `game klondike`, `records`, `theme gold key`, `fetch the dog`, `fetch the cat`, `pause`, `hush`, `help`.
@@ -110,7 +112,8 @@ You play against Solaine, the chief of the boat, or one of the crew in her place
 - Each of you is dealt six and lays two in the dealer's crib. The cut is turned; a jack cut is heels, two for the dealer.
 - In the play you lay cards in turn, the count never past 31. Fifteen or 31 scores two, a pair two, three alike six, four alike twelve, a run one a card.
 - When neither can play, the last to play takes one for the go and the count starts again; the last card of all takes one, unless it made 31.
-- When a count ends, at 31 or on a go, its cards stay on the table, the count beside them, until you press a key or tap the board. Then the count starts again from nothing.
+- When a count ends, at 31 or on a go, its cards stay on the table, the count beside them, until you press a key or tap the board. Then the count starts again from nothing. The last card of the play stays too, so you see it, and the show comes after the key.
+- While Solaine is thinking, or a count or the show is being said, Enter or a tap only hurries it: her card, and the end of a game, stay on show until the next key. After a game is over, Continue deals the next one, of the rubber or a new rubber, as `n` would.
 - In the show each hand counts with the cut: fifteens two each, pairs two, runs one a card, a flush four (five with the cut), and nobs, the jack of the cut's suit, one. The dealer's crib counts last, its flush only with all five.
 - At Wahoo's Cribbage the first to 61 wins, once around the board. A loser short of the corner, 31, is lurched, and a lurch counts as two games.
 - At Wahoo's Cribbage the first to win two games takes the rubber, so a lurch takes it alone. Options can make its games single instead. The title shows the rubber's games once one is won, and the log says the rubber's score after each game. `n`, or the order `deal`, after a game deals the rubber's next game, or a new rubber once one is decided.
@@ -492,6 +495,29 @@ Sources: David Parlett, The Penguin Book of Patience (1979), pages 314 and 315, 
 
 Sources: Joli Quentin Kansil, ed., Bicycle Official Rules of Card Games (1999), "Streets and Alleys", page 312, as Wikipedia cites it.
 
+#### La Belle Lucie
+
+La Belle Lucie, the lovely Lucy, is the best known of the fan games: an open patience in which every card is in sight from the deal, laid out like the fans of a card player's hand.
+
+The whole pack is dealt face up in seventeen fans of three, with the last card a fan on its own. Only the top card of each fan plays, one at a time: home to the foundations, up by suit from the aces, or onto the top card of another fan, one rank higher in the same suit. A fan emptied stays empty, so a king can only ever go home.
+
+When no move is left, the cards still on the table are gathered, shuffled and dealt again in fans of three, a short fan at the end; twice in all. After the second redeal comes the merci, French for thank you: one buried card may be drawn out from under the cards on it, once, to play. Some call the whole game Three Shuffles and a Draw.
+
+It goes by many names, among them Clover Leaves, Midnight Oil and Alexander the Great, and it is hard to win: the kings that lie on lower cards of their own suit block them until a redeal moves them.
+
+- The whole pack is dealt face up in seventeen fans of three, and the last card makes an eighteenth fan of one. There is no stock.
+- Only the top card of a fan plays, one card at a time. It goes home, where each foundation builds up by suit from its ace to the king, or onto the top card of another fan, one rank higher in the same suit.
+- An empty fan is never filled.
+- Twice in a game, d redeals: the cards still on the table are gathered, shuffled and dealt again in fans of three.
+- After the second redeal comes the merci, once: draw one buried card out from under the cards on it, and it goes on top of its fan to play. Click it, or give the order merci with the card.
+- Send all fifty-two home to win.
+
+Odds: 82.5% to 95.2% of deals are solvable: a solver that knows where every card lies can win them. The solver could not settle 12.7% of the deals it tried within its limit, so the true share lies in that range. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, every card known, the redeals' shuffles included, 2026-12-15: deals 1 to 10,000, each searched to at most 1,000,000 positions: 8,248 won, 478 lost, 1,274 not settled, so 82.48% (± 0.75%) to 95.22%. The solver knows how each redeal will fall, which a player cannot, so a player wins fewer. No published figure for La Belle Lucie was found. The solver was first checked on its nearest relative, The Fan as Blake and Gent dealt it (48.776% ± 0.099%, every card known): over 200 deals it proved 49.0% won, at most 52.5%, the published figure inside.
+
+Sources: Wikipedia, "La Belle Lucie" (<https://en.wikipedia.org/wiki/La_Belle_Lucie>), read 2026-12-15; its facts in our own words.
+
+Sources: David Parlett, The Penguin Book of Card Games (1987), "La Belle Lucie (Fan)", page 426, as Wikipedia cites it.
+
 ### Spiders
 
 Build whole suits on the table, king down to ace; a finished suit leaves the table.
@@ -744,6 +770,32 @@ Sources: Wikipedia, "Calculation (card game)" (<https://en.wikipedia.org/wiki/Ca
 
 Sources: The rules as Anthony gave them, 2026-12-01, where the sources leave a choice: the stock goes through once.
 
+### Non-builders
+
+Nothing is built: put the cards in order where they lie, filling the gaps one card at a time.
+
+#### Montana
+
+Montana is a patience of gaps: nothing is built on a foundation, and the whole game is putting the cards in order where they lie.
+
+The pack is dealt face up in four rows of thirteen, and the four aces are taken away, leaving four gaps. A gap takes the card one rank higher, in the same suit, than the card on its left: after the six of hearts, only the seven of hearts. A gap at the left end of a row takes any two, and a gap after a king is dead. The aim is four rows, each running from two to king in one suit, the gap at the right-hand end.
+
+When no card can move, the cards out of place are gathered, shuffled and dealt back, leaving each row's run from its two in place and a gap after it; three rounds in all. The rows' suits are the player's to choose, by the twos laid at their starts.
+
+It is also called Gaps, Spaces, Addiction and Blue Moon. Each move frees the gap it came from, so a good player watches which gap each move opens; a run that reaches a king kills its gap.
+
+- The whole pack is dealt face up in four rows of thirteen, and the four aces are taken away, leaving four gaps.
+- A gap takes the card one rank higher, in the same suit, than the card on its left. A gap at the left end of a row takes any two. A gap after a king is dead.
+- Move a card by choosing it, or choose a gap and the one card that fits goes in.
+- Twice in a game, d redeals: every card not in its row's run from the two is gathered, shuffled and dealt back, a gap left after each run.
+- Win with every row running from two to king in one suit.
+
+Odds: 96.87% to 100.00% of deals are solvable: a solver that knows where every card lies can win them. The solver could not settle 3.1% of the deals it tried within its limit, so the true share lies in that range. These are the game's mathematical odds; a player who cannot see the hidden cards wins fewer. Source: Dog Watch's own solver, every card known, the redeals' shuffles included, 2026-12-15: deals 1 to 10,000, each searched to at most 1,000,000 positions: 9,687 won, none lost, 313 not settled, so 96.87% (± 0.34%) to 100%. The solver knows how each redeal will fall, which a player cannot: Wikipedia says an experienced player wins "perhaps one game in 20", and gives no source. The solver was first checked on the published games: with no redeal it proved 45.5% to 99.0% of 200 deals won, against Mark Masten's 85.697% ([solitairewinrates.com](https://solitairewinrates.com), "Gaps", 2024); with each row's suit fixed, 24.0% to 27.0%, against 24.851% (Masten) and 24.902% (Blake and Gent).
+
+Sources: Wikipedia, "Gaps" (<https://en.wikipedia.org/wiki/Gaps>), read 2026-12-15; its facts in our own words.
+
+Sources: David Parlett, The Penguin Book of Patience (1979), for the family of non-builders, as Wikipedia's "Patience (game)" gives his classes.
+
 At every patience the CARDS window gives the table in notation, a line a pile, the cards in columns (in a narrow window a ten is written T, so the columns still fit), and what you can know without peeking: the cards home, face down and unseen; the plays open, your undos (a redo does not count as one) and your record; how many unseen cards would play at once if they turned up now; and the game's odds beside your own record. The table tells you, once, when a deal is stuck: no play is left and nothing unseen can change that.
 
 ## Deals and seeds
@@ -774,7 +826,7 @@ Won on its own day, the day's deal counts toward a run of days in your records: 
 
 With **Winnable deals** on in Options, each deal the game picks for you (`N`, the next deal, or a game you sit down to) is first solved with every card known, and dealt only if the solver proves it can be won. A deal it cannot prove is set aside unseen and a fresh one drawn. The status line says what the proof found: "Proved winnable before it was dealt: the solver found a line of 112 moves." Finding one takes under half a second on average; "Finding a winnable deal…" shows if it takes longer, and any key deals an ordinary deal instead.
 
-It holds at the 18 games where the solver is quick enough. At Pyramid, Calculation, Spider, Spider in two suits, Spiderette and Forty Thieves a proof takes from two seconds to forever, so their deals come as they are. A deal you choose is always dealt as asked: a number, Microsoft's deals, the day's deal. Winnable deals keep records of their own, as "Klondike, winnable", since their share won is not comparable with the game's own. Iron ignores the option: a real table's shuffle is not checked first.
+It holds at the 20 games where the solver is quick enough. At Pyramid, Calculation, Spider, Spider in two suits, Spiderette and Forty Thieves a proof takes from two seconds to forever, so their deals come as they are. A deal you choose is always dealt as asked: a number, Microsoft's deals, the day's deal. Winnable deals keep records of their own, as "Klondike, winnable", since their share won is not comparable with the game's own. Iron ignores the option: a real table's shuffle is not checked first.
 
 Setting deals aside keeps the shuffle fair among the deals it gives: each is exactly as likely as any other it can give. But a winnable deal the solver cannot settle within its million positions is never given. At Klondike that is roughly one winnable deal in sixteen: the solver proved 85 of 100 deals, and about 90.5% of deals can be won (Blake and Gent). It is at most one in seven, if every deal it left unsettled could be won. The teaching notes (docs/teaching/random.md) and the proofs (docs/math/shuffle.md, section 9) say why.
 
@@ -782,8 +834,9 @@ Each game's odds come with their source: a solver's figure for Klondike and Free
 
 ## The windows
 
-- **TABLE** holds a patience's cards; at the board the hands and the play have panes of their own. The cards grow with your terminal, at the board too: small at 80 by 24, and on a larger screen as large as each table's windows fit with every card whole, usually larger at about 100 by 30 and larger again at 120 by 40.
+- **TABLE** holds a patience's cards; at the board the hands and the play have panes of their own. The cards grow with your terminal, at the board too: small at 80 by 24, and on a larger screen as large as each table's windows fit with every card whole, usually larger at about 100 by 30, larger again at 120 by 40, and largest at about 160 by 50, where most tables have room for cards 13 columns wide.
 - **CARDS** gives the table in text and the figures beside it.
+- **BOARD**, at the cribbage board, holds the pegs. A game to 61 is played on two straight tracks, out and back, once around, the corner at 31 marked. A game to 121 is played on a continuous track of four streets of thirty that winds back on itself at each turn, as on a modern board, each player's lane in their own colour, the skunk line marked above its street (at four, the corner at 61), and a key under it naming the tracks.
 - **LOG**, along the foot of the screen as in Ghost Boat, tells what was done and said, by your own clock (the boat's, when your computer's time zone cannot be read), the newest last.
 - The header names the game, the deal and the moves, then the time this game has run and your own time: `0:00 played · 23:35 your time`. When your computer's time zone cannot be read, it shows the boat's clock instead: `0:00 played · 16:00 aboard`. In the screen-reader mode, `time` says both. The bell strikes on the half hour, as aboard.
 - The foot says what the table last did, and shows the keys or the order line.

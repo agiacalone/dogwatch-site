@@ -87,7 +87,7 @@ With **Winnable deals** on in Options, each deal the game picks for you is first
 
 Setting deals aside does not bend the shuffle. Each candidate is a fresh draw, so every deal the solver proves is exactly as likely as any other it could give: the same rejection that makes each card's place exact, one level up. What it leaves out is a winnable deal too hard for the solver to settle within its million positions, about one winnable Klondike deal in sixteen. So the deals given are the ones the solver can prove, not every deal that can be won.
 
-It is offered at eighteen games. At Pyramid, Calculation, Spider, Spider in two suits, Spiderette and Forty Thieves a proof takes from two seconds to forever, so their deals come as they are. A deal you choose, by its name, Microsoft's or the day's, is always dealt as asked. Wins on winnable deals are kept in records of their own, apart from your ordinary record.
+It is offered at twenty games. At Pyramid, Calculation, Spider, Spider in two suits, Spiderette and Forty Thieves a proof takes from two seconds to forever, so their deals come as they are. A deal you choose, by its name, Microsoft's or the day's, is always dealt as asked. Wins on winnable deals are kept in records of their own, apart from your ordinary record.
 
 ## How other programs deal
 
