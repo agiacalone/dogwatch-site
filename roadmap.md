@@ -16,7 +16,7 @@ The plan as it stands. After each step that adds features comes a step of fixes 
 - **A step of fixes and testing,** with no new features. How well Solaine plays, measured: the points she gives away at the discard and in the play, against stronger players, so each of the crew can be given a skill that is a number. A test of how readable the cards are, by the measures type designers use, and fixes where they fall short.
 - **The laboratory of chance.** Watch any game again from its seed and its moves. Explore seeds. Look inside the shuffle, step by step, and deal a game by another program's generator to see the difference.
 - **Dice games.** Liar's Dice first, a bluffing game of hidden cups; then Ship, Captain and Crew, the sailors' own; Yacht; craps; poker dice; and backgammon. Every die is an exact, unbiased draw from the same cipher as the cards.
-- **Cribbage drills.** Hand after hand to count, at your own pace, with your time and your right answers kept, until the count comes as automatically as it did to the wardroom's own players; and for experienced players, six cards dealt and the question which two to lay away, answered by the game's own engine.
+- **Cribbage puzzles,** after the drills: what to play on a count of 21, a drill of the day the same for every player, and drills at three and four hands.
 - **More games.** La Belle Lucie and Montana. More of the crew at the cribbage board. Hearts, Spades, Gin Rummy, Euchre and Canasta, and Bridge last.
 - **Two players at the cribbage board,** each at their own terminal, and a game by email, on hold for activation.
 - **Full accessibility before 1.0,** Windows speech first.
@@ -35,15 +35,16 @@ What Dog Watch does now.
 
 - **Cribbage against Solaine,** the featured game, by the Wahoo Rules: six cards each, to 61, in rubbers of three, a lurch worth two games. The deal, the crib, the play and the show, scored in full. Cribbage to 121 is on the menu too.
 - **The lucky hands:** a 29 or a 28 is marked with its odds, and your records keep the deal.
-- **The count at the show,** each hand's total at the end of its row and the count under the cards in players' words, and **point guides** for new players: facts, never advice, which Options turns off.
+- **The count at the show,** each hand's total at the end of its row and the count under the cards in players' words.
 - **A board with pegs:** the score bars with the corner marked at 31 and each score coloured against par, and on a large screen the board itself, its streets ruled, front and back pegs leapfrogging.
-- **Solaine teaches.** Seven lessons: the mess table's keys, a hand she plays both sides of while you watch, the crib, the play, the show, a whole game to 61, and the lucky hand.
+- **Solaine trains.** Seven lessons, with point guides that show what each card and keep would score: the mess table's keys, a hand she plays both sides of while you watch, the crib, the play, the show, a whole game to 61, and the lucky hand.
+- **Cribbage drills.** Count the hand and count the crib, hand after hand, until the count comes as automatically as it did to the wardroom's own players; and lay away, six cards and which two to throw, every choice ranked by its exact average. Your time and your best run of right answers are kept.
 - **Twenty-four games of patience** in eight of David Parlett's families: Klondike, drawing one or three; Forty Thieves; Canfield, three at a time and one at a time; Yukon and Russian Solitaire; FreeCell, with Microsoft's 32,000 classic deals as an option, and Baker's Game; Fortress and Chessboard; Beleaguered Castle and Streets and Alleys; Spider in four suits, two and one, and Spiderette; Amazons and its harder way; Golf, Pyramid, TriPeaks and Carpet; and Calculation.
 - **Each patience is one file,** every rule a field: copy one, change it, and your own game joins the table.
 - **Every game's odds** from Dog Watch's own solver, with every card known, checked against the published figures, beside your own record.
 - **Undo and redo** at every table, and **`N` deals a new game** anywhere. A stuck deal is told.
 - **Hints that tell the truth.** `H` asks the deal's own solver, with every card known: where the deal can still be won, a move from a winning line; where it cannot, that no line wins, and how many undos reach one that does; and where it cannot tell in time, that it cannot tell. A hint is free and never counts as a loss.
-- **Iron mode,** as Ghost Boat's: the game as it is played for real. Fresh deals only, no undo, no point guides, no hints and no odds in CARDS, and records of its own.
+- **Iron mode,** as Ghost Boat's: the game as it is played for real. Fresh deals only, no undo, no hints and no odds in CARDS, and records of its own.
 
 ### The deals
 

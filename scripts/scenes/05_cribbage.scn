@@ -1,7 +1,7 @@
 # Wahoo's Cribbage, the featured game, a game from a fresh 256-bit seed:
-# the discard with the table of keeps, the play with the point guides
-# beside the hand, then the show counted under the cards. Laying away the
-# five and eight keeps 2 3 4 4, which meets a 4 cut for 17.
+# the discard, the play at 27 with 31 open to you, then the show counted
+# under the cards. Laying away the five and eight keeps 2 3 4 4, which
+# meets a 4 cut for 17.
 table Wahoo's Cribbage
 seed K0YK-D9PG-FP7T-HBDD-BW0V-4HNC-G9GN-G7AY-1Z2Y-TRHZ-RRGC-KK8X-WXX0-YT4J
 shot crib-discard 106x38

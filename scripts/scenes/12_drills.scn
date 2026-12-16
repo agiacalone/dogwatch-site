@@ -1,0 +1,17 @@
+# The trainer's drills (the regression suite's scenario 68). Count the
+# hand from seed 7, its first hand worth 2, answered 5: TRAINER shows the
+# count a score at a time. Then lay away from seed 9: the first hand laid
+# right, the second, your crib, laid wrong, and every lay-away ranked.
+table Klondike
+seed 42
+order drill hand 7
+order 5
+shot drill-count 106x38
+order drill discard 9
+key 4
+key 5
+key c
+key 1
+key 2
+key c
+shot drill-lay 106x38

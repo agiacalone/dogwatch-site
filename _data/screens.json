@@ -62,7 +62,7 @@
   {
     "name": "crib-top",
     "frame": "crib-top",
-    "alt": "Cribbage against Solaine, game 5DN7-528C…, caught at a random place in the play: hand 3, your crib, at 116 by 40, the cards at their largest. The score bars: you 28 in amber, on par after two hands, and Solaine 18 in red, behind it, each bar marking the corner where 31 falls. THE PLAY: the three of diamonds cut, the crib's four cards face down, and the pile of the eight of spades, five of clubs and seven of spades, count 20. Your hand: the five of spades, your last card, the point guide beside it: 1, last card for 1. BOARD: two streets of thirty holes ruled apart, the corner named before 31; your pegs in 27 and 28, Solaine's in 16 and 18. The log: Solaine, the eight of spades, 8; you, the five of clubs, 13; Solaine, the seven of spades, 20. At the foot: your play, the count at 20.",
+    "alt": "Cribbage against Solaine, game 5DN7-528C…, caught at a random place in the play: hand 3, your crib, at 116 by 40, the cards at their largest. The score bars: you 28 in amber, on par after two hands, and Solaine 18 in red, behind it, each bar marking the corner where 31 falls. THE PLAY: the three of diamonds cut, the crib's four cards face down, and the pile of the eight of spades, five of clubs and seven of spades, count 20. Your hand: the five of spades, your last card. CARDS: you can play 1, and 43 cards unseen. BOARD: two streets of thirty holes ruled apart, the corner named before 31; your pegs in 27 and 28, Solaine's in 16 and 18. The log: Solaine, the eight of spades, 8; you, the five of clubs, 13; Solaine, the seven of spades, 20. At the foot: your play, the count at 20.",
     "caption": "Game 5DN7-528C…, from a fresh 256-bit seed, caught at a random place in the play: hand 3, you 28, Solaine 18, and your five, the last card of the play, will score 1."
   },
   {
@@ -86,14 +86,14 @@
   {
     "name": "crib-discard",
     "frame": "crib-discard",
-    "alt": "Cribbage against Solaine, game K0YK-D9PG…, the discard, at 106 by 38, the cards at their largest. Your hand: the two of spades, three of clubs, four of diamonds, four of hearts, five of spades and eight of hearts, numbered 1 to 6. CARDS: best keep about 11.8, and a table of what the four cards left would score for every two you could lay away: laying away cards 1 and 6, or 5 and 6, keeps 8 points, the most in the table.",
-    "caption": "The discard. The point guides give what each keep scores. They state facts and never say which two to throw."
+    "alt": "Cribbage against Solaine, game K0YK-D9PG…, the discard, at 106 by 38, the cards at their largest. Your hand: the two of spades, three of clubs, four of diamonds, four of hearts, five of spades and eight of hearts, numbered 1 to 6. THE PLAY names it Solaine's crib. CARDS: your six cards, the cut to come, and the best keep, about 11.8 points on average.",
+    "caption": "The discard: six cards, two to lay in Solaine's crib. CARDS gives the best keep's average; the rest is yours to work out."
   },
   {
     "name": "crib-play",
     "frame": "crib-play-2",
-    "alt": "Cribbage, game K0YK-D9PG…, the play, at 106 by 38. THE PLAY names it Solaine's crib, the four of spades cut. The pile holds the three of clubs, jack of diamonds, four of diamonds and jack of hearts, count 27. Beside your hand, the point guides: card 1, the two of spades, makes 29; card 2, the four of hearts, 31 for 2.",
-    "caption": "The play, with the point guides beside your hand: 29, or 31 for 2."
+    "alt": "Cribbage, game K0YK-D9PG…, the play, at 106 by 38. THE PLAY names it Solaine's crib, the four of spades cut. The pile holds the three of clubs, jack of diamonds, four of diamonds and jack of hearts, count 27. Your hand: the two of spades and the four of hearts. CARDS: you can play 2, and 45 cards unseen.",
+    "caption": "The play at 27: the four of hearts makes 31 for 2, if you see it."
   },
   {
     "name": "crib-show",
@@ -106,6 +106,18 @@
     "frame": "lesson-show",
     "alt": "A lesson with Solaine, the show, at 106 by 38: Solaine has counted her hand of two jacks, a queen and a king with the five of hearts cut, the count written under it to a run of three 16. The log: COB SOLAINE: A pair is ten: the two jacks. A run of three, thirteen: the jack of hearts, the queen and the king. Another run of three, sixteen: the jack of spades, the queen and the king. At the foot: a goes on.",
     "caption": "Solaine counts the show aloud, a score at a time, and waits for your <kbd>a</kbd>."
+  },
+  {
+    "name": "drill-count",
+    "frame": "drill-count",
+    "alt": "The trainer's drill Count the hand, at 106 by 38. Four cards, the ace of spades, queen, ten and king of clubs, and the cut, the ace of clubs. TRAINER: hand 1, none right yet; you said 5, it counts 2: a pair 2, the ace of spades and ace of clubs. At the foot: Not quite: it counts 2. TRAINER shows the count; Enter deals the next.",
+    "caption": "Count the hand: a wrong count is shown a score at a time, with the cards that make it."
+  },
+  {
+    "name": "drill-lay",
+    "frame": "drill-lay",
+    "alt": "The trainer's drill Lay away, at 106 by 38, your crib. Six cards: six and eight of spades, four of clubs, three of hearts, three of spades and four of diamonds. TRAINER: hand 2, 1 right, median 4.0 seconds. Best: six of spades and four of clubs, 13.6 points on average with your crib. Yours, six and eight of spades: 13.2, 0.4 behind, 3rd of 15. Then every lay-away, best first, from 13.6 down to 9.3, yours marked third.",
+    "caption": "Lay away: all fifteen choices ranked by their exact average, the crib counted in."
   },
   {
     "name": "freecell-light",
