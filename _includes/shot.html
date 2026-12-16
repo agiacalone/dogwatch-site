@@ -4,5 +4,5 @@ from _data/screens.json.{%- endcomment -%}
 {%- assign s = site.data.screens | where: "name", include.name | first -%}
 {%- capture path %}screens/{{ include.name }}.html{% endcapture -%}
 <figure class="shot">
-{% include {{ path }} %}<figcaption>{{ s.caption }}</figcaption>
+<div class="pan">{% include {{ path }} %}</div><figcaption>{{ s.caption }}</figcaption>
 </figure>

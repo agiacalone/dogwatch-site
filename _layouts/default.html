@@ -51,6 +51,18 @@
       p.innerHTML = p.innerHTML.slice(m[0].length);
       p.parentNode.classList.add('callout', m[1].toLowerCase());
     });
+    // A screen wider than its column pans: shade the edge it can pan towards.
+    document.querySelectorAll('.pan').forEach(function (pan) {
+      var screen = pan.firstElementChild;
+      function mark() {
+        var room = screen.scrollWidth - screen.clientWidth;
+        pan.classList.toggle('back', screen.scrollLeft > 1);
+        pan.classList.toggle('more', screen.scrollLeft < room - 1);
+      }
+      screen.addEventListener('scroll', mark, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(mark).observe(screen);
+      else mark();
+    });
   </script>
 </body>
 </html>
