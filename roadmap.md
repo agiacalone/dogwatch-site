@@ -18,6 +18,7 @@ The plan as it stands. After each step that adds features comes a step of fixes 
 - **Dice games.** Liar's Dice first, a bluffing game of hidden cups; then Ship, Captain and Crew, the sailors' own; Yacht; craps; poker dice; and backgammon. Every die is an exact, unbiased draw from the same cipher as the cards.
 - **Cribbage puzzles,** after the drills: what to play on a count of 21, a drill of the day the same for every player, and drills at three and four hands.
 - **More games.** More of the crew at the cribbage board. Hearts, Spades, Gin Rummy, Euchre and Canasta, and Bridge last.
+- **Saves you keep:** save a game under a name, list your saves, restore one, and export it as a small text file to archive or share.
 - **Two players at the cribbage board,** each at their own terminal, and a game by email, on hold for activation.
 - **Full accessibility before 1.0,** Windows speech first.
 - **1.0.** From 1.0 a deal number is frozen: "Klondike, deal AZX2-H106-WRYK-N0WS-HG61-8B06-XQAJ-TD85-ADDA-A2F3-CJXT-1ZKX-70H0-4PC5" deals the same cards in every later release.
@@ -42,7 +43,7 @@ What Dog Watch does now.
 - **Twenty-six games of patience** in nine of David Parlett's families: Klondike, drawing one or three; Forty Thieves; Canfield, three at a time and one at a time; Yukon and Russian Solitaire; FreeCell, with Microsoft's 32,000 classic deals as an option, and Baker's Game; Fortress and Chessboard; Beleaguered Castle and Streets and Alleys; La Belle Lucie; Spider in four suits, two and one, and Spiderette; Amazons and its harder way; Golf, Pyramid, TriPeaks and Carpet; Calculation; and Montana.
 - **Each patience is one file,** every rule a field: copy one, change it, and your own game joins the table.
 - **Every game's odds** from Dog Watch's own solver, with every card known, checked against the published figures, beside your own record.
-- **Undo and redo** at every table, and **`N` deals a new game** anywhere. A stuck deal is told.
+- **Undo and redo** at every table, and **`N` deals a new game** anywhere, asking first when it would give up a game in progress. A stuck deal is told.
 - **Hints that tell the truth.** `H` asks the deal's own solver, with every card known: where the deal can still be won, a move from a winning line; where it cannot, that no line wins, and how many undos reach one that does; and where it cannot tell in time, that it cannot tell. A hint is free and never counts as a loss.
 - **Iron mode,** as Ghost Boat's: the game as it is played for real. Fresh deals only, no undo, no hints and no odds in CARDS, and records of its own.
 
@@ -66,5 +67,6 @@ What Dog Watch does now.
 - Help at every table, and the manual in the game.
 - The boat's clock and the ship's bell, on the half hour, and your own time beside it.
 - **Both Lunas in their own characters,** the cat deadpan and the dog eager, and Solaine too, their lines a data file you can rewrite.
+- **One game of each kind kept:** a game of cribbage and a game of patience in progress at once, each set aside as you left it while you play the other, and Continue lists both.
 - Saves of a game in progress, and your records at every game, in open formats: a spreadsheet, a page to print, a Gemini page, and your own log entries in a Markdown logbook.
 - **Play by ear:** the screen-reader mode, and the computer's own voice in the full screen.

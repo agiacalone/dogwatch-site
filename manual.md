@@ -11,7 +11,7 @@ This manual is in the game: `?` at any table opens that table's help, and `h` th
 
 ## Starting
 
-`dogwatch` opens the menu. A game you left is kept, and Continue takes you back to it.
+`dogwatch` opens the menu. A game you left is kept, one of cribbage and one of patience, and Continue takes you back to them.
 
 - `--screen-reader` plays in plain lines of text, for a screen reader (see "The screen-reader mode").
 - `--speak` turns speech on, as the Options page does (see "Speech").
@@ -33,7 +33,7 @@ The menu opens first, and `Esc` or `q` at any table brings it back, your game ke
 
 On a large enough window (about 120 by 40), a mess-deck notice hangs beside the list: one of the posters from `data/posters`, a new one each time the game starts, in the colours you wear. It hangs only where it fits whole, and not in the ASCII card style or in monochrome. With speech on, the menu reads it out as it opens. To pin up your own, see "Your own posters".
 
-- **Continue** goes back to the game in progress.
+- **Continue** goes back to the game in progress. With two games in progress, one of cribbage and one of patience, it opens a page of them, the last played first; choose one to carry on with it.
 - **Wahoo's Cribbage**, the featured game, sits you down at the board by the boat's house rules: to 61, in rubbers of three (see "Cribbage").
 - **Cribbage to 121** sits you down at the board as most clubs play cribbage today: to 121, each game alone.
 - **Cribbage for three** sits you down with two of the crew, each playing alone: to 61, a single game (see "Cribbage for three").
@@ -45,7 +45,7 @@ On a large enough window (about 120 by 40), a mess-deck notice hangs beside the 
 - **Options** sets the colours, the cards' style and the colour mode, who keeps you company at the table, whether she speaks, and the mouse.
 - **Quit** leaves; the game in progress is kept for next time.
 
-The menu's keys are Ghost Boat's: `↑` and `↓` choose, and `Enter`, `Space` or `→` picks. `Esc` or `q` goes back a page, and on the main menu `q` quits. On Options, `←` and `→` change the setting chosen, and on Colours they step through the palettes. In the list of palettes, `↑` and `↓` show each in turn, round from the last to the first, `PgUp` and `PgDn` jump a group, `Enter` keeps the palette shown and `Esc` puts back the one you had. From any page, `?` or `F1` opens this manual and `T` the palettes. A click chooses an entry and a second click picks it. The clocks stop while the menu is open.
+The menu's keys are Ghost Boat's: `↑` and `↓` choose, round from the last entry to the first and back, and `Enter`, `Space` or `→` picks. `Esc` or `q` goes back a page, and on the main menu `q` quits. On Options, `←` and `→` change the setting chosen, and on Colours they step through the palettes. In the list of palettes, `↑` and `↓` show each in turn, round from the last to the first, `PgUp` and `PgDn` jump a group, `Enter` keeps the palette shown and `Esc` puts back the one you had. From any page, `?` or `F1` opens this manual and `T` the palettes. A click chooses an entry and a second click picks it. The clocks stop while the menu is open.
 
 ## Keys, orders and the mouse
 
@@ -64,7 +64,7 @@ Everything can be done three ways: by keys, by typed orders, and by the mouse. E
 - `H` (Shift-h) asks the solver for a hint: what it knows of the deal as it stands, with every card known, the face-down cards and the stock's order too. Where the deal can still be won, it names a move from a line that wins ("This deal can still be won, every card known: try 9♣ and 2 more from column 7 to column 3."), picks those cards up and puts the cursor where they go, so `Enter` makes the move and `Esc` puts them back. Where no line wins from here, it looks back through your moves and says how many `u` presses reach a position that could still be won, or that the deal could never be won. Where the solver cannot settle the deal within a million positions, it says so plainly; at Spider, Spiderette, Forty Thieves and Calculation that is the usual answer. The search takes under a second, or a few seconds when it looks back; "Working it out…" shows while it runs, and any key stops it. Asked again before you move, the same hint comes at once. The order `hint` does the same. A hint is free: it never counts as a loss or ends a streak. Your records count the hints you take, and a deal won after a hint counts as won but sets no best time or fewest moves. Iron gives no hints.
 - `u` takes a move back. `U` (Shift-u) makes it again: the moves you took back come again in order, the last taken back first, until you make a new move, which clears them. A move made again counts as a move, as it did the first time, and leaves your count of undos as it was. The key bar shows `u/U undo/redo` where it fits on one row; at 80 columns with a stock it has room only for `u undo`, and `M` and `?` list both.
 - `v` turns how CARDS writes the piles: down, each pile a column under the home row as the table draws them, where it fits the window; or across, a line a pile. Down is the default. Options keeps the choice too, as "CARDS piles".
-- `N` (Shift-n) deals a new game, from a fresh seed; the Shift keeps a stray key from throwing a deal away. The order `next` deals the next numbered deal, and `deal 45` a deal by its number. `g` goes to the next game.
+- `N` (Shift-n) deals a new game, from a fresh seed; the Shift keeps a stray key from throwing a deal away. The order `next` deals the next numbered deal, and `deal 45` a deal by its number. Part way through a deal, each asks first (see "One game of each kind"). `g` goes to the next game.
 - `l` opens the whole log, as at Ghost Boat's console; the arrows scroll it, and `l` or `Esc` closes it. The clocks wait while it is open.
 - `Space` pauses the clocks at the cribbage board, as in Ghost Boat, and again carries on; any play carries on too. A patience has no pause, since nobody waits on you: its clocks hold by themselves after a minute with no key or click, so time away past that minute does not count. `m` hushes Luna.
 - `T` opens the themes over the table, as in Ghost Boat: the arrows show each palette on the table as you choose it, `Enter` (or a click, or its number) keeps it, and `Esc` puts the colours back. The clocks wait while it is open. Options, Colours, has the same list.
@@ -73,11 +73,17 @@ Everything can be done three ways: by keys, by typed orders, and by the mouse. E
 
 The keys for the table on show are along the foot, as on Ghost Boat's console; a click on one presses it.
 
+### One game of each kind
+
+Dog Watch keeps one game of each kind in progress: one of cribbage and one of patience. Choosing a game of the other kind sets the one you were playing aside. It is not counted as lost, its clock stops, and it waits, as you left it, for you to come back: choose it from the menu, or from Continue. It is kept on disk too, so it is there the next time you start.
+
+Starting a new game of the same kind gives up the one in progress, and that counts as a loss. So it asks first, and says what would be given up: `N`, the orders `next`, `deal 45` and `today`, `g`, and choosing another game of that kind from the menu. The same again goes on; anything else keeps the game. A game not yet played, or already won or over, is replaced without a question. A lesson is never kept, and leaving one counts for nothing; a lesson or a drill sets your game aside, as another kind of game does.
+
 ### At the cribbage board
 
 - Left and right move the cursor along your hand.
 - `Enter`, or `1` to `6`, chooses a card for the crib or plays it; `c` lays the two chosen in the crib, and `Esc` takes them back.
-- `n` deals the next hand; `N` (Shift-n) starts a new game at any moment, from a fresh seed.
+- `n` deals the next hand, and after a game the next game: of the rubber, or a new one. `N` (Shift-n) starts a new game from a fresh seed. With a game under way, or a rubber not yet decided, it asks first: a second `N` gives them up, the game counted as a loss, and any other key plays on.
 - There is no taking back a card at the board, so `u` and `U` (and the orders `undo` and `redo`) say so and change nothing.
 - `g`, `l`, `Space`, `M`, `m`, `T`, `?`, `F1`, `Esc` and `q` as at a patience.
 
@@ -956,7 +962,7 @@ The full screen does not yet read its windows (help, the manual, the whole log) 
 
 ## Where things are kept
 
-In your data folder (`~/.local/share/dogwatch` on Linux and macOS, `%APPDATA%\dogwatch` on Windows): `save.ron`, the game in progress as its seed and your moves; `records.ron`, your records; `settings.ron`, your options; `games/`, your own games; and `posters/`, your own posters. A file that will not read is set aside, never lost, and the log says so.
+In your data folder (`~/.local/share/dogwatch` on Linux and macOS, `%APPDATA%\dogwatch` on Windows): `save.ron`, the game in progress as its seed and your moves; `kept/`, the game of the other kind set aside, in the same form; `records.ron`, your records; `settings.ron`, your options; `games/`, your own games; and `posters/`, your own posters. A file that will not read is set aside, never lost, and the log says so.
 
 ## For the curious
 
