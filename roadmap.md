@@ -13,8 +13,7 @@ Dog Watch is built in small steps, as Ghost Boat is. Each step that adds feature
 
 The plan as it stands. After each step that adds features comes a step of fixes and testing.
 
-- **A step of fixes and testing,** with no new features: the cribbage release's code reviewed, tests for everything it added, and every older test run again. How strong Solaine and the crew play, checked against how players find them.
-- **Dice games.** Liar's Dice first, a bluffing game of hidden cups; then Ship, Captain and Crew, the sailors' own; Yacht; craps; poker dice; and backgammon later. Every die is an exact, unbiased draw from the same cipher as the cards.
+- **Dice games.** Liar's Dice first, a bluffing game of hidden cups; then Ship, Captain and Crew, the sailors' own; Yacht; craps; poker dice; and acey-deucey, the Navy's game of the board, with backgammon later. Every die is an exact, unbiased draw from the same cipher as the cards.
 - **Bulls and Cows, the radio shack's way.** Break a four-figure code group by guesses sent in real radio procedure, in Morse if you like, every exchange kept in a radio log.
 - **The laboratory of chance.** Watch any game again from its seed and its moves. Explore seeds. Look inside the shuffle, step by step, and deal a game by another program's generator to see the difference.
 - **Pedro,** the first game of tricks, played four-handed in partnerships.
@@ -22,13 +21,13 @@ The plan as it stands. After each step that adds features comes a step of fixes 
 - **More games.** Hearts, Spades, Euchre, Gin Rummy and Canasta, and Bridge last.
 - **Saves you keep:** save a game under a name, list your saves, restore one, and export it as a small text file to archive or share.
 - **Two players at the cribbage board,** each at their own terminal, and a game by email, on hold for activation.
-- **Full accessibility before 1.0,** Windows speech first.
+- **Full accessibility before 1.0:** speech on Windows first, then keys you can change, play with a single switch, and Braille displays.
 - **1.0.** From 1.0 a deal number is frozen: "Klondike, deal AZX2-H106-WRYK-N0WS-HG61-8B06-XQAJ-TD85-ADDA-A2F3-CJXT-1ZKX-70H0-4PC5" deals the same cards in every later release.
-- **Later.** Board games the crew would have aboard, acey-deucey, checkers, chess and dominoes, with chess against the engines chess players already use.
+- **Later.** Board games the crew would have aboard, checkers, chess and dominoes, with chess against the engines chess players already use.
 
 ## On trials
 
-The cribbage release is out to play-testers: everything under *In the game* below. Newest in it are one game of each kind kept, so you can go back and forth between cribbage and patience, and each deal named by the last four characters of its seed. Builds for Linux, macOS and Windows are in [#dog-watch](https://discord.gg/xZev6bc79A), Dog Watch's channel on the Ghost Boat Discord. The next step is fixes and testing.
+The accessibility release is out to play-testers: everything under *In the game* below. Newest in it are speech turned on and off with `S` or an order, the help, the manual and the log read aloud, two high-contrast themes, and a choice of voice. It follows a step of fixes and testing, with no new features. Builds for Linux, macOS and Windows are in [#dog-watch](https://discord.gg/xZev6bc79A), Dog Watch's channel on the Ghost Boat Discord. The dice games come next.
 
 ## In the game
 
@@ -66,9 +65,10 @@ What Dog Watch does now.
 - The mouse, as in Windows Solitaire: click, drag and drop, double-click a card home, right-click to put back or send all up; at the board, a click deals. It can be turned off.
 - A title screen and menu, Options, and the palettes all our games share. On a large screen a mess-deck poster hangs beside the menu, in the theme's colours; add your own as a file.
 - **ASCII cards and monochrome,** for any terminal: `--ascii`, `--mono`, and `NO_COLOR` honoured.
+- **High contrast:** two themes with every letter and line at 7 to 1 or more against its ground, and every palette measured for contrast and for colour-blind players.
 - Help at every table, and the manual in the game.
 - The boat's clock and the ship's bell, on the half hour, and your own time beside it.
 - **Both Lunas in their own characters,** the cat deadpan and the dog eager, and Solaine too, their lines a data file you can rewrite.
 - **One game of each kind kept:** a game of cribbage and a game of patience in progress at once, each set aside as you left it while you play the other, and Continue lists both.
 - Saves of a game in progress, and your records at every game, in open formats: a spreadsheet, a page to print, a Gemini page, and your own log entries in a Markdown logbook.
-- **Play by ear:** the screen-reader mode, and the computer's own voice in the full screen.
+- **Play by ear:** the screen-reader mode, and the computer's own voice in the full screen, in the voice you choose. `S` turns it on and off, and the help, the manual and the log are read aloud as you scroll them.

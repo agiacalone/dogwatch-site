@@ -34,10 +34,12 @@ It has been played with VoiceOver on a Mac.
 
 ## Speech
 
-Turn on **Speech** in Options, or start with `--speak`, and the computer speaks the game in its own voice: the log's news as it comes, the answer to every order, and what is under the cursor whenever it moves, the most important words first. At a patience it says the card, where it is and what lies under it; at the board, the card, its place in your hand and what it would make the count.
+Press capital `S` (Shift and s) anywhere but a line you are typing, or give the order `speech on`, or turn on **Speech** in Options, or start with `--speak`, and the computer speaks the game in its own voice. `S` again, or `speech off`, turns it off; the game says which way it went and remembers it. It speaks the log's news as it comes, the answer to every order, and what is under the cursor whenever it moves, the most important words first. At a patience it says the card, where it is and what lies under it; at the board, the card, its place in your hand and what it would make the count.
 
+- **The windows are read too.** The help, the manual and the whole log say their name and their keys as they open, then each paragraph once, whole, as it comes into view. In the log, `↑` and `↓` step through the entries and the voice reads each.
 - Any key cuts the voice short, so arrowing quickly says only where you stop.
-- `F2` or `Ctrl-R` says the last thing again, from anywhere. `Ctrl-R` is for keyboards with no function keys.
+- `F2` or `Ctrl-R` says the last thing again, or the page again, from anywhere. `Ctrl-R` is for keyboards with no function keys.
+- **Voice** in Options chooses who speaks, from the voices your computer has for English, each saying its own name as you step through them; `--voice NAME` names one when you start.
 - The clocks wait while the voice speaks, up to ten seconds, so the game never runs ahead of the words.
 - **Voice speed** and **Voice pitch** in Options, from -100 to +100.
 - It is off unless you turn it on.
@@ -49,7 +51,8 @@ It uses the computer's own speech command: `spd-say` on Linux, from speech-dispa
 - **Colour never works alone.** A suit is told by its glyph and its letter as well as its colour.
 - **Monochrome.** `--mono`, or Colour mode in Options, uses no colour at all: only your terminal's own ink and ground, with bold, dim, reverse video and underline. The cursor is reverse video; a card you hold is reverse and underlined. If `NO_COLOR` is set, the game starts in mono.
 - **ASCII cards.** `--ascii`, or Cards in Options, draws everything in printable ASCII, the suits as letters, black in capitals and red in small letters: `QS`, `7h`. Red and black differ even with no colour at all.
-- **38 palettes,** dark and light, chosen with `T`. Luna, the default, lifts its labels to 6.5 to 1 against the ground.
+- **High contrast.** Two themes, **High Contrast Dark** and **High Contrast Light**, put every letter and line at 7 to 1 or more against its ground, the strictest of the web's standards (WCAG AAA). `T` chooses them, or the order `theme high contrast dark`.
+- **43 palettes,** dark and light, chosen with `T`, and every one is measured. In each, text stands at 4.5 to 1 or more against its ground and faint text at 3 to 1, by [WCAG 2.2](https://www.w3.org/TR/WCAG22/), and the two card colours stay apart for players with each common kind of colour blindness. `dogwatch --readability` shows the figures.
 - **256 colours** are enough, if your terminal has no 24-bit colour.
 - **Text size is your terminal's.** Every screen fits 80 columns by 24 rows; a larger terminal shows more, never different, information.
 
@@ -62,10 +65,9 @@ It uses the computer's own speech command: `spd-say` on Linux, from speech-dispa
 ## What does not work today
 
 - **Windows has no voice yet.** On Windows, `--speak` says once that it cannot speak. The screen-reader mode is the way to play by ear there, with your own screen reader such as NVDA; nobody has tried that yet.
-- **Speech on Linux** has been tested only against a stand-in, not yet heard by a person.
-- **The full screen's long windows** (help, the manual, the whole log) are not read aloud as they scroll. The screen-reader mode reads all of them.
+- **The newest speech,** the windows read aloud and the choice of voice, has been tested only against a stand-in, not yet heard by a person.
+- **The keys cannot be changed yet.**
 - **Braille displays** have not been tried.
-- **The palettes** have not been measured for contrast in the game's tests, nor checked for colour-blind players. Colour never carries a meaning alone, so nothing is lost, but some palettes may be harder to read than others.
 - **Over SSH,** speech plays on the computer the game runs on, not yours.
 
 ## This website
